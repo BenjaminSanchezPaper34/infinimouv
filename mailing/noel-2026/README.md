@@ -31,3 +31,12 @@ Mailing commercial Infini Mouv géré par Paper34, envoyé par le compte Resend 
 Ouvertures et clics Resend (référence Deciplus de Cyril : environ 30 % d'ouverture ; les
 ouvertures Apple Mail sont gonflées par la protection de la vie privée, les clics sont plus fiables),
 visites de /offrir-la-salle avec ces UTM (Vercel Analytics), bons vendus déclarés par Cyril.
+
+## Visuel bon cadeau (01/12/2026)
+- `web/public/mailing/noel-2026/bon-cadeau.jpg` (1200×800, 306 Ko), en tête du mail ; le GIF passe sous le bouton.
+- Fond : photo d'ambiance générée sans texte (Higgsfield, Nano Banana 2, 1,5 crédit, `source/fond-a.png`).
+- Carte : composée en HTML (`source/visuel.html`) avec le vrai logo (`IMAGES/logo-infinimouv_2x.png`), la vague
+  (`IMAGES/symbole-infinimouv-crop-u355_2x.png`) et Gotham Ultra/Bold/Medium Italic (`fonts/`) : copier ces fichiers
+  à côté du HTML puis capture Chrome headless 1264×848.
+- Mail test envoyé le 01/12 à contact@paper34.fr depuis offres@infini-mouv.fr (images en pièces jointes intégrées,
+  le site n'étant pas encore déployé) : délivré.
