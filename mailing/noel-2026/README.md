@@ -1,0 +1,33 @@
+# Campagne « Offrez la salle pour Noël » (décembre 2026)
+
+Mailing commercial Infini Mouv géré par Paper34, envoyé par le compte Resend dédié Infini Mouv
+(validé par Benjamin le 01/12/2026). Rien ne part sans son « go » après aperçu sur son iPhone.
+
+## Fichiers
+- `email.html` : modèle du broadcast (tables + styles en ligne, couleurs des tokens du site).
+- Images : `web/public/mailing/noel-2026/` (`logo.png`, `salle.gif` 600×400, 1 Mo, 3 s tirées de
+  `web/public/video/horizontal.mp4` à 5 s). Servies sur `https://infini-mouv.fr/mailing/noel-2026/`
+  une fois la branche fusionnée sur main : **à déployer avant tout envoi test**, sinon images cassées.
+
+## Réglages du broadcast
+- Expéditeur : `Infini Mouv <offres@infini-mouv.fr>` · Répondre à : `agde@infini-mouv.fr`
+- Liste : « Adhérents actifs » (export Deciplus, venus depuis moins de 60 jours)
+- Objet : **Offrez la salle pour Noël**
+- Pré-en-tête (déjà dans le HTML) : Bons cadeaux de 1 à 12 mois à la salle, frais d'inscription compris, en vente à l'accueil.
+- Prénom : `{{{FIRST_NAME|à vous}}}` (« Bonjour à vous, » si le prénom manque)
+- Désinscription : `{{{RESEND_UNSUBSCRIBE_URL}}}` + en-tête List-Unsubscribe automatique
+- Lien suivi : `utm_source=mailing&utm_medium=email&utm_campaign=bons-cadeaux-noel-2026`
+
+## Calendrier
+- mardi 8/12 : envoi principal (après aperçu iPhone + « go »).
+- mercredi 16/12 : relance aux non-ouvreurs, même modèle, avec :
+  - Objet : **Noël approche, les bons cadeaux sont à l'accueil**
+  - Paragraphe d'accroche remplacé par : « Il reste quelques jours pour passer à l'accueil.
+    Nos bons cadeaux donnent 1, 3, 6 ou 12 mois d'accès à Infini Mouv, frais d'inscription
+    compris : la personne n'a plus qu'à pousser la porte. »
+  - Le samedi 19/12 est le dernier samedi d'ouverture de l'accueil avant Noël (9h30 à 12h).
+
+## Mesure (bilan fin décembre)
+Ouvertures et clics Resend (référence Deciplus de Cyril : environ 30 % d'ouverture ; les
+ouvertures Apple Mail sont gonflées par la protection de la vie privée, les clics sont plus fiables),
+visites de /offrir-la-salle avec ces UTM (Vercel Analytics), bons vendus déclarés par Cyril.

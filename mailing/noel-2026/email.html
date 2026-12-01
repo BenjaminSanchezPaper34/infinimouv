@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<!--
+  Campagne « Offrez la salle à Noël » (Infini Mouv, décembre 2026).
+  Modèle de broadcast Resend : HTML en tables + styles en ligne (Gmail, Outlook, Apple Mail).
+  Couleurs reprises des tokens de web/app/globals.css :
+    --im-green-700 #006935 (titres, bouton) · --im-lime #9dd800 (filets, badge)
+    --im-ink #0c1410 (texte, pied) · --im-muted #5a6b61 · --im-line #e4ebe6
+    --im-paper-2 #f5f8f6 (fond des cartes) · --im-green-50 #eef9f2
+  Polices : pile système (Gotham n'est pas chargeable dans un mail).
+  Variables Resend : {{{FIRST_NAME|…}}} (prénom, repli si vide) et
+  {{{RESEND_UNSUBSCRIBE_URL}}} (désinscription en un clic, gérée par Resend).
+  Images servies depuis infini-mouv.fr/mailing/noel-2026/ (web/public/mailing/noel-2026/).
+-->
+<html lang="fr" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="x-apple-disable-message-reformatting">
+<meta name="color-scheme" content="light only">
+<meta name="supported-color-schemes" content="light only">
+<title>Offrez la salle pour Noël</title>
+<style>
+  body { margin: 0; padding: 0; background: #eef2ef; }
+  a { color: #006935; }
+  @media (max-width: 620px) {
+    .container { width: 100% !important; }
+    .px { padding-left: 22px !important; padding-right: 22px !important; }
+    .bon { display: block !important; width: 100% !important; box-sizing: border-box; margin-bottom: 12px !important; }
+    .bon-gap { display: none !important; }
+    .h1 { font-size: 30px !important; line-height: 34px !important; }
+  }
+</style>
+</head>
+<body style="margin:0;padding:0;background:#eef2ef;">
+
+<!-- Pré-en-tête : texte affiché sous l'objet dans la boîte de réception, invisible dans le mail -->
+<div style="display:none;max-height:0;overflow:hidden;mso-hide:all;font-size:1px;line-height:1px;color:#eef2ef;">
+  Bons cadeaux de 1 à 12 mois à la salle, frais d'inscription compris, en vente à l'accueil.
+  &#8199;&#65279;&#847;&#8199;&#65279;&#847;&#8199;&#65279;&#847;&#8199;&#65279;&#847;&#8199;&#65279;&#847;&#8199;&#65279;&#847;
+</div>
+
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#eef2ef;">
+<tr><td align="center" style="padding:24px 10px;">
+
+  <table role="presentation" class="container" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px;max-width:600px;background:#ffffff;border-radius:16px;overflow:hidden;">
+
+    <!-- Logo -->
+    <tr><td align="center" style="padding:26px 30px 22px;">
+      <a href="https://infini-mouv.fr/?utm_source=mailing&amp;utm_medium=email&amp;utm_campaign=bons-cadeaux-noel-2026" style="text-decoration:none;">
+        <img src="https://infini-mouv.fr/mailing/noel-2026/logo.png" width="220" height="29" alt="Infini Mouv" style="display:block;border:0;width:220px;height:auto;">
+      </a>
+    </td></tr>
+
+    <!-- GIF tiré de la vidéo du site -->
+    <tr><td style="padding:0;">
+      <a href="https://infini-mouv.fr/offrir-la-salle?utm_source=mailing&amp;utm_medium=email&amp;utm_campaign=bons-cadeaux-noel-2026" style="text-decoration:none;">
+        <img src="https://infini-mouv.fr/mailing/noel-2026/salle.gif" width="600" height="400" alt="Séance de coaching à la salle Infini Mouv d'Agde" style="display:block;border:0;width:100%;max-width:600px;height:auto;background:#00351b;">
+      </a>
+    </td></tr>
+
+    <!-- Filet lime -->
+    <tr><td style="height:6px;line-height:6px;font-size:0;background:#9dd800;">&nbsp;</td></tr>
+
+    <!-- Titre + accroche -->
+    <tr><td class="px" style="padding:34px 40px 8px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;">
+      <h1 class="h1" style="margin:0 0 18px;font-size:36px;line-height:40px;font-weight:800;letter-spacing:-0.5px;color:#006935;">
+        Offrez la salle pour Noël
+      </h1>
+      <p style="margin:0 0 14px;font-size:17px;line-height:26px;color:#0c1410;">
+        Bonjour {{{FIRST_NAME|à vous}}},
+      </p>
+      <p style="margin:0 0 14px;font-size:17px;line-height:26px;color:#0c1410;">
+        Vous connaissez la salle, vous pouvez maintenant l'offrir. Nos bons cadeaux donnent
+        1, 3, 6 ou 12 mois d'accès à Infini Mouv, frais d'inscription compris&nbsp;:
+        la personne n'a plus qu'à pousser la porte.
+      </p>
+    </td></tr>
+
+    <!-- Les 4 bons : 2 × 2 sur ordinateur, empilés sur téléphone -->
+    <tr><td class="px" style="padding:14px 40px 4px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+        <tr>
+          <td class="bon" width="49%" valign="top" style="background:#f5f8f6;border:1px solid #e4ebe6;border-radius:14px;padding:20px 20px 18px;">
+            <p style="margin:0;font-size:22px;line-height:26px;font-weight:800;color:#0c1410;">1 mois</p>
+            <p style="margin:2px 0 10px;font-size:14px;line-height:20px;color:#5a6b61;">d'accès à la salle</p>
+            <p style="margin:0 0 8px;font-size:28px;line-height:32px;font-weight:800;color:#006935;">64,80&nbsp;€</p>
+            <p style="margin:0;font-size:14px;line-height:20px;color:#5a6b61;">Frais d'inscription et QR code ou badge compris.</p>
+          </td>
+          <td class="bon-gap" width="2%" style="font-size:0;line-height:0;">&nbsp;</td>
+          <td class="bon" width="49%" valign="top" style="background:#f5f8f6;border:1px solid #e4ebe6;border-radius:14px;padding:20px 20px 18px;">
+            <p style="margin:0;font-size:22px;line-height:26px;font-weight:800;color:#0c1410;">3 mois</p>
+            <p style="margin:2px 0 10px;font-size:14px;line-height:20px;color:#5a6b61;">d'accès à la salle</p>
+            <p style="margin:0 0 8px;font-size:28px;line-height:32px;font-weight:800;color:#006935;">149,60&nbsp;€</p>
+            <p style="margin:0;font-size:14px;line-height:20px;color:#5a6b61;">Pack Starter compris&nbsp;: inscription, badge ou QR code, séance de coaching de départ.</p>
+          </td>
+        </tr>
+        <tr><td colspan="3" style="height:12px;line-height:12px;font-size:0;">&nbsp;</td></tr>
+        <tr>
+          <td class="bon" width="49%" valign="top" style="background:#f5f8f6;border:1px solid #e4ebe6;border-radius:14px;padding:20px 20px 18px;">
+            <p style="margin:0;font-size:22px;line-height:26px;font-weight:800;color:#0c1410;">6 mois</p>
+            <p style="margin:2px 0 10px;font-size:14px;line-height:20px;color:#5a6b61;">d'accès à la salle</p>
+            <p style="margin:0 0 8px;font-size:28px;line-height:32px;font-weight:800;color:#006935;">254,30&nbsp;€</p>
+            <p style="margin:0;font-size:14px;line-height:20px;color:#5a6b61;">Pack Starter compris&nbsp;: inscription, badge ou QR code, séance de coaching de départ.</p>
+          </td>
+          <td class="bon-gap" width="2%" style="font-size:0;line-height:0;">&nbsp;</td>
+          <td class="bon" width="49%" valign="top" style="background:#eef9f2;border:2px solid #006935;border-radius:14px;padding:19px 19px 17px;">
+            <p style="margin:0 0 8px;"><span style="display:inline-block;background:#9dd800;color:#0c1410;font-size:12px;line-height:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;padding:3px 9px;border-radius:999px;">Le plus généreux</span></p>
+            <p style="margin:0;font-size:22px;line-height:26px;font-weight:800;color:#0c1410;">12 mois</p>
+            <p style="margin:2px 0 10px;font-size:14px;line-height:20px;color:#5a6b61;">d'accès à la salle</p>
+            <p style="margin:0 0 8px;font-size:28px;line-height:32px;font-weight:800;color:#006935;">379,70&nbsp;€</p>
+            <p style="margin:0;font-size:14px;line-height:20px;color:#5a6b61;">Pack Starter compris&nbsp;: inscription, badge ou QR code, séance de coaching de départ.</p>
+          </td>
+        </tr>
+      </table>
+    </td></tr>
+
+    <!-- Bouton -->
+    <tr><td align="center" class="px" style="padding:26px 40px 8px;">
+      <!--[if mso]>
+      <v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" href="https://infini-mouv.fr/offrir-la-salle?utm_source=mailing&amp;utm_medium=email&amp;utm_campaign=bons-cadeaux-noel-2026" style="height:54px;v-text-anchor:middle;width:300px;" arcsize="50%" stroke="f" fillcolor="#006935">
+      <center style="color:#ffffff;font-family:Arial,sans-serif;font-size:17px;font-weight:bold;">Voir les bons cadeaux</center>
+      </v:roundrect>
+      <![endif]-->
+      <!--[if !mso]><!-->
+      <a href="https://infini-mouv.fr/offrir-la-salle?utm_source=mailing&amp;utm_medium=email&amp;utm_campaign=bons-cadeaux-noel-2026"
+         style="display:inline-block;background:#006935;color:#ffffff;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:17px;line-height:22px;font-weight:700;text-decoration:none;padding:16px 38px;border-radius:999px;">
+        Voir les bons cadeaux
+      </a>
+      <!--<![endif]-->
+    </td></tr>
+
+    <!-- Comment ça marche -->
+    <tr><td class="px" style="padding:30px 40px 6px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;">
+      <h2 style="margin:0 0 16px;font-size:22px;line-height:28px;font-weight:800;color:#006935;">Comment ça marche</h2>
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+        <tr>
+          <td width="40" valign="top" style="padding:0 0 14px;"><span style="display:inline-block;width:28px;height:28px;line-height:28px;text-align:center;border-radius:50%;background:#006935;color:#ffffff;font-size:14px;font-weight:700;">1</span></td>
+          <td valign="top" style="padding:3px 0 14px;font-size:16px;line-height:24px;color:#0c1410;"><strong>Passez à l'accueil.</strong> Choisissez la durée du bon et réglez-le sur place.</td>
+        </tr>
+        <tr>
+          <td width="40" valign="top" style="padding:0 0 14px;"><span style="display:inline-block;width:28px;height:28px;line-height:28px;text-align:center;border-radius:50%;background:#006935;color:#ffffff;font-size:14px;font-weight:700;">2</span></td>
+          <td valign="top" style="padding:3px 0 14px;font-size:16px;line-height:24px;color:#0c1410;"><strong>Repartez avec la carte.</strong> Une carte cadeau au nom de la personne, avec le nombre de mois offerts, glissée dans une enveloppe.</td>
+        </tr>
+        <tr>
+          <td width="40" valign="top" style="padding:0 0 14px;"><span style="display:inline-block;width:28px;height:28px;line-height:28px;text-align:center;border-radius:50%;background:#006935;color:#ffffff;font-size:14px;font-weight:700;">3</span></td>
+          <td valign="top" style="padding:3px 0 14px;font-size:16px;line-height:24px;color:#0c1410;"><strong>Elle vient quand elle veut.</strong> Elle ouvre son accès à l'accueil avec sa carte, puis profite de la salle 7j/7 de 6h à 23h.</td>
+        </tr>
+      </table>
+    </td></tr>
+
+    <!-- Horaires de l'accueil -->
+    <tr><td class="px" style="padding:6px 40px 34px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f5f8f6;border-radius:14px;">
+        <tr><td style="padding:18px 20px;font-size:15px;line-height:23px;color:#0c1410;">
+          <strong style="color:#006935;">L'accueil vous attend</strong><br>
+          Du lundi au vendredi, 9h30 à 12h et 14h30 à 20h<br>
+          Le samedi, 9h30 à 12h
+        </td></tr>
+      </table>
+      <p style="margin:22px 0 0;font-size:16px;line-height:24px;color:#0c1410;">
+        À bientôt à la salle,<br>
+        <strong>L'équipe Infini Mouv</strong>
+      </p>
+    </td></tr>
+
+    <!-- Pied : coordonnées + désinscription -->
+    <tr><td class="px" style="background:#0c1410;padding:26px 40px 28px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;">
+      <p style="margin:0 0 6px;font-size:15px;line-height:22px;color:#ffffff;font-weight:700;">Infini Mouv</p>
+      <p style="margin:0 0 14px;font-size:14px;line-height:21px;color:#c9d4cd;">
+        4 avenue du 11 Novembre 1918, 34300 Agde<br>
+        <a href="tel:+33986673838" style="color:#9dd800;text-decoration:none;">09 86 67 38 38</a>
+        &nbsp;·&nbsp;
+        <a href="https://infini-mouv.fr/?utm_source=mailing&amp;utm_medium=email&amp;utm_campaign=bons-cadeaux-noel-2026" style="color:#9dd800;text-decoration:none;">infini-mouv.fr</a>
+      </p>
+      <p style="margin:0;font-size:12px;line-height:18px;color:#8fa096;">
+        Vous recevez ce message parce que vous êtes adhérent d'Infini Mouv.
+        <a href="{{{RESEND_UNSUBSCRIBE_URL}}}" style="color:#c9d4cd;text-decoration:underline;">Se désinscrire</a>
+      </p>
+    </td></tr>
+
+  </table>
+
+</td></tr>
+</table>
+</body>
+</html>
