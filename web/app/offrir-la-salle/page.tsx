@@ -6,7 +6,7 @@ import Footer from "@/components/Footer";
 export const metadata: Metadata = {
   title: "Bon cadeau salle de sport à Agde : offrez 1, 3, 6 ou 12 mois",
   description:
-    "Offrez la salle Infini Mouv à Agde : bons cadeaux de 1, 3, 6 ou 12 mois d'accès, frais d'inscription compris, dès 64,80 €. En vente à l'accueil du club.",
+    "Un cadeau santé pour Noël : bons cadeaux Infini Mouv à Agde, 1, 3, 6 ou 12 mois d'accès à la salle dès 27,90 € par mois, frais d'inscription compris. En vente à l'accueil.",
   alternates: { canonical: "/offrir-la-salle" },
 };
 
@@ -17,15 +17,15 @@ export const metadata: Metadata = {
    dès 3 mois = Pack Starter 44,90 € + mois (34,90 € pour 3 et 6 mois, 27,90 € pour 12 mois).
    Vente à l'accueil. Paiement en ligne : à brancher ici plus tard (lien de paiement par bon).
    ------------------------------------------------------------------ */
-type Bon = { duree: string; prix: string; compris: string; phare?: boolean };
+type Bon = { duree: string; mensuel: string; ajout: string; total: string; phare?: boolean };
 
-const PACK_STARTER = "Pack Starter compris : frais d'inscription, badge ou QR code et séance de coaching de départ.";
-
+/* Présentation alignée sur le mailing de Noël (01/12/2026) : tarif mensuel en grand, frais d'entrée
+   dessous, total du bon en petit ; le 3 mois est mis en avant (« La plus populaire »). */
 const BONS: Bon[] = [
-  { duree: "1 mois", prix: "64,80 €", compris: "Frais d'inscription et QR code ou badge compris. Idéal pour faire découvrir la salle." },
-  { duree: "3 mois", prix: "149,60 €", compris: PACK_STARTER },
-  { duree: "6 mois", prix: "254,30 €", compris: PACK_STARTER },
-  { duree: "12 mois", prix: "379,70 €", compris: PACK_STARTER, phare: true },
+  { duree: "1 mois", mensuel: "39,90 €", ajout: "+ inscription et badge ou QR code 24,90 €", total: "64,80 €" },
+  { duree: "3 mois", mensuel: "34,90 €", ajout: "+ Pack Starter 44,90 €", total: "149,60 €", phare: true },
+  { duree: "6 mois", mensuel: "34,90 €", ajout: "+ Pack Starter 44,90 €", total: "254,30 €" },
+  { duree: "12 mois", mensuel: "27,90 €", ajout: "+ Pack Starter 44,90 €", total: "379,70 €" },
 ];
 
 const ETAPES: [string, string][] = [
@@ -67,9 +67,9 @@ export default function OffrirLaSalle() {
               <span className="sr-only"> : bons cadeaux Infini Mouv à Agde</span>
             </h1>
             <p className="svc-intro">
-              Un cadeau qui fait du bien : des mois d&apos;accès à Infini Mouv, votre salle
-              de sport à Agde, frais d&apos;inscription compris. La personne n&apos;a plus
-              qu&apos;à pousser la porte.
+              Pour Noël, offrez de la santé : des mois d&apos;accès à Infini Mouv, votre salle
+              de sport à Agde, pour bouger, se renforcer et se sentir mieux toute l&apos;année.
+              Frais d&apos;inscription compris, la personne n&apos;a plus qu&apos;à pousser la porte.
             </p>
           </div>
         </section>
@@ -87,18 +87,23 @@ export default function OffrirLaSalle() {
                   data-reveal-delay={`${i * 100}`}
                   key={b.duree}
                 >
-                  {b.phare && <span className="formule__badge">Le plus généreux</span>}
+                  {b.phare && <span className="formule__badge">La plus populaire</span>}
                   <h3 className="formule__duree">{b.duree}</h3>
                   <p className="formule__engagement">d&apos;accès à la salle</p>
                   <div className="formule__prix">
-                    <span className="formule__montant">{b.prix}</span>
+                    <span className="formule__montant">{b.mensuel}</span>
+                    <span className="formule__unite">/ mois</span>
                   </div>
-                  <p className="formule__mention">{b.compris}</p>
+                  <p className="formule__ajout">{b.ajout}</p>
+                  <p className="formule__total">Soit {b.total} le bon cadeau</p>
                 </article>
               ))}
             </div>
             <p className="bons__note">
-              En vente à l&apos;accueil du club. Accès libre 7j/7 de 6h à 23h pendant toute la durée offerte.
+              Le <strong>Pack Starter</strong> (44,90 €) comprend l&apos;inscription, le badge ou QR code et une
+              séance de coaching de départ. Le bon d&apos;un mois inclut l&apos;inscription et le badge ou QR
+              code (24,90 €), sans la séance de coaching. En vente à l&apos;accueil du club. Accès libre 7j/7 de
+              6h à 23h pendant toute la durée offerte.
             </p>
           </div>
         </section>

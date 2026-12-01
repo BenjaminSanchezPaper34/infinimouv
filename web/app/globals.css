@@ -1016,6 +1016,10 @@ body {
 @media (min-width: 760px) { .formules--4 { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 1100px) { .formules--4 { grid-template-columns: repeat(4, 1fr); } }
 .bons__note { margin-top: 22px; font-size: 15px; color: var(--im-muted); line-height: 1.6; }
+.bons__note strong { color: var(--im-ink); }
+/* Bons cadeaux : frais d'entrée sous le tarif mensuel, total du bon en pied de carte */
+.formule__ajout { font-size: 15px; font-weight: 600; color: var(--im-ink); line-height: 1.45; flex: 1 1 auto; }
+.formule__total { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--im-line); font-size: 14.5px; color: var(--im-muted); }
 .bons-etapes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 18px; counter-reset: none; }
 @media (min-width: 900px) { .bons-etapes { grid-template-columns: repeat(3, 1fr); gap: 24px; } }
 .bons-etape { background: #fff; border: 1px solid var(--im-line); border-radius: var(--radius-lg); padding: 24px 22px; }

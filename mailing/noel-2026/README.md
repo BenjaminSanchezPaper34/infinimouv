@@ -12,8 +12,8 @@ Mailing commercial Infini Mouv géré par Paper34, envoyé par le compte Resend 
 ## Réglages du broadcast
 - Expéditeur : `Infini Mouv <offres@infini-mouv.fr>` · Répondre à : `agde@infini-mouv.fr`
 - Liste : « Adhérents actifs » (export Deciplus, venus depuis moins de 60 jours)
-- Objet : **Offrez la salle pour Noël**
-- Pré-en-tête (déjà dans le HTML) : Bons cadeaux de 1 à 12 mois à la salle, frais d'inscription compris, en vente à l'accueil.
+- Objet : **Un cadeau santé pour Noël : offrez la salle**
+- Pré-en-tête (déjà dans le HTML) : Un cadeau santé : des mois d'accès à la salle dès 27,90 € par mois, en vente à l'accueil.
 - Prénom : `{{{FIRST_NAME|à vous}}}` (« Bonjour à vous, » si le prénom manque)
 - Désinscription : `{{{RESEND_UNSUBSCRIBE_URL}}}` + en-tête List-Unsubscribe automatique
 - Lien suivi : `utm_source=mailing&utm_medium=email&utm_campaign=bons-cadeaux-noel-2026`
