@@ -55,6 +55,8 @@ export default function Footer() {
             <a href="/tarifs">Tarifs</a>
             <span aria-hidden="true">·</span>
             <a href="/cours-collectifs">Cours collectifs</a>
+            <span aria-hidden="true">·</span>
+            <a href="/offrir-la-salle">Offrir la salle</a>
           </nav>
         </div>
         <div className="footer__deco" aria-hidden="true">

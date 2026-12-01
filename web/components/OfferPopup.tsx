@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useConsent } from "@/components/Consent";
-import { OFFRE, CLE_POPUP, offreEnCours, popupDisponible, tempsFortEnCours } from "@/lib/offre";
+import { OFFRE, CLE_POPUP, popupDisponible, sollicitationEnCours, tempsFortEnCours } from "@/lib/offre";
 
 /* Popup de la promotion en cours (configuration : lib/offre.ts).
    Ne réapparaît pas une fois fermé (mémorisé en localStorage).
@@ -20,19 +20,22 @@ export default function OfferPopup() {
 
   // Un temps fort avec visuel (soirée des 10 ans) remplace le popup du mois,
   // sur tous les formats et avec sa propre clé de mémorisation.
-  const special = typeof window === "undefined" ? null : tempsFortEnCours()?.popup ?? null;
-  const cle = special ? special.cle : CLE_POPUP;
+  const temps = typeof window === "undefined" ? null : tempsFortEnCours();
+  const special = temps?.popup ?? null;
+  // Temps fort sans visuel (bons cadeaux…) : popup texte aux couleurs du site.
+  const texte = temps?.popupTexte ?? null;
+  const cle = special ? special.cle : texte ? texte.cle : CLE_POPUP;
 
   useEffect(() => {
-    if (!offreEnCours() || !pret) return;
-    if (!special && !popupDisponible()) return;
+    if (!sollicitationEnCours() || !pret) return;
+    if (!special && !texte && !popupDisponible()) return;
     try {
       if (localStorage.getItem(cle) === "closed") return; // déjà fermé
     } catch {}
     const mobile = window.matchMedia("(max-width: 640px)").matches;
     const t = setTimeout(() => setOpen(true), mobile ? DELAI_MOBILE : DELAI_DESKTOP);
     return () => clearTimeout(t);
-  }, [pret, cle, special]);
+  }, [pret, cle, special, texte]);
 
   function close() {
     setOpen(false);
@@ -57,14 +60,26 @@ export default function OfferPopup() {
       className="offer"
       role="dialog"
       aria-modal="true"
-      aria-label={`Offre en cours : ${OFFRE.bandeau.accroche}`}
+      aria-label={texte ? texte.titre : `Offre en cours : ${OFFRE.bandeau.accroche}`}
       onClick={close}
     >
-      <div className={`offer__box${special ? " offer__box--portrait" : ""}`} onClick={(e) => e.stopPropagation()}>
+      <div
+        className={`offer__box${special ? " offer__box--portrait" : ""}${texte ? " offer__box--texte" : ""}`}
+        onClick={(e) => e.stopPropagation()}
+      >
         <button className="offer__close" onClick={close} aria-label="Fermer">
           ×
         </button>
-        {special ? (
+        {texte ? (
+          <div className="offer-texte">
+            <p className="offer-texte__surtitre">{texte.surtitre}</p>
+            <p className="offer-texte__titre">{texte.titre}</p>
+            <p className="offer-texte__texte">{texte.texte}</p>
+            <a className="btn btn--light offer-texte__cta" href={texte.lien} onClick={close}>
+              {texte.cta}
+            </a>
+          </div>
+        ) : special ? (
           <a href="/#soiree" className="offer__link" onClick={close}>
             <img src={special.visuel} alt={special.alt} />
           </a>

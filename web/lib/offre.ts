@@ -51,6 +51,8 @@ export type TempsFort = {
   lien: string;
   /** Visuel portrait qui remplace le popup du mois (mobile ET desktop). */
   popup?: { cle: string; visuel: string; alt: string };
+  /** Popup sans visuel : titre, texte et bouton, aux couleurs du site. */
+  popupTexte?: { cle: string; surtitre: string; titre: string; texte: string; cta: string; lien: string };
 };
 
 /** Soirée des 10 ans, jeudi 16 octobre 2026 à 18h30.
@@ -91,6 +93,26 @@ export const TEMPS_FORTS: TempsFort[] = [
     lien: "/#soiree",
     popup: POPUP_SOIREE,
   },
+  {
+    /* Bons cadeaux de Noël : prix normal, sans remise (décision de Cyril, 01/12/2026).
+       Vente à l'accueil ; paiement en ligne prévu plus tard. */
+    id: "bons-cadeaux-noel-2026",
+    debut: new Date("2026-12-01T00:00:00+01:00"),
+    fin: new Date("2026-12-25T00:00:00+01:00"),
+    accroche: "Noël : offrez la salle",
+    offre: "bons cadeaux de 1 à 12 mois",
+    condition: "dès 64,80 €, en vente à l'accueil",
+    pastille: "Voir les bons cadeaux",
+    lien: "/offrir-la-salle",
+    popupTexte: {
+      cle: "im-offer-bons-cadeaux-noel-2026",
+      surtitre: "Idée cadeau",
+      titre: "Offrez la salle pour Noël",
+      texte: "Bons cadeaux de 1, 3, 6 ou 12 mois d'accès à Infini Mouv, frais d'inscription compris. En vente à l'accueil du club.",
+      cta: "Voir les bons cadeaux",
+      lien: "/offrir-la-salle",
+    },
+  },
 ];
 
 /** Le temps fort en cours, s'il y en a un. */
@@ -100,7 +122,8 @@ export function tempsFortEnCours(maintenant = new Date()) {
 
 /** La section Soirée de l'accueil s'affiche jusqu'au lendemain de la soirée. */
 export function soireeAVenir(maintenant = new Date()) {
-  return maintenant < TEMPS_FORTS[TEMPS_FORTS.length - 1].fin;
+  const jourJ = TEMPS_FORTS.find((t) => t.id === "soiree-10-ans-jour-j");
+  return !!jourJ && maintenant < jourJ.fin;
 }
 
 export const CLE_POPUP = `im-offer-${OFFRE.id}`;
@@ -109,6 +132,11 @@ export const CLE_BANDEAU = `im-offer-banner-${OFFRE.id}`;
 /** La promo est-elle en cours à cet instant (heure du visiteur) ? */
 export function offreEnCours(maintenant = new Date()) {
   return maintenant >= OFFRE.debut && maintenant < OFFRE.fin;
+}
+
+/** Promo du mois ou temps fort en cours : le popup et le bandeau peuvent s'afficher. */
+export function sollicitationEnCours(maintenant = new Date()) {
+  return offreEnCours(maintenant) || tempsFortEnCours(maintenant) !== null;
 }
 
 /** Jours restants, jour de fin inclus (« Dernier jour » le 31). */

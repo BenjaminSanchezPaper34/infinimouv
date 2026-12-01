@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useConsent } from "@/components/Consent";
 import { EVENT_FERME } from "@/components/OfferPopup";
-import { OFFRE, CLE_POPUP, CLE_BANDEAU, offreEnCours, joursRestants, popupDisponible, tempsFortEnCours } from "@/lib/offre";
+import { OFFRE, CLE_POPUP, CLE_BANDEAU, joursRestants, popupDisponible, sollicitationEnCours, tempsFortEnCours } from "@/lib/offre";
 
 /* Bandeau de rappel de la promotion en cours (configuration : lib/offre.ts) —
    fixé en bas, fermable, s'éteint seul à la fin de l'offre.
@@ -18,12 +18,12 @@ export default function OfferBanner() {
   const cle = temps ? `im-offer-banner-${temps.id}` : CLE_BANDEAU;
 
   useEffect(() => {
-    if (!offreEnCours() || !pret) return;
+    if (!sollicitationEnCours() || !pret) return;
     try {
       if (localStorage.getItem(cle) === "closed") return; // déjà fermé
       // Le bandeau attend la fermeture du popup en cours (soirée ou mois).
-      const clePopup = temps?.popup?.cle ?? CLE_POPUP;
-      const popupPossible = temps?.popup ? true : popupDisponible();
+      const clePopup = temps?.popup?.cle ?? temps?.popupTexte?.cle ?? CLE_POPUP;
+      const popupPossible = temps?.popup || temps?.popupTexte ? true : popupDisponible();
       if (!popupPossible || localStorage.getItem(clePopup) === "closed") {
         setShow(true);
         return;

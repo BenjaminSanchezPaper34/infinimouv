@@ -1009,3 +1009,32 @@ body {
 /* Le © du footer est un lien discret (prévisualisation inscription en ligne) :
    même couleur que le texte, aucun soulignement — invisible au visiteur. */
 .footer__copy-lien { color: inherit; text-decoration: none; cursor: default; }
+
+/* ============================================================
+   BONS CADEAUX (/offrir-la-salle) et popup texte des temps forts
+   ============================================================ */
+@media (min-width: 760px) { .formules--4 { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1100px) { .formules--4 { grid-template-columns: repeat(4, 1fr); } }
+.bons__note { margin-top: 22px; font-size: 15px; color: var(--im-muted); line-height: 1.6; }
+.bons-etapes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 18px; counter-reset: none; }
+@media (min-width: 900px) { .bons-etapes { grid-template-columns: repeat(3, 1fr); gap: 24px; } }
+.bons-etape { background: #fff; border: 1px solid var(--im-line); border-radius: var(--radius-lg); padding: 24px 22px; }
+.bons-etape__num { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
+  background: var(--im-green-700); color: #fff; font-family: var(--font-display); font-style: italic; font-weight: 900; font-size: 20px; }
+.bons-etape__titre { margin: 14px 0 6px; font-family: var(--font-body); font-weight: 700; font-size: 18px; color: var(--im-ink); }
+.bons-etape__texte { font-size: 16px; color: var(--im-ink-2); line-height: 1.55; }
+.bons-accueil { display: grid; gap: 24px; align-items: end; }
+@media (min-width: 900px) { .bons-accueil { grid-template-columns: 1fr auto; } }
+.bons-horaires { display: grid; gap: 10px; margin: 0; }
+.bons-horaires div { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 17px; }
+.bons-horaires dt { font-weight: 700; color: var(--im-ink); min-width: 190px; }
+.bons-horaires dd { margin: 0; color: var(--im-ink-2); }
+
+/* Popup texte (temps fort sans visuel) */
+.offer__box--texte { width: min(460px, 100%); background: linear-gradient(160deg, var(--im-green-700), var(--im-green-900)); color: #fff; }
+.offer-texte { padding: 40px 32px 34px; text-align: center; }
+.offer-texte__surtitre { font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: .8px; color: var(--im-lime); }
+.offer-texte__titre { margin-top: 10px; font-family: var(--font-display); font-style: italic; font-weight: 900; text-transform: uppercase;
+  font-size: clamp(30px, 7vw, 40px); line-height: 1.02; }
+.offer-texte__texte { margin-top: 14px; font-size: 16px; line-height: 1.55; color: rgba(255,255,255,.88); }
+.offer-texte__cta { margin-top: 24px; }
