@@ -19,6 +19,8 @@ export default function OfferBanner() {
 
   useEffect(() => {
     if (!sollicitationEnCours() || !pret) return;
+    // Pas de sollicitation sur la page vers laquelle elle renvoie (bons cadeaux…).
+    if (temps?.lien && window.location.pathname === temps.lien) return;
     try {
       if (localStorage.getItem(cle) === "closed") return; // déjà fermé
       // Le bandeau attend la fermeture du popup en cours (soirée ou mois).

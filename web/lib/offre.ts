@@ -99,7 +99,7 @@ export const TEMPS_FORTS: TempsFort[] = [
     id: "bons-cadeaux-noel-2026",
     debut: new Date("2026-12-01T00:00:00+01:00"),
     fin: new Date("2026-12-25T00:00:00+01:00"),
-    accroche: "Noël : offrez la salle",
+    accroche: "Offrez la salle pour Noël",
     offre: "bons cadeaux de 1 à 12 mois",
     condition: "dès 64,80 €, en vente à l'accueil",
     pastille: "Voir les bons cadeaux",

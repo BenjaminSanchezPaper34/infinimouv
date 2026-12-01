@@ -28,6 +28,8 @@ export default function OfferPopup() {
 
   useEffect(() => {
     if (!sollicitationEnCours() || !pret) return;
+    // Pas de sollicitation sur la page vers laquelle elle renvoie (bons cadeaux…).
+    if (temps?.lien && window.location.pathname === temps.lien) return;
     if (!special && !texte && !popupDisponible()) return;
     try {
       if (localStorage.getItem(cle) === "closed") return; // déjà fermé
