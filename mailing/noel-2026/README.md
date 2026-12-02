@@ -17,7 +17,7 @@ Mailing commercial Infini Mouv géré par Paper34, envoyé par le compte Resend 
 - Prénom : `{{{FIRST_NAME|à vous}}}` (« Bonjour à vous, » si le prénom manque)
 - Désinscription : `{{{RESEND_UNSUBSCRIBE_URL}}}` + en-tête List-Unsubscribe automatique
 - Lien suivi : `utm_source=mailing&utm_medium=email&utm_campaign=bons-cadeaux-noel-2026`
-- Vente en ligne (02/12) : chaque carte du mail a son bouton « Offrir en ligne » qui mène droit au lien de paiement
+- Vente en ligne (02/12) : chaque carte du mail a son bouton « Offrir » qui mène droit au lien de paiement
   Stripe du bon (mêmes liens que /offrir-la-salle, UTM ajoutées) ; le grand bouton mène toujours à la page.
   Les clics par bouton se lisent dans Resend, les ventes dans Stripe.
 
