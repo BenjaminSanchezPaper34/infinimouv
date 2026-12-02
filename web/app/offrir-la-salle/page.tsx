@@ -62,7 +62,7 @@ const FAQ: [string, string][] = [
 ];
 
 const HORAIRES_ACCUEIL: [string, string][] = [
-  ["Du lundi au vendredi", "9h30 à 12h et 14h30 à 20h"],
+  ["Du lundi au vendredi", "9h30 à 12h et 14h30 à 19h"],
   ["Le samedi", "9h30 à 12h"],
 ];
 
