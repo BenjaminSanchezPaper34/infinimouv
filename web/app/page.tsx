@@ -190,7 +190,7 @@ export default function Home() {
                   </div>
                 </div>
                 <p className="pricing__note">
-                  *Tarif pour un engagement de 12 mois sans option. Formules
+                  *Vrai prix mensuel (12 prélèvements par an, pas toutes les 4 semaines), pour un engagement de 12 mois sans option. Formules
                   3&nbsp;mois (34,90&nbsp;€) et sans engagement (39,90&nbsp;€)
                   également disponibles —{" "}
                   <a href="/tarifs">voir tous les tarifs et conditions</a>.

@@ -87,6 +87,7 @@ const CONDITIONS = [
 ];
 
 const FAQ_TARIFS: [string, string][] = [
+  ["Le prix est-il par mois ou toutes les 4 semaines ?", "Par mois. Nos tarifs (27,90 €, 34,90 € ou 39,90 €) sont de vrais prix mensuels : 12 prélèvements par an. Un tarif affiché « toutes les 4 semaines » donne 13 prélèvements par an, soit un mois de plus à payer chaque année."],
   ["Combien coûte un abonnement à la salle de sport Infini Mouv ?", "Trois formules : 39,90 €/mois sans engagement (1 mois), 34,90 €/mois avec un engagement de 3 mois, et 27,90 €/mois avec un engagement de 12 mois. Les options Confort (+5 €) et Premium (+15 €) s'ajoutent librement."],
   ["Y a-t-il un abonnement sans engagement ?", "Oui, la formule 1 mois à 39,90 €/mois est sans engagement de durée : elle se renouvelle de mois en mois et peut être résiliée avec un préavis d'un mois."],
   ["Les cours collectifs sont-ils compris dans l'abonnement ?", "Les cours vidéo Les Mills® sont compris dans l'abonnement de base. Les cours collectifs encadrés par un coach (C.A.F., Zumba, Pilates, Body Pump, Body Sculpt, Yoga, Stretching, Cross Training) font partie de l'option Confort, à 5 € par mois."],
@@ -164,6 +165,30 @@ export default function Tarifs() {
                   </a>
                 </article>
               ))}
+            </div>
+
+            {/* Argument « vrai mois » (demande de Benjamin et Cyril, 02/12/2026) :
+                comparaison générique, aucun concurrent nommé, chiffres vérifiables. */}
+            <div className="vrai-mois" data-reveal>
+              <h3 className="vrai-mois__titre">Un mois, c&apos;est un mois</h3>
+              <p className="vrai-mois__texte">
+                Certaines salles affichent leur prix «&nbsp;toutes les 4 semaines&nbsp;». Une année
+                compte 52 semaines&nbsp;: cela fait 13 prélèvements par an, pas 12. Chez Infini Mouv,
+                le prix affiché est un vrai prix mensuel.
+              </p>
+              <dl className="vrai-mois__calcul">
+                <div className="vrai-mois__ligne vrai-mois__ligne--nous">
+                  <dt>27,90&nbsp;€ par mois, chez nous</dt>
+                  <dd>12 × 27,90&nbsp;€ = <strong>334,80&nbsp;€ par an</strong></dd>
+                </div>
+                <div className="vrai-mois__ligne">
+                  <dt>27,90&nbsp;€ toutes les 4 semaines</dt>
+                  <dd>13 × 27,90&nbsp;€ = <strong>362,70&nbsp;€ par an</strong></dd>
+                </div>
+              </dl>
+              <p className="vrai-mois__conclusion">
+                À prix affiché égal, un tarif sur 4 semaines vous fait payer un mois de plus chaque année.
+              </p>
             </div>
           </div>
         </section>
