@@ -31,7 +31,7 @@ export const metadata: Metadata = {
    Bons cadeaux : prix normal, sans remise (décision de Cyril, 01/12/2026).
    Prix = frais d'entrée + mois au tarif de la durée :
    1 mois = frais réduits 24,90 € (inscription + badge ou QR code) + 39,90 € ;
-   dès 3 mois = Pack Starter 44,90 € + mois (34,90 € pour 3 et 6 mois, 27,90 € pour 12 mois).
+   dès 3 mois = Pack Starter 44,90 € (affiché « badge d'accès + coaching d'initiation », 02/12/2026) + mois (34,90 € pour 3 et 6 mois, 27,90 € pour 12 mois).
    Vente à l'accueil ou en ligne (liens de paiement Stripe du compte Infini Mouv, créés le 01/12/2026).
    ------------------------------------------------------------------ */
 type Bon = { duree: string; mensuel: string; ajout: string; total: string; prix: number; lien: string; phare?: boolean };
@@ -39,10 +39,10 @@ type Bon = { duree: string; mensuel: string; ajout: string; total: string; prix:
 /* Présentation alignée sur le mailing de Noël (01/12/2026) : tarif mensuel en grand, frais d'entrée
    dessous, total du bon en petit ; le 3 mois est mis en avant (« La plus populaire »). */
 const BONS: Bon[] = [
-  { duree: "1 mois", mensuel: "39,90 €", ajout: "+ inscription et badge ou QR code 24,90 €", total: "64,80 €", prix: 64.80, lien: "https://buy.stripe.com/28E00i20j3Pc4md1tedEs00" },
-  { duree: "3 mois", mensuel: "34,90 €", ajout: "+ Pack Starter 44,90 €", total: "149,60 €", prix: 149.60, lien: "https://buy.stripe.com/eVqdR834n71og4Vgo8dEs01", phare: true },
-  { duree: "6 mois", mensuel: "34,90 €", ajout: "+ Pack Starter 44,90 €", total: "254,30 €", prix: 254.30, lien: "https://buy.stripe.com/9B66oG0WfclI1a16NydEs02" },
-  { duree: "12 mois", mensuel: "27,90 €", ajout: "+ Pack Starter 44,90 €", total: "379,70 €", prix: 379.70, lien: "https://buy.stripe.com/bJebJ0awPdpM2e50padEs03" },
+  { duree: "1 mois", mensuel: "39,90 €", ajout: "+ badge d'accès 24,90 €", total: "64,80 €", prix: 64.80, lien: "https://buy.stripe.com/28E00i20j3Pc4md1tedEs00" },
+  { duree: "3 mois", mensuel: "34,90 €", ajout: "+ badge d'accès + coaching d'initiation 44,90 €", total: "149,60 €", prix: 149.60, lien: "https://buy.stripe.com/eVqdR834n71og4Vgo8dEs01", phare: true },
+  { duree: "6 mois", mensuel: "34,90 €", ajout: "+ badge d'accès + coaching d'initiation 44,90 €", total: "254,30 €", prix: 254.30, lien: "https://buy.stripe.com/9B66oG0WfclI1a16NydEs02" },
+  { duree: "12 mois", mensuel: "27,90 €", ajout: "+ badge d'accès + coaching d'initiation 44,90 €", total: "379,70 €", prix: 379.70, lien: "https://buy.stripe.com/bJebJ0awPdpM2e50padEs03" },
 ];
 
 const ETAPES: [string, string][] = [
@@ -58,7 +58,7 @@ const FAQ: [string, string][] = [
   ["Comment récupérer la carte cadeau ?", "Présentez votre reçu à l'accueil, sur votre téléphone ou imprimé : on vous remet la carte cadeau au nom de la personne, dans son enveloppe."],
   ["Combien de temps le bon est-il valable ?", "Le bon doit être activé dans les 12 mois suivant l'achat. La durée offerte commence le jour où la personne active son accès à l'accueil."],
   ["Peut-on changer le nom de la personne qui reçoit le bon ?", "Non, le bon est nominatif : le nom indiqué à l'achat ne peut plus être modifié ensuite."],
-  ["Que comprend le bon cadeau ?", "L'accès libre à la salle 7j/7 de 6h à 23h (musculation, cardio, cross-training, cours vidéo, vestiaires et douches) et les frais d'entrée. Dès 3 mois, le Pack Starter ajoute une séance de coaching de départ."],
+  ["Que comprend le bon cadeau ?", "L'accès libre à la salle 7j/7 de 6h à 23h (musculation, cardio, cross-training, cours vidéo, vestiaires et douches) et les frais d'entrée. Dès 3 mois, le bon inclut aussi une séance de coaching d'initiation."],
 ];
 
 const HORAIRES_ACCUEIL: [string, string][] = [
@@ -165,9 +165,8 @@ export default function OffrirLaSalle() {
               ))}
             </div>
             <p className="bons__note">
-              Le <strong>Pack Starter</strong> (44,90 €) comprend l&apos;inscription, le badge ou QR code et une
-              séance de coaching de départ. Le bon d&apos;un mois inclut l&apos;inscription et le badge ou QR
-              code (24,90 €), sans la séance de coaching. En ligne par carte bancaire (paiement sécurisé) ou à
+              Le badge d&apos;accès (badge ou QR code) comprend l&apos;inscription au club. Dès 3 mois, le bon
+              inclut aussi une séance de coaching d&apos;initiation pour bien démarrer. En ligne par carte bancaire (paiement sécurisé) ou à
               l&apos;accueil du club. Accès libre 7j/7 de 6h à 23h pendant toute la durée offerte. Voir les{" "}
               <a href="/conditions-bons-cadeaux">conditions de vente des bons cadeaux</a>.
             </p>
