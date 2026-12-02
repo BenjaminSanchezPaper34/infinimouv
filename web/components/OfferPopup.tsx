@@ -62,7 +62,7 @@ export default function OfferPopup() {
       className="offer"
       role="dialog"
       aria-modal="true"
-      aria-label={texte ? texte.titre : `Offre en cours : ${OFFRE.bandeau.accroche}`}
+      aria-label={texte ? texte.titre : special && temps ? temps.accroche : `Offre en cours : ${OFFRE.bandeau.accroche}`}
       onClick={close}
     >
       <div
@@ -82,7 +82,7 @@ export default function OfferPopup() {
             </a>
           </div>
         ) : special ? (
-          <a href="/#soiree" className="offer__link" onClick={close}>
+          <a href={temps?.lien ?? "/"} className="offer__link" onClick={close}>
             <img src={special.visuel} alt={special.alt} />
           </a>
         ) : (

@@ -104,13 +104,12 @@ export const TEMPS_FORTS: TempsFort[] = [
     condition: "dès 27,90 € par mois, en ligne ou à l'accueil",
     pastille: "Voir les bons cadeaux",
     lien: "/offrir-la-salle",
-    popupTexte: {
-      cle: "im-offer-bons-cadeaux-noel-2026",
-      surtitre: "Un cadeau santé",
-      titre: "Offrez la salle pour Noël",
-      texte: "Offrez de la santé : des bons cadeaux de 1, 3, 6 ou 12 mois d'accès à Infini Mouv pour bouger et se sentir mieux, frais d'inscription compris. En vente en ligne ou à l'accueil du club.",
-      cta: "Voir les bons cadeaux",
-      lien: "/offrir-la-salle",
+    /* Visuel = post Instagram « Offrez le sport en cadeau » (POSTS-1080x1440-INFINIMOUV.indd, page 1),
+       exporté le 02/12/2026. Nouvelle clé : le visuel remplace le popup texte des 1er et 2 décembre. */
+    popup: {
+      cle: "im-offer-bons-cadeaux-noel-2026-visuel",
+      visuel: "/images/offre-bons-cadeaux-noel.webp",
+      alt: "Nouveau chez Infini Mouv : offrez le sport en cadeau. Bon cadeau salle de sport, disponible à l'accueil et en ligne. 4 avenue du 11 Novembre 1918, 34300 Agde, 09 86 67 38 38, infini-mouv.fr",
     },
   },
 ];
