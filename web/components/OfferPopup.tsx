@@ -5,7 +5,8 @@ import { useConsent } from "@/components/Consent";
 import { OFFRE, CLE_POPUP, popupDisponible, sollicitationEnCours, tempsFortEnCours } from "@/lib/offre";
 
 /* Popup de la promotion en cours (configuration : lib/offre.ts).
-   Ne réapparaît pas une fois fermé (mémorisé en localStorage).
+   Revient à chaque nouvelle visite, même s'il a été fermé : la fermeture n'est
+   retenue que pour la visite en cours (sessionStorage, demande de Benjamin du 02/12/2026).
    Coupé sur un format tant que son visuel n'est pas déposé. */
 export const EVENT_FERME = "im-offer-popup-closed";
 
@@ -32,7 +33,7 @@ export default function OfferPopup() {
     if (temps?.lien && window.location.pathname === temps.lien) return;
     if (!special && !texte && !popupDisponible()) return;
     try {
-      if (localStorage.getItem(cle) === "closed") return; // déjà fermé
+      if (sessionStorage.getItem(cle) === "closed") return; // déjà fermé pendant cette visite
     } catch {}
     const mobile = window.matchMedia("(max-width: 640px)").matches;
     const t = setTimeout(() => setOpen(true), mobile ? DELAI_MOBILE : DELAI_DESKTOP);
@@ -42,7 +43,7 @@ export default function OfferPopup() {
   function close() {
     setOpen(false);
     try {
-      localStorage.setItem(cle, "closed");
+      sessionStorage.setItem(cle, "closed");
     } catch {}
     // Prévient le bandeau de rappel qu'il peut prendre le relais.
     window.dispatchEvent(new Event(EVENT_FERME));

@@ -26,7 +26,7 @@ export default function OfferBanner() {
       // Le bandeau attend la fermeture du popup en cours (soirée ou mois).
       const clePopup = temps?.popup?.cle ?? temps?.popupTexte?.cle ?? CLE_POPUP;
       const popupPossible = temps?.popup || temps?.popupTexte ? true : popupDisponible();
-      if (!popupPossible || localStorage.getItem(clePopup) === "closed") {
+      if (!popupPossible || sessionStorage.getItem(clePopup) === "closed") {
         setShow(true);
         return;
       }
