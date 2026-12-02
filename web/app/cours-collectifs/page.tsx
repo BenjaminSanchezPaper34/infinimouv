@@ -9,7 +9,7 @@ import { COURS } from "@/lib/cours";
 export const metadata: Metadata = {
   title: "Cours collectifs à Agde : Pilates, Yoga, Body Pump, Zumba",
   description:
-    "Pilates, Yoga, Body Pump, Body Sculpt, C.A.F., Stretching, Zumba et Cross Training encadrés par un coach, le midi et le soir. Planning et réservation sur l'app Xplor Active.",
+    "Pilates à Agde le jeudi (12h15 et 19h15), Yoga, Body Pump, Body Sculpt, C.A.F., Stretching, Zumba et Cross Training encadrés par un coach. Planning et réservation sur l'app Xplor Active.",
   alternates: { canonical: "/cours-collectifs" },
 };
 

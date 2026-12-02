@@ -96,7 +96,7 @@ export const metadata: Metadata = {
     template: "%s | Infini Mouv Agde",
   },
   description:
-    "Salle de sport à Agde dès 27,90 €/mois, ou sans engagement à 39,90 €. Accès libre 7j/7 de 6h à 23h, machines Matrix, coachs et cours collectifs.",
+    "Salle de sport à Agde, à quelques minutes du Cap d'Agde : dès 27,90 €/mois ou 39,90 € sans engagement. Accès libre 7j/7 de 6h à 23h, coachs et cours.",
   keywords: [
     "salle de sport Agde",
     "musculation Agde",
