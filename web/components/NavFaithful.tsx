@@ -7,6 +7,7 @@ const LINKS = [
   ["/services-equipements", "La salle"],
   ["/cours-collectifs", "Cours"],
   ["/tarifs", "Tarifs"],
+  ["/offrir-la-salle", "Bons cadeaux"],
   ["/#contact", "Contact"],
 ];
 

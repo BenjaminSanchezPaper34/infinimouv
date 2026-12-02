@@ -95,20 +95,20 @@ export const TEMPS_FORTS: TempsFort[] = [
   },
   {
     /* Bons cadeaux de Noël : prix normal, sans remise (décision de Cyril, 01/12/2026).
-       Vente à l'accueil ; paiement en ligne prévu plus tard. */
+       Vente en ligne (liens Stripe) ou à l'accueil depuis le 02/12/2026. */
     id: "bons-cadeaux-noel-2026",
     debut: new Date("2026-12-01T00:00:00+01:00"),
     fin: new Date("2026-12-25T00:00:00+01:00"),
     accroche: "Offrez la salle pour Noël",
     offre: "bons cadeaux de 1 à 12 mois",
-    condition: "dès 27,90 € par mois, en vente à l'accueil",
+    condition: "dès 27,90 € par mois, en ligne ou à l'accueil",
     pastille: "Voir les bons cadeaux",
     lien: "/offrir-la-salle",
     popupTexte: {
       cle: "im-offer-bons-cadeaux-noel-2026",
       surtitre: "Un cadeau santé",
       titre: "Offrez la salle pour Noël",
-      texte: "Offrez de la santé : des bons cadeaux de 1, 3, 6 ou 12 mois d'accès à Infini Mouv pour bouger et se sentir mieux, frais d'inscription compris. En vente à l'accueil du club.",
+      texte: "Offrez de la santé : des bons cadeaux de 1, 3, 6 ou 12 mois d'accès à Infini Mouv pour bouger et se sentir mieux, frais d'inscription compris. En vente en ligne ou à l'accueil du club.",
       cta: "Voir les bons cadeaux",
       lien: "/offrir-la-salle",
     },

@@ -3,11 +3,28 @@ import Motion from "@/components/Motion";
 import NavFaithful from "@/components/NavFaithful";
 import Footer from "@/components/Footer";
 
+const DESC =
+  "Bon cadeau salle de sport à Agde : offrez 1, 3, 6 ou 12 mois d'accès à Infini Mouv, dès 27,90 € par mois, inscription comprise. Achat en ligne ou à l'accueil, carte cadeau à retirer au club.";
+
 export const metadata: Metadata = {
   title: "Bon cadeau salle de sport à Agde : offrez 1, 3, 6 ou 12 mois",
-  description:
-    "Un cadeau santé pour Noël : bons cadeaux Infini Mouv à Agde, 1, 3, 6 ou 12 mois d'accès à la salle dès 27,90 € par mois, frais d'inscription compris. En vente à l'accueil.",
+  description: DESC,
   alternates: { canonical: "/offrir-la-salle" },
+  openGraph: {
+    type: "website",
+    locale: "fr_FR",
+    url: "https://infini-mouv.fr/offrir-la-salle",
+    siteName: "Infini Mouv",
+    title: "Offrez la salle : bons cadeaux Infini Mouv à Agde",
+    description: DESC,
+    images: [{ url: "/images/og-image.jpg", width: 1200, height: 630, alt: "Infini Mouv, salle de sport à Agde" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Offrez la salle : bons cadeaux Infini Mouv à Agde",
+    description: DESC,
+    images: ["/images/og-image.jpg"],
+  },
 };
 
 /* ------------------------------------------------------------------
@@ -17,21 +34,31 @@ export const metadata: Metadata = {
    dès 3 mois = Pack Starter 44,90 € + mois (34,90 € pour 3 et 6 mois, 27,90 € pour 12 mois).
    Vente à l'accueil ou en ligne (liens de paiement Stripe du compte Infini Mouv, créés le 01/12/2026).
    ------------------------------------------------------------------ */
-type Bon = { duree: string; mensuel: string; ajout: string; total: string; lien: string; phare?: boolean };
+type Bon = { duree: string; mensuel: string; ajout: string; total: string; prix: number; lien: string; phare?: boolean };
 
 /* Présentation alignée sur le mailing de Noël (01/12/2026) : tarif mensuel en grand, frais d'entrée
    dessous, total du bon en petit ; le 3 mois est mis en avant (« La plus populaire »). */
 const BONS: Bon[] = [
-  { duree: "1 mois", mensuel: "39,90 €", ajout: "+ inscription et badge ou QR code 24,90 €", total: "64,80 €", lien: "https://buy.stripe.com/28E00i20j3Pc4md1tedEs00" },
-  { duree: "3 mois", mensuel: "34,90 €", ajout: "+ Pack Starter 44,90 €", total: "149,60 €", lien: "https://buy.stripe.com/eVqdR834n71og4Vgo8dEs01", phare: true },
-  { duree: "6 mois", mensuel: "34,90 €", ajout: "+ Pack Starter 44,90 €", total: "254,30 €", lien: "https://buy.stripe.com/9B66oG0WfclI1a16NydEs02" },
-  { duree: "12 mois", mensuel: "27,90 €", ajout: "+ Pack Starter 44,90 €", total: "379,70 €", lien: "https://buy.stripe.com/bJebJ0awPdpM2e50padEs03" },
+  { duree: "1 mois", mensuel: "39,90 €", ajout: "+ inscription et badge ou QR code 24,90 €", total: "64,80 €", prix: 64.80, lien: "https://buy.stripe.com/28E00i20j3Pc4md1tedEs00" },
+  { duree: "3 mois", mensuel: "34,90 €", ajout: "+ Pack Starter 44,90 €", total: "149,60 €", prix: 149.60, lien: "https://buy.stripe.com/eVqdR834n71og4Vgo8dEs01", phare: true },
+  { duree: "6 mois", mensuel: "34,90 €", ajout: "+ Pack Starter 44,90 €", total: "254,30 €", prix: 254.30, lien: "https://buy.stripe.com/9B66oG0WfclI1a16NydEs02" },
+  { duree: "12 mois", mensuel: "27,90 €", ajout: "+ Pack Starter 44,90 €", total: "379,70 €", prix: 379.70, lien: "https://buy.stripe.com/bJebJ0awPdpM2e50padEs03" },
 ];
 
 const ETAPES: [string, string][] = [
   ["Achetez le bon", "En ligne par carte bancaire, ou sur place à l'accueil. En ligne, vous recevez votre reçu par e-mail."],
   ["Récupérez la carte à l'accueil", "Sur présentation du reçu, une carte cadeau au nom de la personne, avec le nombre de mois offerts, glissée dans une enveloppe : prête pour le pied du sapin."],
   ["Elle vient quand elle veut", "La personne se présente à l'accueil avec sa carte pour ouvrir son accès, puis profite de la salle 7j/7 de 6h à 23h."],
+];
+
+
+/* FAQ visible (et reprise en JSON-LD) : réponses tirées des conditions de vente validées le 02/12/2026. */
+const FAQ: [string, string][] = [
+  ["Comment acheter un bon cadeau Infini Mouv ?", "En ligne sur cette page, par carte bancaire, Apple Pay, Google Pay ou en plusieurs fois, ou directement à l'accueil du club à Agde. En ligne, vous recevez un reçu par e-mail."],
+  ["Comment récupérer la carte cadeau ?", "Présentez votre reçu à l'accueil, sur votre téléphone ou imprimé : on vous remet la carte cadeau au nom de la personne, dans son enveloppe."],
+  ["Combien de temps le bon est-il valable ?", "Le bon doit être activé dans les 12 mois suivant l'achat. La durée offerte commence le jour où la personne active son accès à l'accueil."],
+  ["Peut-on changer le nom de la personne qui reçoit le bon ?", "Non, le bon est nominatif : le nom indiqué à l'achat ne peut plus être modifié ensuite."],
+  ["Que comprend le bon cadeau ?", "L'accès libre à la salle 7j/7 de 6h à 23h (musculation, cardio, cross-training, cours vidéo, vestiaires et douches) et les frais d'entrée. Dès 3 mois, le Pack Starter ajoute une séance de coaching de départ."],
 ];
 
 const HORAIRES_ACCUEIL: [string, string][] = [
@@ -50,10 +77,45 @@ export default function OffrirLaSalle() {
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
-            "@type": "BreadcrumbList",
-            itemListElement: [
-              { "@type": "ListItem", position: 1, name: "Accueil", item: "https://infini-mouv.fr/" },
-              { "@type": "ListItem", position: 2, name: "Offrir la salle", item: "https://infini-mouv.fr/offrir-la-salle" },
+            "@graph": [
+              {
+                "@type": "BreadcrumbList",
+                itemListElement: [
+                  { "@type": "ListItem", position: 1, name: "Accueil", item: "https://infini-mouv.fr/" },
+                  { "@type": "ListItem", position: 2, name: "Bons cadeaux", item: "https://infini-mouv.fr/offrir-la-salle" },
+                ],
+              },
+              {
+                "@type": "ItemList",
+                name: "Bons cadeaux Infini Mouv",
+                itemListElement: BONS.map((b, i) => ({
+                  "@type": "ListItem",
+                  position: i + 1,
+                  item: {
+                    "@type": "Product",
+                    name: `Bon cadeau ${b.duree} Infini Mouv`,
+                    description: `${b.duree} d'accès libre à la salle de sport Infini Mouv à Agde, 7j/7 de 6h à 23h, frais d'entrée compris. Carte cadeau nominative à retirer à l'accueil.`,
+                    image: "https://infini-mouv.fr/images/og-image.jpg",
+                    brand: { "@type": "Brand", name: "Infini Mouv" },
+                    offers: {
+                      "@type": "Offer",
+                      price: b.prix.toFixed(2),
+                      priceCurrency: "EUR",
+                      availability: "https://schema.org/InStock",
+                      url: "https://infini-mouv.fr/offrir-la-salle",
+                      seller: { "@id": "https://infini-mouv.fr/#gym" },
+                    },
+                  },
+                })),
+              },
+              {
+                "@type": "FAQPage",
+                mainEntity: FAQ.map(([q, r]) => ({
+                  "@type": "Question",
+                  name: q,
+                  acceptedAnswer: { "@type": "Answer", text: r },
+                })),
+              },
             ],
           }),
         }}
@@ -158,6 +220,22 @@ export default function OffrirLaSalle() {
                 Itinéraire
               </a>
             </p>
+          </div>
+        </section>
+
+        <section className="section section--soft" aria-labelledby="faq-title">
+          <div className="wrap">
+            <h2 className="h-section" id="faq-title">
+              <span className="grad">Questions fréquentes</span>
+            </h2>
+            <div className="faq">
+              {FAQ.map(([q, r]) => (
+                <details key={q}>
+                  <summary>{q}</summary>
+                  <p className="faq__a">{r}</p>
+                </details>
+              ))}
+            </div>
           </div>
         </section>
       </main>
