@@ -13,24 +13,27 @@ Mailing commercial Infini Mouv géré par Paper34, envoyé par le compte Resend 
 - Expéditeur : `Infini Mouv <offres@infini-mouv.fr>` · Répondre à : `agde@infini-mouv.fr`
 - Liste : « Adhérents actifs » (export Deciplus, venus depuis moins de 60 jours)
 - Objet : **Un cadeau santé pour Noël : offrez la salle**
-- Pré-en-tête (déjà dans le HTML) : Un cadeau santé : des mois d'accès à la salle dès 27,90 € par mois, en vente à l'accueil.
+- Pré-en-tête (déjà dans le HTML) : Un cadeau santé : des mois d'accès à la salle dès 27,90 € par mois, à offrir en ligne ou à l'accueil.
 - Prénom : `{{{FIRST_NAME|à vous}}}` (« Bonjour à vous, » si le prénom manque)
 - Désinscription : `{{{RESEND_UNSUBSCRIBE_URL}}}` + en-tête List-Unsubscribe automatique
 - Lien suivi : `utm_source=mailing&utm_medium=email&utm_campaign=bons-cadeaux-noel-2026`
+- Vente en ligne (02/12) : chaque carte du mail a son bouton « Offrir en ligne » qui mène droit au lien de paiement
+  Stripe du bon (mêmes liens que /offrir-la-salle, UTM ajoutées) ; le grand bouton mène toujours à la page.
+  Les clics par bouton se lisent dans Resend, les ventes dans Stripe.
 
 ## Calendrier
 - mardi 8/12 : envoi principal (après aperçu iPhone + « go »).
 - mercredi 16/12 : relance aux non-ouvreurs, même modèle, avec :
-  - Objet : **Noël approche, les bons cadeaux sont à l'accueil**
-  - Paragraphe d'accroche remplacé par : « Il reste quelques jours pour passer à l'accueil.
-    Nos bons cadeaux donnent 1, 3, 6 ou 12 mois d'accès à Infini Mouv, frais d'inscription
+  - Objet : **Noël approche : offrez la salle en ligne**
+  - Paragraphe d'accroche remplacé par : « Il reste quelques jours avant Noël, et le bon s'achète en ligne
+    sans vous déplacer. Nos bons cadeaux donnent 1, 3, 6 ou 12 mois d'accès à Infini Mouv, frais d'inscription
     compris : la personne n'a plus qu'à pousser la porte. »
-  - Le samedi 19/12 est le dernier samedi d'ouverture de l'accueil avant Noël (9h30 à 12h).
+  - Rappel utile : la carte se retire à l'accueil ; le samedi 19/12 est le dernier samedi d'ouverture de l'accueil avant Noël (9h30 à 12h).
 
 ## Mesure (bilan fin décembre)
 Ouvertures et clics Resend (référence Deciplus de Cyril : environ 30 % d'ouverture ; les
 ouvertures Apple Mail sont gonflées par la protection de la vie privée, les clics sont plus fiables),
-visites de /offrir-la-salle avec ces UTM (Vercel Analytics), bons vendus déclarés par Cyril.
+visites de /offrir-la-salle avec ces UTM (Vercel Analytics), ventes en ligne dans Stripe, bons vendus à l'accueil déclarés par Cyril.
 
 ## Visuel bon cadeau (01/12/2026)
 - `web/public/mailing/noel-2026/bon-cadeau.jpg` (1200×800, 306 Ko), en tête du mail ; le GIF passe sous le bouton.
