@@ -5,7 +5,7 @@ Mailing commercial Infini Mouv géré par Paper34, envoyé par le compte Resend 
 
 ## Fichiers
 - `email.html` : modèle du broadcast (tables + styles en ligne, couleurs des tokens du site).
-- Images : `web/public/mailing/noel-2026/` (`logo.png`, `salle.gif` 600×400, 1 Mo, 3 s tirées de
+- Images : `web/public/mailing/noel-2026/` (`logo.png`, `salle.jpg` 1040×694 photo fixe de la salle depuis le 02/12 ; ancien `salle.gif` 600×400, 1 Mo, 3 s tirées de
   `web/public/video/horizontal.mp4` à 5 s). Servies sur `https://infini-mouv.fr/mailing/noel-2026/`
   une fois la branche fusionnée sur main : **à déployer avant tout envoi test**, sinon images cassées.
 
