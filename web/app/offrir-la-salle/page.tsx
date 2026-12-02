@@ -15,22 +15,22 @@ export const metadata: Metadata = {
    Prix = frais d'entrée + mois au tarif de la durée :
    1 mois = frais réduits 24,90 € (inscription + badge ou QR code) + 39,90 € ;
    dès 3 mois = Pack Starter 44,90 € + mois (34,90 € pour 3 et 6 mois, 27,90 € pour 12 mois).
-   Vente à l'accueil. Paiement en ligne : à brancher ici plus tard (lien de paiement par bon).
+   Vente à l'accueil ou en ligne (liens de paiement Stripe du compte Infini Mouv, créés le 01/12/2026).
    ------------------------------------------------------------------ */
-type Bon = { duree: string; mensuel: string; ajout: string; total: string; phare?: boolean };
+type Bon = { duree: string; mensuel: string; ajout: string; total: string; lien: string; phare?: boolean };
 
 /* Présentation alignée sur le mailing de Noël (01/12/2026) : tarif mensuel en grand, frais d'entrée
    dessous, total du bon en petit ; le 3 mois est mis en avant (« La plus populaire »). */
 const BONS: Bon[] = [
-  { duree: "1 mois", mensuel: "39,90 €", ajout: "+ inscription et badge ou QR code 24,90 €", total: "64,80 €" },
-  { duree: "3 mois", mensuel: "34,90 €", ajout: "+ Pack Starter 44,90 €", total: "149,60 €", phare: true },
-  { duree: "6 mois", mensuel: "34,90 €", ajout: "+ Pack Starter 44,90 €", total: "254,30 €" },
-  { duree: "12 mois", mensuel: "27,90 €", ajout: "+ Pack Starter 44,90 €", total: "379,70 €" },
+  { duree: "1 mois", mensuel: "39,90 €", ajout: "+ inscription et badge ou QR code 24,90 €", total: "64,80 €", lien: "https://buy.stripe.com/28E00i20j3Pc4md1tedEs00" },
+  { duree: "3 mois", mensuel: "34,90 €", ajout: "+ Pack Starter 44,90 €", total: "149,60 €", lien: "https://buy.stripe.com/eVqdR834n71og4Vgo8dEs01", phare: true },
+  { duree: "6 mois", mensuel: "34,90 €", ajout: "+ Pack Starter 44,90 €", total: "254,30 €", lien: "https://buy.stripe.com/9B66oG0WfclI1a16NydEs02" },
+  { duree: "12 mois", mensuel: "27,90 €", ajout: "+ Pack Starter 44,90 €", total: "379,70 €", lien: "https://buy.stripe.com/bJebJ0awPdpM2e50padEs03" },
 ];
 
 const ETAPES: [string, string][] = [
-  ["Passez à l'accueil", "Choisissez la durée du bon cadeau et réglez-le sur place."],
-  ["Repartez avec la carte", "Une carte cadeau au nom de la personne, avec le nombre de mois offerts, glissée dans une enveloppe : prête pour le pied du sapin."],
+  ["Achetez le bon", "En ligne par carte bancaire, ou sur place à l'accueil. En ligne, vous recevez votre reçu par e-mail."],
+  ["Récupérez la carte à l'accueil", "Sur présentation du reçu, une carte cadeau au nom de la personne, avec le nombre de mois offerts, glissée dans une enveloppe : prête pour le pied du sapin."],
   ["Elle vient quand elle veut", "La personne se présente à l'accueil avec sa carte pour ouvrir son accès, puis profite de la salle 7j/7 de 6h à 23h."],
 ];
 
@@ -96,14 +96,18 @@ export default function OffrirLaSalle() {
                   </div>
                   <p className="formule__ajout">{b.ajout}</p>
                   <p className="formule__total">Soit {b.total} le bon cadeau</p>
+                  <a className={`btn ${b.phare ? "btn--solid" : "btn--ghost"} formule__cta`} href={b.lien} rel="noopener">
+                    Offrir en ligne
+                  </a>
                 </article>
               ))}
             </div>
             <p className="bons__note">
               Le <strong>Pack Starter</strong> (44,90 €) comprend l&apos;inscription, le badge ou QR code et une
               séance de coaching de départ. Le bon d&apos;un mois inclut l&apos;inscription et le badge ou QR
-              code (24,90 €), sans la séance de coaching. En vente à l&apos;accueil du club. Accès libre 7j/7 de
-              6h à 23h pendant toute la durée offerte.
+              code (24,90 €), sans la séance de coaching. En ligne par carte bancaire (paiement sécurisé) ou à
+              l&apos;accueil du club. Accès libre 7j/7 de 6h à 23h pendant toute la durée offerte. Voir les{" "}
+              <a href="/conditions-bons-cadeaux">conditions de vente des bons cadeaux</a>.
             </p>
           </div>
         </section>
