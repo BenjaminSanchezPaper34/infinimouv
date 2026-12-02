@@ -48,7 +48,7 @@ const BONS: Bon[] = [
 const ETAPES: [string, string][] = [
   ["Achetez le bon", "En ligne par carte bancaire, ou sur place à l'accueil. En ligne, vous recevez votre reçu par e-mail."],
   ["Récupérez la carte à l'accueil", "Sur présentation du reçu, une carte cadeau au nom de la personne, avec le nombre de mois offerts, glissée dans une enveloppe : prête pour le pied du sapin."],
-  ["Elle vient quand elle veut", "La personne se présente à l'accueil avec sa carte pour ouvrir son accès, puis profite de la salle 7j/7 de 6h à 23h."],
+  ["Elle vient quand elle veut", "La personne se présente avec sa carte aux horaires d'ouverture de l'accueil (indiqués ci-dessous) pour ouvrir son accès, puis profite de la salle 7j/7 de 6h à 23h."],
 ];
 
 
