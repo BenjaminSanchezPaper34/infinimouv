@@ -266,7 +266,7 @@ body {
 /* Onglets : pill fine et discrète (bordure 1.5px, padding réduit) */
 .nav__links a { font-family: var(--font-display); font-style: italic; font-weight: 700; text-transform: uppercase;
   font-size: 12.5px; letter-spacing: .4px; color: var(--im-green-700); background: transparent; border: 1.5px solid var(--im-lime); border-radius: 100px;
-  padding: 6px 15px; transition: color .25s ease, background .25s ease, border-color .25s ease, transform .25s var(--ease-out); }
+  padding: 6px 15px; white-space: nowrap; transition: color .25s ease, background .25s ease, border-color .25s ease, transform .25s var(--ease-out); }
 .nav__links a:hover { color: var(--im-green-900); background: var(--im-lime); transform: translateY(-1px); }
 .nav__links a:focus-visible { outline: 3px solid var(--im-lime); outline-offset: 3px; }
 .nav__social { display: flex; align-items: center; gap: 14px; }
@@ -275,8 +275,9 @@ body {
 .nav__social svg { width: 22px; height: 22px; }
 .nav__burger { display: flex; background: none; border: 0; cursor: pointer; padding: 8px; color: var(--im-green-700); }
 .nav__burger svg { width: 30px; height: 30px; }
-@media (min-width: 861px) { .nav__burger { display: none; } }
-@media (max-width: 860px) {
+/* Burger sous 1024px : cinq onglets (dont « Bons cadeaux ») ne tiennent pas sur une ligne en dessous */
+@media (min-width: 1025px) { .nav__burger { display: none; } }
+@media (max-width: 1024px) {
   .nav__social { display: none; }
   .nav__links { position: fixed; inset: var(--nav-h) 0 auto 0; flex-direction: column; gap: 0;
     background: #fff; border-bottom: 1px solid var(--im-line); max-height: 0; overflow: hidden; transition: max-height .35s ease; }
