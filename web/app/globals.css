@@ -264,25 +264,35 @@ body {
 .nav__links { display: flex; align-items: center; gap: 10px; }
 /* Onglets nav = mêmes codes que les boutons (pill Gotham italique), se remplissent au survol */
 /* Onglets : pill fine et discrète (bordure 1.5px, padding réduit) */
-.nav__links a { font-family: var(--font-display); font-style: italic; font-weight: 700; text-transform: uppercase;
+.nav__tab { font-family: var(--font-display); font-style: italic; font-weight: 700; text-transform: uppercase;
   font-size: 12.5px; letter-spacing: .4px; color: var(--im-green-700); background: transparent; border: 1.5px solid var(--im-lime); border-radius: 100px;
   padding: 6px 15px; white-space: nowrap; transition: color .25s ease, background .25s ease, border-color .25s ease, transform .25s var(--ease-out); }
-.nav__links a:hover { color: var(--im-green-900); background: var(--im-lime); transform: translateY(-1px); }
-.nav__links a:focus-visible { outline: 3px solid var(--im-lime); outline-offset: 3px; }
+.nav__links .nav__tab:hover { color: var(--im-green-900); background: var(--im-lime); transform: translateY(-1px); }
+.nav__links .nav__tab:focus-visible { outline: 3px solid var(--im-lime); outline-offset: 3px; }
+/* Rangée invisible qui mesure la largeur naturelle des onglets (voir NavFaithful.tsx) */
+.nav__measure { position: absolute; top: 0; left: 0; display: flex; gap: 10px; visibility: hidden; pointer-events: none; height: 0; overflow: hidden; }
 .nav__social { display: flex; align-items: center; gap: 14px; }
 .nav__social a { color: var(--im-green-700); transition: opacity .2s; }
 .nav__social a:hover { opacity: .6; }
 .nav__social svg { width: 22px; height: 22px; }
-.nav__burger { display: flex; background: none; border: 0; cursor: pointer; padding: 8px; color: var(--im-green-700); }
+.nav__burger { display: none; background: none; border: 0; cursor: pointer; padding: 8px; color: var(--im-green-700); }
 .nav__burger svg { width: 30px; height: 30px; }
-/* Burger sous 1024px : cinq onglets (dont « Bons cadeaux ») ne tiennent pas sur une ligne en dessous */
-@media (min-width: 1025px) { .nav__burger { display: none; } }
-@media (max-width: 1024px) {
+/* Menu burger : dès que les onglets ne tiennent plus sur une ligne. NavFaithful.tsx mesure et pose
+   .nav--compact ; la media query 860px ne sert qu'avant le chargement du script (téléphones).
+   Les deux blocs portent donc les mêmes règles. */
+.nav--compact .nav__burger { display: flex; }
+.nav--compact .nav__social { display: none; }
+.nav--compact .nav__links { position: fixed; inset: var(--nav-h) 0 auto 0; flex-direction: column; gap: 0;
+  background: #fff; border-bottom: 1px solid var(--im-line); max-height: 0; overflow: hidden; transition: max-height .35s ease; }
+.nav--compact .nav__links.open { max-height: 70vh; }
+.nav--compact .nav__links .nav__tab { border: 0; border-radius: 0; width: 100%; text-align: center; padding: 18px; border-bottom: 1px solid var(--im-line); font-size: 16px; }
+@media (max-width: 860px) {
+  .nav__burger { display: flex; }
   .nav__social { display: none; }
   .nav__links { position: fixed; inset: var(--nav-h) 0 auto 0; flex-direction: column; gap: 0;
     background: #fff; border-bottom: 1px solid var(--im-line); max-height: 0; overflow: hidden; transition: max-height .35s ease; }
   .nav__links.open { max-height: 70vh; }
-  .nav__links a { border: 0; border-radius: 0; width: 100%; text-align: center; padding: 18px; border-bottom: 1px solid var(--im-line); font-size: 16px; }
+  .nav__links .nav__tab { border: 0; border-radius: 0; width: 100%; text-align: center; padding: 18px; border-bottom: 1px solid var(--im-line); font-size: 16px; }
 }
 
 /* HERO */
