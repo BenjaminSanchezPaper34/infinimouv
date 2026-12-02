@@ -1044,6 +1044,8 @@ body {
 .bons-horaires div { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 17px; }
 .bons-horaires dt { font-weight: 700; color: var(--im-ink); min-width: 190px; }
 .bons-horaires dd { margin: 0; color: var(--im-ink-2); }
+/* Mobile : jours au-dessus des heures sur toutes les lignes (sinon le samedi, court, restait sur une seule ligne) */
+@media (max-width: 600px) { .bons-horaires div { flex-direction: column; } .bons-horaires dt { min-width: 0; } }
 
 /* Popup texte (temps fort sans visuel) */
 .offer__box--texte { width: min(460px, 100%); background: linear-gradient(160deg, var(--im-green-700), var(--im-green-900)); color: #fff; }
