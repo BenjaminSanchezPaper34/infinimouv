@@ -10,9 +10,16 @@ const FUMEE_INFINIMOUV = [
 ];
 
 import { LienPreferences } from "@/components/Consent";
+import Newsletter from "@/components/Newsletter";
 
 export default function Footer() {
+  // Le bandeau d'inscription n'apparaît qu'une fois les variables d'envoi posées dans Vercel.
+  const newsletterActive = Boolean(
+    process.env.RESEND_NEWSLETTER_KEY && process.env.RESEND_SEGMENT_NEWSLETTER && process.env.RESEND_SEGMENT_SITE,
+  );
   return (
+    <>
+    {newsletterActive && <Newsletter />}
     <footer className="footer">
       <div className="wrap footer__in">
         <div className="footer__info">
@@ -68,5 +75,6 @@ export default function Footer() {
         </div>
       </div>
     </footer>
+    </>
   );
 }

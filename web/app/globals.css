@@ -441,6 +441,27 @@ body {
 .form-success p { color: var(--im-muted); margin: 0 auto 20px; max-width: 360px; line-height: 1.55; }
 
 /* FOOTER — hauteur compacte */
+/* Inscription à la lettre d'information, juste au-dessus du pied de page */
+.newsletter { background: var(--im-green-900); color: #fff; padding: 44px 0; }
+.newsletter__in { display: grid; gap: 22px; }
+@media (min-width: 900px) { .newsletter__in { grid-template-columns: 1fr 1.3fr; align-items: center; gap: 48px; } }
+.newsletter__titre { font-family: var(--font-display); font-style: italic; font-weight: 900; text-transform: uppercase;
+  font-size: clamp(26px, 6vw, 34px); line-height: 1.05; color: var(--im-lime); }
+.newsletter__texte p { margin-top: 10px; font-size: 16px; line-height: 1.6; color: rgba(255,255,255,.86); }
+.newsletter__champs { display: grid; gap: 10px; }
+@media (min-width: 640px) { .newsletter__champs { grid-template-columns: 0.8fr 1.4fr auto; } }
+.newsletter__champs input { width: 100%; min-height: 50px; border: 1px solid rgba(255,255,255,.22); border-radius: 12px;
+  padding: 12px 16px; font: inherit; font-size: 16px; background: rgba(255,255,255,.08); color: #fff; }
+.newsletter__champs input::placeholder { color: rgba(255,255,255,.6); }
+.newsletter__champs input:focus { outline: 2px solid var(--im-lime); outline-offset: 1px; background: rgba(255,255,255,.14); }
+.newsletter__bouton { min-height: 50px; white-space: nowrap; }
+.newsletter__bouton:disabled { opacity: .7; cursor: wait; transform: none; }
+.newsletter__piege { position: absolute !important; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.newsletter__mention { margin-top: 10px; font-size: 14px; color: rgba(255,255,255,.7); }
+.newsletter__mention a { color: #fff; text-decoration: underline; }
+.newsletter__erreur { margin-top: 10px; font-size: 15px; font-weight: 700; color: #ffd27a; }
+.newsletter__merci { font-size: 18px; font-weight: 700; color: var(--im-lime); }
+
 .footer { position: relative; background: var(--im-ink); color: #fff; padding: 36px 0 26px; overflow: hidden; }
 @media (min-width: 561px) { .footer { padding: 44px 0 30px; } }
 .footer__in { display: flex; align-items: flex-end; gap: 18px 28px; flex-wrap: wrap; }

@@ -38,6 +38,14 @@ export default function Confidentialite() {
               nom et prénom, téléphone, adresse email, objectifs sportifs, période
               d&apos;abonnement envisagée et contenu de votre message.
             </p>
+            <p id="newsletter">
+              Si vous vous inscrivez à notre <strong>lettre d&apos;information</strong> (bandeau en bas des pages), nous
+              enregistrons votre adresse e-mail, votre prénom si vous l&apos;indiquez, ainsi que la page et la date de
+              votre inscription. Ces données servent uniquement à vous envoyer les nouvelles du club (offres, cours,
+              événements), sur la base de votre consentement. Chaque message contient un lien de désinscription ; vous
+              pouvez aussi nous écrire. Elles sont conservées tant que vous restez inscrit, et supprimées au plus tard
+              3 ans après votre dernière ouverture de nos messages.
+            </p>
 
             <h2>3. Finalités et base légale</h2>
             <p>
@@ -57,6 +65,7 @@ export default function Confidentialite() {
               <li><strong>Vercel</strong> — hébergement du site</li>
               <li><strong>Elfsight</strong> — widgets de formulaire, avis et Instagram</li>
               <li><strong>Xplor Deciplus</strong> — logiciel de gestion des adhérents du club</li>
+              <li>un prestataire d&apos;envoi d&apos;e-mails, pour la lettre d&apos;information</li>
             </ul>
 
             <h2>5. Durée de conservation</h2>
