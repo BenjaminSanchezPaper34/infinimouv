@@ -104,6 +104,22 @@ export default function OffrirLaSalle() {
                       availability: "https://schema.org/InStock",
                       url: "https://infini-mouv.fr/offrir-la-salle",
                       seller: { "@id": "https://infini-mouv.fr/#gym" },
+                      // Carte remise à l'accueil : rien n'est expédié (rapport GSC « Fiches de marchand » du 03/12/2026).
+                      shippingDetails: {
+                        "@type": "OfferShippingDetails",
+                        doesNotShip: true,
+                        shippingDestination: { "@type": "DefinedRegion", addressCountry: "FR" },
+                      },
+                      // Reprend l'article 8 des conditions de vente : 14 jours de rétractation, remboursement total.
+                      hasMerchantReturnPolicy: {
+                        "@type": "MerchantReturnPolicy",
+                        applicableCountry: "FR",
+                        returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
+                        merchantReturnDays: 14,
+                        returnMethod: "https://schema.org/ReturnByMail",
+                        returnFees: "https://schema.org/FreeReturn",
+                        merchantReturnLink: "https://infini-mouv.fr/conditions-bons-cadeaux",
+                      },
                     },
                   },
                 })),
