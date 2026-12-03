@@ -43,3 +43,30 @@ visites de /offrir-la-salle avec ces UTM (Vercel Analytics), ventes en ligne dan
   à côté du HTML puis capture Chrome headless 1264×848.
 - Mail test envoyé le 01/12 à contact@paper34.fr depuis offres@infini-mouv.fr (images en pièces jointes intégrées,
   le site n'étant pas encore déployé) : délivré.
+
+## Envoi (03/12/2026)
+- Broadcast Resend « Bons cadeaux Noël 2026 - adhérents 60 jours » envoyé le 03/12 à **607 contacts** (segment « Adhérents actifs »).
+- Cible : export Deciplus du 03/12, fréquentation depuis le 04/10 (60 jours), e-mail renseigné, « Autorise mailing » = Oui :
+  615 fiches, 8 doublons d'e-mail retirés. Choix de Benjamin : ne pas écrire aux abonnés dormants (risque de résiliation).
+- L'export complet de Deciplus contient des IBAN : ne garder que e-mail + prénom, supprimer l'export après import.
+- HTML chargé dans l'éditeur de code du broadcast (pas de copier-coller : le presse-papiers peut changer en route).
+
+## Premier bilan et leçons (03/12/2026, soir)
+- Resend à 18h45 : 585 remis (96,4 %), 14 rejetés (2,3 %), 174 ouverts (28,7 %), 4 personnes ont cliqué (0,7 %),
+  0 désinscription, 0 signalement. Ouvertures approximatives (Apple les gonfle, les messageries sans images les cachent) ;
+  les clics sont fiables mais l'offre est lisible dans le mail : beaucoup décident sans cliquer. Juger sur les ventes
+  (Stripe + accueil), pas sur les clics.
+- `reservation@deciplus.info` figure dans la liste (fiche Deciplus avec l'adresse du logiciel) et a cliqué 5 fois :
+  à retirer des prochains imports. Les 14 adresses rejetées sont à retirer aussi (onglet Bounced).
+- Cyril (Outlook) l'a reçu dans les indésirables. Domaine en règle (SPF et DKIM sur `send`, DMARC présent) ;
+  causes probables : Outlook sévère, premier envoi de l'adresse, contenu commercial.
+- Version texte : Resend en génère une automatiquement mais brute (liens nus, pré-en-tête en tête). Pour les prochains
+  envois, coller `email.txt` (version texte propre) dans l'onglet Plain Text du broadcast.
+- DMARC : rapport ajouté le 03/12 (`v=DMARC1; p=none; rua=mailto:offres@infini-mouv.fr`, DNS Hostinger). Les rapports
+  arrivent dans la boîte offres@ ; ils servent à voir qui refuse nos mails. Passer à `p=quarantine` plus tard, une fois
+  les rapports propres.
+- Insights Resend : « liens au nom du domaine d'envoi » à corriger (les liens buy.stripe.com ne sont pas sur
+  infini-mouv.fr ; piste : redirections infini-mouv.fr/offrir/1-mois → Stripe) ; « utiliser un sous-domaine »
+  d'envoi à envisager pour isoler la réputation des mails commerciaux.
+- Rythme : un mail tous les deux mois environ, petits volumes, toujours depuis offres@ : construit la réputation.
+  Un gros envoi isolé par an repart de zéro. À chaque envoi, ajouter une section « bilan et leçons » ici.
