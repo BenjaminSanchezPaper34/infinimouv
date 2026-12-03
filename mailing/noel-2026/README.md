@@ -71,3 +71,6 @@ visites de /offrir-la-salle avec ces UTM (Vercel Analytics), ventes en ligne dan
   d'envoi à envisager pour isoler la réputation des mails commerciaux.
 - Rythme : un mail tous les deux mois environ, petits volumes, toujours depuis offres@ : construit la réputation.
   Un gros envoi isolé par an repart de zéro. À chaque envoi, ajouter une section « bilan et leçons » ici.
+- Segments à connaître pour les prochaines campagnes (info session Site, 03/12) : les inscrits du bandeau newsletter du site
+  vont dans « Newsletter » et « Inscrits du site », avec les propriétés `inscription_site_page` et `inscription_site_date` :
+  ne pas les écraser lors d'un import CSV.
