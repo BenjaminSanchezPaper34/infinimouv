@@ -43,3 +43,10 @@ visites de /offrir-la-salle avec ces UTM (Vercel Analytics), ventes en ligne dan
   à côté du HTML puis capture Chrome headless 1264×848.
 - Mail test envoyé le 01/12 à contact@paper34.fr depuis offres@infini-mouv.fr (images en pièces jointes intégrées,
   le site n'étant pas encore déployé) : délivré.
+
+## Envoi (03/12/2026)
+- Broadcast Resend « Bons cadeaux Noël 2026 - adhérents 60 jours » envoyé le 03/12 à **607 contacts** (segment « Adhérents actifs »).
+- Cible : export Deciplus du 03/12, fréquentation depuis le 04/10 (60 jours), e-mail renseigné, « Autorise mailing » = Oui :
+  615 fiches, 8 doublons d'e-mail retirés. Choix de Benjamin : ne pas écrire aux abonnés dormants (risque de résiliation).
+- L'export complet de Deciplus contient des IBAN : ne garder que e-mail + prénom, supprimer l'export après import.
+- HTML chargé dans l'éditeur de code du broadcast (pas de copier-coller : le presse-papiers peut changer en route).
