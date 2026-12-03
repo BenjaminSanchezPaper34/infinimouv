@@ -65,8 +65,9 @@ visites de /offrir-la-salle avec ces UTM (Vercel Analytics), ventes en ligne dan
 - DMARC : rapport ajouté le 03/12 (`v=DMARC1; p=none; rua=mailto:offres@infini-mouv.fr`, DNS Hostinger). Les rapports
   arrivent dans la boîte offres@ ; ils servent à voir qui refuse nos mails. Passer à `p=quarantine` plus tard, une fois
   les rapports propres.
-- Insights Resend : « liens au nom du domaine d'envoi » à corriger (les liens buy.stripe.com ne sont pas sur
-  infini-mouv.fr ; piste : redirections infini-mouv.fr/offrir/1-mois → Stripe) ; « utiliser un sous-domaine »
+- Insights Resend : « liens au nom du domaine d'envoi » corrigé le 03/12 : les boutons « Offrir » pointent vers
+  infini-mouv.fr/offrir/1-mois, /3-mois, /6-mois, /12-mois (redirections 307 vers Stripe dans `web/next.config.ts`,
+  utm conservées ; si un lien Stripe change, le modifier là). « Utiliser un sous-domaine »
   d'envoi à envisager pour isoler la réputation des mails commerciaux.
 - Rythme : un mail tous les deux mois environ, petits volumes, toujours depuis offres@ : construit la réputation.
   Un gros envoi isolé par an repart de zéro. À chaque envoi, ajouter une section « bilan et leçons » ici.
