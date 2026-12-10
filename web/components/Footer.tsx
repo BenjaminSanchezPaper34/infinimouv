@@ -55,6 +55,9 @@ export default function Footer() {
             <span aria-hidden="true">·</span>
             <LienPreferences />
             <span aria-hidden="true">·</span>
+            {/* Résiliation en ligne : obligation légale (art. L215-1-1 Code de la consommation) */}
+            <a href="/resilier-mon-abonnement">Résilier mon abonnement</a>
+            <span aria-hidden="true">·</span>
             <a href="/tarifs">Tarifs</a>
             <span aria-hidden="true">·</span>
             <a href="/cours-collectifs">Cours collectifs</a>

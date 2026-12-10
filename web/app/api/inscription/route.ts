@@ -13,6 +13,12 @@
      4. panier et paiement    POST /cart, puis POST /web-payments (URL CB)
                               ou POST /carts/{uid}/checkout si rien à payer
      5. contrat signé         POST /members/{id}/documents (non bloquant)
+     6. e-mail de bienvenue   si rien n'est à régler par carte ; sinon il part
+                              après confirmation du paiement (page de retour
+                              ou webhook de notification, voir lib/emails/).
+
+   E-mail de bienvenue en démonstration : non envoyé, sauf si
+   EMAIL_BIENVENUE_DEMO=1 ET une clé d'envoi est posée (essai réel).
 
    Réponses : voir ReponseInscription dans lib/inscription-dossier.ts.
    Journaux : uniquement l'étape et le statut HTTP. Jamais d'IBAN, de
@@ -20,7 +26,10 @@
    Runtime Node par défaut (pas d'edge) : Buffer et FormData natifs.
    ------------------------------------------------------------------ */
 
+import { after } from "next/server";
 import { calculer, eur } from "@/lib/grille";
+import { envoyerBienvenue } from "@/lib/emails/bienvenue-envoi";
+import { avecJeton, creerJeton } from "@/lib/inscription-jeton";
 import { lignesPanier } from "@/lib/deciplus-correspondance";
 import {
   ErreurDeciplus,
@@ -58,6 +67,11 @@ export async function POST(request: Request) {
   /* ---------- Démonstration ---------- */
   if (modeDemo()) {
     await new Promise((r) => setTimeout(r, 800));
+    if (process.env.EMAIL_BIENVENUE_DEMO === "1") {
+      // Essai de l'e-mail de bienvenue sans Deciplus (n'envoie que si une clé d'envoi existe).
+      const origine = new URL(request.url).origin;
+      after(() => envoyerBienvenue(d.email, { prenom: d.prenom, duree: d.duree, options: d.options, acces: d.acces, mode: d.mode, site: origine }).then(() => undefined));
+    }
     return reponse({ ok: true, demo: true, membreId: "demo" });
   }
 
@@ -134,14 +148,23 @@ export async function POST(request: Request) {
 
     /* 4. Panier et paiement de ce qui est dû aujourd'hui */
     etape = "paiement";
-    const retourUrl = process.env.DECIPLUS_RETURN_URL || `${pageUrl}?paiement=retour`;
-    // TODO DECIPLUS : créer le webhook /api/inscription/notification (résultat du paiement
-    // si le visiteur ne revient pas sur retourUrl) avant la mise en production.
-    const notificationUrl = process.env.DECIPLUS_NOTIFICATION_URL || `${origine}/api/inscription/notification`;
-    const paiement = await creerPanierEtPayer({ membreId, lignes, trace, retourUrl, notificationUrl });
+    const retourBase = process.env.DECIPLUS_RETURN_URL || `${origine}/inscription-en-ligne/retour`;
+    const notificationBase = process.env.DECIPLUS_NOTIFICATION_URL || `${origine}/api/inscription/notification`;
+    const attenduCts = calculer(d.duree, d.options, d.acces).aujourdhui;
+    // Jeton signé joint aux deux adresses : il lie le retour et la notification à CE
+    // panier (le swagger ne prévoit aucune signature de la part de Deciplus).
+    const jeton = (cartId: number) =>
+      creerJeton({ cartId, membreId, duree: d.duree, options: d.options, acces: d.acces, mode: d.mode, montantCts: attenduCts });
+    const paiement = await creerPanierEtPayer({
+      membreId,
+      lignes,
+      trace,
+      retourUrl: (cartId) => avecJeton(retourBase, jeton(cartId)),
+      notificationUrl: (cartId) => avecJeton(notificationBase, jeton(cartId)),
+    });
 
     // Garde-fou : le montant Deciplus doit correspondre à notre grille.
-    const attendu = calculer(d.duree, d.options, d.acces).aujourdhui / 100;
+    const attendu = attenduCts / 100;
     if (paiement.montantImmediat > 0 && Math.abs(paiement.montantImmediat - attendu) > 0.01) {
       console.warn(`[inscription] écart de montant : Deciplus ${paiement.montantImmediat} / grille ${attendu}`);
     }
@@ -152,6 +175,20 @@ export async function POST(request: Request) {
       await deposerContrat(membreId, d, mineur);
     } catch (e) {
       console.warn(`[inscription] contrat non déposé (${e instanceof ErreurDeciplus ? e.statut : "réseau"})`);
+    }
+
+    /* 6. Rien à payer par carte : l'inscription est complète, on souhaite la bienvenue tout de suite. */
+    if (paiement.type === "accepte") {
+      const montantRegleCts = Math.round(paiement.montantImmediat * 100);
+      after(() =>
+        envoyerBienvenue(
+          d.email,
+          { prenom: d.prenom, duree: d.duree, options: d.options, acces: d.acces, mode: d.mode, montantRegleCts, site: origine },
+          `bienvenue-panier-${paiement.cartId}`,
+        ).then((r) => {
+          if (!r.ok) console.warn(`[inscription] e-mail de bienvenue non envoyé (${r.statut})`);
+        }),
+      );
     }
 
     return reponse({ ok: true, membreId, paiementUrl: paiement.type === "redirection" ? paiement.paiementUrl : undefined });

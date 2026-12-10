@@ -1106,3 +1106,33 @@ body {
 .sim__recap-offre { background: rgba(255,255,255,.1); border-radius: 10px; padding: 10px 12px; font-size: 14px; margin-bottom: 14px; }
 .sim__recap-alerte { background: #fff; color: var(--im-danger); border-radius: 10px; padding: 10px 12px; font-size: 14px; font-weight: 600; margin-bottom: 12px; }
 .sim__cta:disabled { opacity: .7; cursor: wait; }
+
+/* ============================================================
+   RETOUR DE PAIEMENT (/inscription-en-ligne/retour)
+   Échec, annulation ou attente : carte blanche sobre, actions
+   pleine largeur au doigt.
+   ============================================================ */
+.retour { max-width: 720px; margin: 0 auto; padding-top: var(--nav-h); } /* titre dégagé de la barre de navigation fixe */
+.retour__titre { text-align: center; }
+.retour__carte { margin: 0 auto; }
+.retour__texte { font-size: 17px; line-height: 1.55; color: var(--im-ink-2); margin-bottom: 12px; }
+.retour__actions { display: grid; gap: 12px; margin-top: 20px; }
+.retour__actions .btn { white-space: normal; line-height: 1.25; min-height: 52px; }
+@media (min-width: 561px) { .retour__actions { display: flex; flex-wrap: wrap; } }
+.retour__note { font-size: 14px; color: var(--im-muted); margin-top: 14px; line-height: 1.5; }
+
+/* ============================================================
+   RÉSILIATION EN LIGNE (/resilier-mon-abonnement)
+   Mêmes briques que l'inscription (champ, bascule, sim-option).
+   ============================================================ */
+.resil { margin-top: 28px; }
+.resil__aide { margin: -4px 0 14px; }
+.resil__motif { min-height: 120px; resize: vertical; line-height: 1.5; }
+.resil__envoyer { width: 100%; white-space: normal; line-height: 1.25; min-height: 52px; margin-top: 8px; }
+@media (min-width: 561px) { .resil__envoyer { width: auto; } }
+.resil__envoyer:disabled { opacity: .6; cursor: progress; transform: none; }
+.resil__piege { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.resil__autre { font-size: 15.5px; color: var(--im-muted); line-height: 1.6; margin-top: 32px; }
+.resil__recu { margin-top: 28px; }
+.resil__recu h2 { font-family: var(--font-body); font-weight: 700; font-size: 21px; color: var(--im-green-700); margin-bottom: 12px; }
+.resil__recu p { max-width: 520px; margin: 0 auto 12px; font-size: 16px; }

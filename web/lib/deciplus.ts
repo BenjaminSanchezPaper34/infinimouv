@@ -350,10 +350,11 @@ export async function creerPanierEtPayer(p: {
   membreId: number;
   lignes: { productId: number; quantity: number }[];
   trace: TraceSignature;
-  /** Page où revient le visiteur après le paiement. */
-  retourUrl: string;
+  /** Page où revient le visiteur après le paiement. Une fonction reçoit le
+      cartId, pour y joindre un jeton signé (lib/inscription-jeton.ts). */
+  retourUrl: string | ((cartId: number) => string);
   /** Webhook appelé par Deciplus si le visiteur ne revient pas sur retourUrl. */
-  notificationUrl: string;
+  notificationUrl: string | ((cartId: number) => string);
 }): Promise<ResultatPaiement> {
   const c = config();
   const signature = { signatureType: "tacite", source: "web", webDetails: { url: p.trace.url, browserInfo: p.trace.navigateur } };
@@ -375,8 +376,8 @@ export async function creerPanierEtPayer(p: {
     json: {
       memberId: p.membreId,
       cartId,
-      returnURL: p.retourUrl,
-      notificationURL: p.notificationUrl,
+      returnURL: typeof p.retourUrl === "function" ? p.retourUrl(cartId) : p.retourUrl,
+      notificationURL: typeof p.notificationUrl === "function" ? p.notificationUrl(cartId) : p.notificationUrl,
       sendReceiptByMail: true,
       ...signature,
     },
@@ -384,6 +385,65 @@ export async function creerPanierEtPayer(p: {
   // 202 : paiement accepté d'office (montant nul côté prestataire).
   if (paiement.statut === 202 || !paiement.corps.paymentURL) return { type: "accepte", cartId, montantImmediat };
   return { type: "redirection", paiementUrl: paiement.corps.paymentURL, cartId, montantImmediat };
+}
+
+/* ---------- Après le paiement CB (retour et notification) ---------- */
+
+/** Vente telle que la décrit GET /carts/{cartId} (sous-ensemble utile). */
+export type VenteDeciplus = {
+  cartId: number;
+  memberId?: number;
+  totalPrice?: number;
+  invoiceId?: string;
+  payments?: { paymentId?: number; amount?: number; paymentDate?: string }[];
+};
+
+/** GET /carts/{cartId} : état de la vente. `finalisee` vaut vrai dès qu'une
+    facture ou un paiement est rattaché au panier (le swagger ne donne pas
+    de champ « statut » explicite : c'est notre meilleur indice).
+    Null si le panier est introuvable ou inaccessible (403, 404, 422). */
+export async function lireVente(cartId: number): Promise<(VenteDeciplus & { finalisee: boolean }) | null> {
+  const r = await appel<VenteDeciplus>(`/carts/${cartId}`, { statutsAcceptes: [403, 404, 422] });
+  if (r.statut !== 200 || !r.corps) return null;
+  const v = r.corps;
+  return { ...v, finalisee: Boolean(v.invoiceId) || (v.payments?.length ?? 0) > 0 };
+}
+
+/** GET /members/{id} : prénom et e-mail, pour l'e-mail de bienvenue. Null si introuvable. */
+export async function lireMembre(membreId: number): Promise<{ prenom: string; email: string } | null> {
+  const r = await appel<{ firstName?: string; email?: string }>(`/members/${membreId}`, { statutsAcceptes: [403, 404] });
+  if (r.statut !== 200 || !r.corps?.email) return null;
+  return { prenom: r.corps.firstName ?? "", email: r.corps.email };
+}
+
+/** Résultat de transaction transmis à POST /carts/payment-result (schéma du swagger,
+    tous les champs sont obligatoires sauf useCredit). */
+export type ResultatTransaction = {
+  cartId: number;
+  isSuccess: boolean;
+  /** Date ISO 8601 de la transaction. */
+  dateTransaction: string;
+  returnCode: string;
+  returnMessage: string;
+  transactionId: string;
+  /** Montant en euros (ex. 95.5). */
+  amount: number;
+};
+
+/** POST /carts/payment-result : valide le résultat d'un paiement et finalise la commande.
+    ATTENTION : le swagger range cette route sous le droit « webpayment:external »
+    (paiement encaissé par un prestataire du partenaire), alors que notre parcours
+    passe par POST /web-payments (prestataire du club). Elle n'est appelée que si
+    la vente n'est pas déjà finalisée côté Deciplus (voir la route de notification).
+    Renvoie true si Deciplus a accepté (200). Les codes métier sont renvoyés sans
+    lever d'erreur pour que le webhook puisse répondre proprement. */
+export async function validerPaiement(t: ResultatTransaction): Promise<{ ok: boolean; statut: number }> {
+  const r = await appel(`/carts/payment-result`, {
+    methode: "POST",
+    json: { ...t, useCredit: false },
+    statutsAcceptes: [400, 403, 404, 409, 422],
+  });
+  return { ok: r.statut === 200, statut: r.statut };
 }
 
 /** POST /members/{id}/wallet : URL de la page du prestataire CB pour enregistrer
