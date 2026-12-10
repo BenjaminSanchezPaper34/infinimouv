@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { track } from "@vercel/analytics";
-import { ACCES, ACCUEIL, DUREES, FAMILLES, FRAIS, HORAIRES, PACK_STARTER, PRESTATIONS, calculer, clubOuvert, eur, type AccesId, type DureeId } from "@/lib/grille";
+import { ACCES, ACCUEIL, DUREES, FAMILLES, FRAIS, HORAIRES, PRESTATIONS, calculer, clubOuvert, eur, type AccesId, type DureeId } from "@/lib/grille";
 import { OFFRE, offreEnCours } from "@/lib/offre";
 import SignaturePad from "./SignaturePad";
 import Bienvenue from "./Bienvenue";
@@ -480,7 +480,7 @@ export default function Inscription() {
               <dd>{eur(calc.mensualite)}</dd>
             </div>
             <div className="sim__ligne">
-              <dt>Pack starter <small>(une fois : {PACK_STARTER.join(", ").toLowerCase().replace("qr code ou badge", calc.acces.nom.toLowerCase())})</small></dt>
+              <dt>Pack starter <small>(une fois : frais d&apos;inscription, {calc.acces.id === "qr" ? "QR code" : "badge"}, séance coaching start à réserver à l&apos;accueil)</small></dt>
               <dd>{eur(FRAIS.packStarter)}</dd>
             </div>
             <div className="sim__ligne sim__ligne--fort">
