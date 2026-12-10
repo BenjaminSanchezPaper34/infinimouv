@@ -74,3 +74,6 @@ visites de /offrir-la-salle avec ces UTM (Vercel Analytics), ventes en ligne dan
 - Segments à connaître pour les prochaines campagnes (info session Site, 03/12) : les inscrits du bandeau newsletter du site
   vont dans « Newsletter » et « Inscrits du site », avec les propriétés `inscription_site_page` et `inscription_site_date` :
   ne pas les écraser lors d'un import CSV.
+- Point du 08/12 : Resend 585 remis, 23 rejetés (3,8 %), 244 ouverts (40,2 %), 4 cliqueurs, 0 désinscription,
+  0 signalement. Stripe : aucune vente en ligne (seul le test à 1 € du 02/12, remboursé). Ventes à l'accueil à demander
+  à Cyril. Relance reportée par Benjamin (« plus tard »).
