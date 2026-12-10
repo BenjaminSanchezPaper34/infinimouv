@@ -6,11 +6,12 @@
    - RESEND_NEWSLETTER_KEY : clé d'envoi du compte Infini Mouv (déjà utilisée par la newsletter) ;
    - CRON_SECRET : secret que Vercel envoie à chaque déclenchement planifié ;
    - RELEVE_DESTINATAIRES : adresses séparées par des virgules (défaut : agde@infini-mouv.fr) ;
-   - RELEVE_COPIE : copie cachée (défaut : contact@paper34.fr).
+   - RELEVE_COPIE : copie cachée facultative (aucune par défaut : Cyril a demandé à être seul destinataire, 10/12/2026) ;
+   - RELEVE_TEST : adresse des envois d'essai (défaut : contact@paper34.fr).
 
    Essais à la main (même secret, passé en paramètre) :
    /api/releve-mensuel?cle=…&mois=2026-12&apercu=1  → affiche le PDF sans rien envoyer
-   /api/releve-mensuel?cle=…&mois=2026-12&test=1    → envoie seulement à la copie (Benjamin) */
+   /api/releve-mensuel?cle=…&mois=2026-12&test=1    → envoie seulement à l'adresse d'essai (Benjamin) */
 
 import { lireReleve, moisPrecedent } from "@/lib/releve/donnees";
 import { euros, fabriquerCsv, fabriquerPdf, nomMois, totaux } from "@/lib/releve/documents";
@@ -42,10 +43,11 @@ export async function GET(req: Request) {
   }
 
   const test = Boolean(url.searchParams.get("test"));
-  const copie = (process.env.RELEVE_COPIE ?? "contact@paper34.fr").split(",").map((s) => s.trim()).filter(Boolean);
+  const liste = (v: string) => v.split(",").map((s) => s.trim()).filter(Boolean);
+  const copie = liste(process.env.RELEVE_COPIE ?? "");
   const destinataires = test
-    ? copie
-    : (process.env.RELEVE_DESTINATAIRES ?? "agde@infini-mouv.fr").split(",").map((s) => s.trim()).filter(Boolean);
+    ? liste(process.env.RELEVE_TEST ?? "contact@paper34.fr")
+    : liste(process.env.RELEVE_DESTINATAIRES ?? "agde@infini-mouv.fr");
 
   const t = totaux(releve);
   const periode = nomMois(releve);
@@ -68,7 +70,7 @@ export async function GET(req: Request) {
     body: JSON.stringify({
       from: "Infini Mouv <releves@infini-mouv.fr>",
       to: destinataires,
-      ...(test ? {} : { bcc: copie }),
+      ...(test || copie.length === 0 ? {} : { bcc: copie }),
       reply_to: "contact@paper34.fr",
       subject: `${test ? "[ESSAI] " : ""}Relevé des ventes en ligne : ${periode}`,
       html,
