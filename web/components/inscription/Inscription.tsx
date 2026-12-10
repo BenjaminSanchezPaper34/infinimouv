@@ -40,6 +40,7 @@ type Dossier = {
   representant: string;
   mode: "cb" | "sepa";
   iban: string;
+  bic: string;
   photo: string;
   cgv: boolean;
   sante: boolean;
@@ -54,7 +55,7 @@ const VIERGE: Dossier = {
   nom: "", prenom: "", naissance: "", tel: "", email: "",
   adresse: "", cp: "", ville: "", profession: "",
   parrainage: false, parrain: "", representant: "",
-  mode: "cb", iban: "", photo: "", cgv: false, sante: false, autorisation: false,
+  mode: "cb", iban: "", bic: "", photo: "", cgv: false, sante: false, autorisation: false,
   demarrage: false, newsletter: false, mention: "",
 };
 
@@ -78,17 +79,18 @@ function ibanValide(brut: string) {
   return reste === 1;
 }
 
-/** Photo choisie : réduite à 600 px de large (JPEG), pour la fiche adhérent. */
+/** Photo choisie : recadrée au carré et réduite à 400 px (JPEG ~60 Ko),
+    format exigé par Deciplus (carré, 200 px minimum, 250 Ko maximum). */
 function lirePhoto(fichier: File): Promise<string> {
   return new Promise((ok, ko) => {
     const img = new Image();
     img.onload = () => {
-      const l = Math.min(600, img.width);
+      const cote = Math.min(img.width, img.height);
       const c = document.createElement("canvas");
-      c.width = l; c.height = Math.round((img.height * l) / img.width);
-      c.getContext("2d")?.drawImage(img, 0, 0, c.width, c.height);
+      c.width = c.height = 400;
+      c.getContext("2d")?.drawImage(img, (img.width - cote) / 2, (img.height - cote) / 2, cote, cote, 0, 0, 400, 400);
       URL.revokeObjectURL(img.src);
-      ok(c.toDataURL("image/jpeg", 0.85));
+      ok(c.toDataURL("image/jpeg", 0.8));
     };
     img.onerror = ko;
     img.src = URL.createObjectURL(fichier);
@@ -115,6 +117,7 @@ function controler(d: Dossier, signee: boolean) {
   }
   if (!d.cgv) e.cgv = "Merci d'accepter les conditions générales.";
   if (d.mode === "sepa" && !ibanValide(d.iban)) e.iban = "Un IBAN valide, par exemple FR76 3000 6000 0112 3456 7890 189.";
+  if (d.mode === "sepa" && !/^[A-Z]{4}[A-Z]{2}[A-Z0-9]{2}([A-Z0-9]{3})?$/.test(d.bic.replace(/\s+/g, "").toUpperCase())) e.bic = "Le BIC de votre banque (8 ou 11 caractères), indiqué sur votre RIB.";
   if (!d.sante) e.sante = "Cet engagement est obligatoire.";
   if (d.mention.trim().toLowerCase().replace(/\s+/g, " ") !== "lu et approuvé") e.mention = "Recopiez exactement « lu et approuvé ».";
   if (!signee) e.signature = "Signez dans le cadre.";
@@ -127,6 +130,7 @@ export default function Inscription() {
   const [erreurs, setErreurs] = useState<Record<string, string>>({});
   const [envoi, setEnvoi] = useState(false);
   const [fini, setFini] = useState(false);
+  const [echec, setEchec] = useState<string | null>(null);
   const [pret, setPret] = useState(false);
   const [ouvert, setOuvert] = useState(true);
   const haut = useRef<HTMLDivElement>(null);
@@ -195,12 +199,28 @@ export default function Inscription() {
       renouvellement: d.renouvellement, demarrage: d.demarrage, montant: calc.aujourdhui / 100,
     });
     setEnvoi(true);
-    window.setTimeout(() => {
-      setEnvoi(false);
-      setFini(true);
-      try { sessionStorage.removeItem(CLE_DOSSIER); } catch {}
-      haut.current?.scrollIntoView({ behavior: "smooth" });
-    }, 1400);
+    setEchec(null);
+    // Envoi au serveur (/api/inscription) : il contrôle de nouveau le dossier puis crée
+    // la fiche, le mandat et le panier dans Deciplus (mode démonstration sans clé API).
+    fetch("/api/inscription", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ...d, signature }),
+    })
+      .then(async (rep) => {
+        const r = await rep.json().catch(() => ({ ok: false, message: "Réponse illisible du serveur." }));
+        if (r.ok) {
+          try { sessionStorage.removeItem(CLE_DOSSIER); } catch {}
+          if (r.paiementUrl) { window.location.href = r.paiementUrl; return; }
+          setFini(true);
+          haut.current?.scrollIntoView({ behavior: "smooth" });
+          return;
+        }
+        if (r.erreurs) { setErreurs(r.erreurs); return; }
+        setEchec(r.message || "L'inscription n'a pas pu aboutir. Réessayez ou contactez le club.");
+      })
+      .catch(() => setEchec("Connexion impossible. Vérifiez votre réseau puis réessayez."))
+      .finally(() => setEnvoi(false));
   };
 
   /* Carte à choix unique (durée, accès, type d'inscription, règlement). */
@@ -368,6 +388,7 @@ export default function Inscription() {
             {d.mode === "sepa" && (
               <div className="champs">
                 {champ("iban", "IBAN du compte à prélever", { autoComplete: "off", autoCapitalize: "characters", spellCheck: false }, true)}
+                {champ("bic", "BIC", { autoComplete: "off", autoCapitalize: "characters", spellCheck: false, maxLength: 11 })}
               </div>
             )}
             <p className="sim__apropos">
@@ -479,6 +500,7 @@ export default function Inscription() {
               {nbErreurs === 1 ? "Il manque une information" : `Il manque ${nbErreurs} informations`} dans le contrat.
             </p>
           )}
+          {echec && <p className="sim__recap-alerte" role="alert">{echec}</p>}
           <button type="button" className="btn btn--solid sim__cta" onClick={signer} disabled={envoi}>
             {envoi ? "Validation…" : `Signer et payer ${eur(calc.aujourdhui)}`}
           </button>
