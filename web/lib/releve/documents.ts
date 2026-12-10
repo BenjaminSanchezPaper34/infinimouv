@@ -137,7 +137,7 @@ export async function fabriquerPdf(r: Releve): Promise<Uint8Array> {
     const ligne = [
       jour(v.date),
       v.recu,
-      coupe(v.formule + (v.rembourse ? " (remboursé)" : ""), cols[2].w - 4),
+      coupe(v.formule, cols[2].w - (v.rembourse ? 36 : 4)) + (v.rembourse ? " (remb.)" : ""),
       coupe(v.beneficiaire || v.acheteur, cols[3].w - 4),
       euros(v.ttc),
       euros(ht(v.ttc)),
