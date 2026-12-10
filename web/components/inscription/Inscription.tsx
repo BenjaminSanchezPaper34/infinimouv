@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { track } from "@vercel/analytics";
-import { ACCES, DUREES, FAMILLES, FRAIS, HORAIRES, PRESTATIONS, calculer, clubOuvert, eur, type AccesId, type DureeId } from "@/lib/grille";
+import { ACCES, ACCUEIL, DUREES, FAMILLES, FRAIS, HORAIRES, PACK_STARTER, PRESTATIONS, calculer, clubOuvert, eur, type AccesId, type DureeId } from "@/lib/grille";
 import { OFFRE, offreEnCours } from "@/lib/offre";
 import SignaturePad from "./SignaturePad";
 import Bienvenue from "./Bienvenue";
@@ -39,8 +39,10 @@ type Dossier = {
   parrain: string;
   representant: string;
   mode: "cb" | "sepa";
+  iban: string;
+  photo: string;
   cgv: boolean;
-  certificat: boolean;
+  sante: boolean;
   autorisation: boolean;
   demarrage: boolean;
   newsletter: boolean;
@@ -52,7 +54,7 @@ const VIERGE: Dossier = {
   nom: "", prenom: "", naissance: "", tel: "", email: "",
   adresse: "", cp: "", ville: "", profession: "",
   parrainage: false, parrain: "", representant: "",
-  mode: "cb", cgv: false, certificat: false, autorisation: false,
+  mode: "cb", iban: "", photo: "", cgv: false, sante: false, autorisation: false,
   demarrage: false, newsletter: false, mention: "",
 };
 
@@ -64,6 +66,33 @@ function age(naissance: string) {
   let ans = a.getFullYear() - n.getFullYear();
   if (a.getMonth() < n.getMonth() || (a.getMonth() === n.getMonth() && a.getDate() < n.getDate())) ans--;
   return ans;
+}
+
+/** IBAN : format puis clé de contrôle (modulo 97). */
+function ibanValide(brut: string) {
+  const iban = brut.replace(/\s+/g, "").toUpperCase();
+  if (!/^[A-Z]{2}\d{2}[A-Z0-9]{11,30}$/.test(iban)) return false;
+  const chiffres = (iban.slice(4) + iban.slice(0, 4)).replace(/[A-Z]/g, (c) => String(c.charCodeAt(0) - 55));
+  let reste = 0;
+  for (const c of chiffres) reste = (reste * 10 + Number(c)) % 97;
+  return reste === 1;
+}
+
+/** Photo choisie : réduite à 600 px de large (JPEG), pour la fiche adhérent. */
+function lirePhoto(fichier: File): Promise<string> {
+  return new Promise((ok, ko) => {
+    const img = new Image();
+    img.onload = () => {
+      const l = Math.min(600, img.width);
+      const c = document.createElement("canvas");
+      c.width = l; c.height = Math.round((img.height * l) / img.width);
+      c.getContext("2d")?.drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(img.src);
+      ok(c.toDataURL("image/jpeg", 0.85));
+    };
+    img.onerror = ko;
+    img.src = URL.createObjectURL(fichier);
+  });
 }
 
 /** Contrôle de tout le contrat : renvoie { champ: message }. */
@@ -85,7 +114,8 @@ function controler(d: Dossier, signee: boolean) {
     if (!d.autorisation) e.autorisation = "L'autorisation parentale est obligatoire.";
   }
   if (!d.cgv) e.cgv = "Merci d'accepter les conditions générales.";
-  if (!d.certificat) e.certificat = "Cet engagement est obligatoire.";
+  if (d.mode === "sepa" && !ibanValide(d.iban)) e.iban = "Un IBAN valide, par exemple FR76 3000 6000 0112 3456 7890 189.";
+  if (!d.sante) e.sante = "Cet engagement est obligatoire.";
   if (d.mention.trim().toLowerCase().replace(/\s+/g, " ") !== "lu et approuvé") e.mention = "Recopiez exactement « lu et approuvé ».";
   if (!signee) e.signature = "Signez dans le cadre.";
   return e;
@@ -267,10 +297,14 @@ export default function Inscription() {
             <legend className="sim__legende">3. Votre accès au club</legend>
             <div className="sim__acces" role="radiogroup" aria-label="Moyen d'accès au club">
               {ACCES.map((a) => choix("acces", d.acces === a.id, () => maj("acces", a.id), a.nom,
-                a.prix === 0 ? "Offert" : eur(a.prix),
+                "Compris dans le pack starter",
                 a.id === "qr" ? "Sur votre téléphone, dès l'inscription" : "Nominatif, à retirer à l'accueil"))}
             </div>
             <p className="sim__apropos">En cas de perte, détérioration ou vol : remplacement du QR code {eur(ACCES[0].remplacement)}, du badge {eur(ACCES[1].remplacement)}.</p>
+            <p className="sim__apropos">
+              Accueil du club : {ACCUEIL.map((a) => `${a.jours.toLowerCase()} ${a.heures}`).join(", ")}.
+              Accès libre de {HORAIRES.ouverture}h à {HORAIRES.fermeture}h, 7j/7.
+            </p>
           </fieldset>
 
           <fieldset className="sim__bloc">
@@ -289,6 +323,21 @@ export default function Inscription() {
               {champ("cp", "Code postal", { inputMode: "numeric", autoComplete: "postal-code", maxLength: 5 })}
               {champ("ville", "Ville", { autoComplete: "address-level2" })}
               {champ("profession", "Profession (facultatif)", { autoComplete: "organization-title" }, true)}
+              <div className="champ champ--large">
+                <span className="champ__label">Votre photo (facultatif)</span>
+                <span className="photo">
+                  {/* eslint-disable-next-line @next/next/no-img-element -- aperçu local (data URL) */}
+                  {d.photo && <img className="photo__apercu" src={d.photo} alt="Votre photo" width={64} height={64} />}
+                  <label className="photo__bouton">
+                    {d.photo ? "Changer la photo" : "Ajouter une photo"}
+                    <input
+                      type="file" accept="image/*" capture="user" className="photo__fichier"
+                      onChange={async (ev) => { const f = ev.target.files?.[0]; if (f) { try { maj("photo", await lirePhoto(f)); } catch {} } }}
+                    />
+                  </label>
+                </span>
+                <span className="sim__apropos">Elle apparaîtra sur votre fiche au club. Sinon, elle sera prise lors de votre séance coaching start.</span>
+              </div>
             </div>
 
             {mineur && (
@@ -316,9 +365,18 @@ export default function Inscription() {
               {choix("mode", d.mode === "cb", () => maj("mode", "cb"), "Carte bancaire", undefined, "Prélevée automatiquement chaque mois")}
               {choix("mode", d.mode === "sepa", () => maj("mode", "sepa"), "Prélèvement SEPA", undefined, "Mandat sur votre compte (IBAN)")}
             </div>
-            <p className="sim__apropos">Chèque, espèces ou paiement de l&apos;année en une fois : l&apos;inscription se fait alors à l&apos;accueil du club.</p>
+            {d.mode === "sepa" && (
+              <div className="champs">
+                {champ("iban", "IBAN du compte à prélever", { autoComplete: "off", autoCapitalize: "characters", spellCheck: false }, true)}
+              </div>
+            )}
+            <p className="sim__apropos">
+              {d.mode === "sepa"
+                ? "Le pack starter et la 1re mensualité se règlent par carte aujourd'hui ; les mensualités suivantes sont prélevées sur ce compte. Vous recevrez votre mandat par e-mail."
+                : "Chèque, espèces ou paiement de l'année en une fois : l'inscription se fait alors à l'accueil du club."}
+            </p>
             <div className="sim__encadre">
-              <p><strong>Dépôt de garantie {eur(FRAIS.depot)}, non débité.</strong> Une empreinte de votre carte bancaire, comme une caution : elle n&apos;est encaissée qu&apos;en cas d&apos;impayé et vous est restituée en fin de contrat (article 6.3).</p>
+              <p><strong>Dépôt de garantie : empreinte de carte à 0 €.</strong> Votre carte est simplement enregistrée, rien n&apos;est débité au titre de la caution (article 6.3).</p>
             </div>
           </fieldset>
 
@@ -326,7 +384,7 @@ export default function Inscription() {
             <legend className="sim__legende">6. Vos engagements</legend>
             <div className="sim__options">
               {engagement("cgv", <>J&apos;ai lu et j&apos;accepte les <a href={CONTRAT_PDF} target="_blank" rel="noopener">conditions générales de vente</a> et le règlement intérieur affiché au club.</>)}
-              {engagement("certificat", <>Mon état de santé me permet de pratiquer le sport et je remettrai au club un certificat médical d&apos;aptitude (article 8).</>)}
+              {engagement("sante", <>Mon état de santé me permet de pratiquer le sport. En cas de problème de santé, je remettrai au club un certificat médical d&apos;aptitude (article 8).</>)}
               {mineur && engagement("autorisation", <>Mon parent ou tuteur{d.representant ? `, ${d.representant},` : ""} autorise mon inscription et signe ce contrat.</>)}
               {engagement("demarrage", <>Je souhaite accéder au club dès aujourd&apos;hui, sans attendre la fin du délai de rétractation de 14 jours. Si je me rétracte, je réglerai la période déjà utilisée.</>, false)}
               {d.demarrage && !ouvert && (
@@ -336,7 +394,7 @@ export default function Inscription() {
                       <p>
                         <strong>Le club est fermé en ce moment</strong> (accès de {HORAIRES.ouverture}h à {HORAIRES.fermeture}h) :
                         votre badge ne pourra être retiré à l&apos;accueil qu&apos;à la réouverture.
-                        Avec le QR code, offert, vous entrez dès {HORAIRES.ouverture}h, directement depuis votre téléphone.
+                        Avec le QR code, au même prix, vous entrez dès {HORAIRES.ouverture}h, directement depuis votre téléphone.
                       </p>
                       <button type="button" className="sim__encadre-bouton" onClick={() => { maj("acces", "qr"); track("inscription_bascule_qr"); }}>
                         Passer au QR code
@@ -401,20 +459,16 @@ export default function Inscription() {
               <dd>{eur(calc.mensualite)}</dd>
             </div>
             <div className="sim__ligne">
-              <dt>Frais d&apos;inscription <small>(une fois)</small></dt>
-              <dd>{eur(FRAIS.inscription)}</dd>
-            </div>
-            <div className="sim__ligne">
-              <dt>{calc.acces.nom} <small>(une fois)</small></dt>
-              <dd>{calc.acces.prix === 0 ? "Offert" : eur(calc.acces.prix)}</dd>
+              <dt>Pack starter <small>(une fois : {PACK_STARTER.join(", ").toLowerCase().replace("qr code ou badge", calc.acces.nom.toLowerCase())})</small></dt>
+              <dd>{eur(FRAIS.packStarter)}</dd>
             </div>
             <div className="sim__ligne sim__ligne--fort">
               <dt>À régler aujourd&apos;hui</dt>
               <dd>{eur(calc.aujourdhui)}</dd>
             </div>
             <div className="sim__ligne sim__ligne--depot">
-              <dt>Dépôt de garantie <small>(empreinte bancaire, non débitée)</small></dt>
-              <dd>{eur(FRAIS.depot)}</dd>
+              <dt>Dépôt de garantie <small>(empreinte de carte, rien n&apos;est débité)</small></dt>
+              <dd>{eur(0)}</dd>
             </div>
           </dl>
 

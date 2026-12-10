@@ -1032,6 +1032,14 @@ body {
 .champ__saisie[aria-invalid="true"] { border-color: var(--im-danger); }
 .champ__saisie--manuscrit { font-family: var(--font-display); font-style: italic; font-size: 20px; }
 .champ__erreur { color: var(--im-danger); font-size: 14px; font-weight: 500; display: block; margin-top: 2px; }
+/* Photo facultative de l'adhérent (inscription en ligne) */
+.photo { display: flex; align-items: center; gap: 14px; }
+.photo__apercu { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; border: 2px solid var(--im-line); }
+.photo__bouton { position: relative; display: inline-flex; align-items: center; min-height: 48px; padding: 10px 18px;
+  font-size: 15px; font-weight: 600; color: var(--im-ink); background: var(--im-paper);
+  border: 2px solid var(--im-line); border-radius: var(--radius-sm); cursor: pointer; }
+.photo__bouton:focus-within { border-color: var(--im-green-700); box-shadow: 0 0 0 4px var(--im-green-100); }
+.photo__fichier { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
 
 .bascule { display: grid; gap: 10px; margin-bottom: 14px; }
 @media (min-width: 561px) { .bascule { grid-template-columns: auto 1fr; } }

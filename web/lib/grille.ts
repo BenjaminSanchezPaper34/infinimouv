@@ -28,12 +28,20 @@ export const FAMILLES = [
   { nom: "Premium", tarif: "15 €/mois par option" },
 ] as const;
 
-/* Accès au club : QR code offert, badge physique en option. */
-/* Remplacement en cas de perte, détérioration ou vol (article 3 du contrat) :
-   carte de membre 10 €, QR code 15 €. */
+/* Accès au club : QR code ou badge, au choix, compris dans le pack starter
+   (décision du club du 27/11/2026 : même prix au départ).
+   Remplacement en cas de perte, détérioration ou vol (article 3 du contrat) :
+   badge 10 €, QR code 15 €. */
 export const ACCES = [
-  { id: "qr", nom: "QR code", prix: 0, note: "Offert", remplacement: 1500 },
-  { id: "badge", nom: "Badge physique", prix: 1000, note: "10,00 €", remplacement: 1000 },
+  { id: "qr", nom: "QR code", remplacement: 1500 },
+  { id: "badge", nom: "Badge physique", remplacement: 1000 },
+] as const;
+
+/* Horaires de l'accueil (réponse du club du 27/11/2026) : retrait du badge,
+   rendez-vous coaching, questions. L'accès libre, lui, suit HORAIRES. */
+export const ACCUEIL = [
+  { jours: "Du lundi au vendredi", heures: "9h30-12h et 14h30-20h" },
+  { jours: "Le samedi", heures: "9h30-12h" },
 ] as const;
 
 /* Horaires d'accès libre du club, 7j/7 (heures pleines, heure de Paris) */
@@ -45,11 +53,16 @@ export function clubOuvert(maintenant = new Date()) {
   return h >= HORAIRES.ouverture && h < HORAIRES.fermeture;
 }
 
-/* Frais fixes à la souscription (contrat) */
+/* Frais fixes à la souscription. Le pack starter est payé en entier à
+   l'inscription (décision du club du 27/11/2026).
+   Composition À CONFIRMER par le club : frais d'inscription 14,90 € + QR code
+   ou badge 10 € + séance coaching start 20 €. */
 export const FRAIS = {
-  inscription: 1490,       // frais d'inscription TTC
-  depot: 4000,             // dépôt de garantie — restitué en fin de contrat
+  packStarter: 4490,       // pack starter TTC, payé une fois
 } as const;
+
+/* Le pack starter tel qu'il est présenté au visiteur (composition à confirmer). */
+export const PACK_STARTER = ["Frais d'inscription", "QR code ou badge", "Séance coaching start, à réserver à l'accueil"] as const;
 
 /** 3990 -> "39,90 €" */
 export const eur = (cts: number) =>
@@ -75,9 +88,8 @@ export function calculer(dureeId: DureeId, prestaIds: Iterable<string>, accesId:
     nbConfort,
     nbPremium,
     mensualite,
-    /** Débité le jour de l'inscription : 1re mensualité + frais + accès choisi. */
-    aujourdhui: mensualite + FRAIS.inscription + acces.prix,
-    // Premier règlement : 1re mensualité + frais + accès choisi + dépôt (restitué)
-    premierJour: mensualite + FRAIS.inscription + acces.prix + FRAIS.depot,
+    /** Débité le jour de l'inscription : 1re mensualité + pack starter.
+        Le dépôt de garantie est une empreinte de carte à 0 € (rien n'est débité). */
+    aujourdhui: mensualite + FRAIS.packStarter,
   };
 }

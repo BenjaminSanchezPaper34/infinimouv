@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ACCUEIL, HORAIRES } from "@/lib/grille";
 
 /* Écran de confirmation, après la signature du contrat en ligne. */
 export default function Bienvenue({ prenom, graine, badge }: { prenom: string; graine: string; badge: boolean }) {
@@ -26,11 +27,11 @@ export default function Bienvenue({ prenom, graine, badge }: { prenom: string; g
         </li>
         <li>
           <strong>{badge ? "Votre badge vous attend à l'accueil" : "Votre QR code, c'est votre clé"}</strong>
-          <span>Présentez-le au lecteur à l&apos;entrée, de 6h à 23h, 7j/7.</span>
+          <span>Présentez-le au lecteur à l&apos;entrée, de {HORAIRES.ouverture}h à {HORAIRES.fermeture}h, 7j/7.</span>
         </li>
         <li>
-          <strong>Pensez au certificat médical</strong>
-          <span>À déposer à l&apos;accueil lors de votre premier passage.</span>
+          <strong>Réservez votre séance coaching start</strong>
+          <span>Comprise dans votre pack starter, à caler avec l&apos;accueil : {ACCUEIL.map((a) => `${a.jours.toLowerCase()} ${a.heures}`).join(", ")}.</span>
         </li>
       </ol>
 
