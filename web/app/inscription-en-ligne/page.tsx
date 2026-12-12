@@ -3,6 +3,7 @@ import Motion from "@/components/Motion";
 import NavFaithful from "@/components/NavFaithful";
 import Footer from "@/components/Footer";
 import Inscription from "@/components/inscription/Inscription";
+import { MODE_INSCRIPTION } from "@/lib/boutique-deciplus";
 
 /* ------------------------------------------------------------------
    PAGE NON PUBLIQUE : inscription en ligne (démonstration).
@@ -28,8 +29,9 @@ export default function InscriptionEnLigne() {
               <span className="grad">Inscrivez-vous en ligne</span>
             </h1>
             <p className="svc-intro sim-intro">
-              Composez votre formule, voyez ce que vous réglez aujourd&apos;hui puis
-              chaque mois, et signez votre contrat depuis votre téléphone.
+              {MODE_INSCRIPTION === "boutique"
+                ? "Composez votre formule, voyez ce que vous réglez aujourd'hui puis chaque mois, et terminez votre inscription sur l'espace membre sécurisé du club."
+                : "Composez votre formule, voyez ce que vous réglez aujourd'hui puis chaque mois, et signez votre contrat depuis votre téléphone."}
             </p>
             <Inscription />
           </div>
