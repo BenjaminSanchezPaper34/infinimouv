@@ -65,5 +65,9 @@ export function prestationDeciplus(duree: DureeId, nbConfort: number, nbPremium:
   return PRESTATIONS_DECIPLUS[`${duree}-${nbConfort}-${nbPremium}`] ?? null;
 }
 
-/** Lien direct vers la prestation dans la boutique Deciplus. */
-export const lienBoutique = (id: number) => `${BOUTIQUE}?productId=${id}`;
+/** Lien vers la création de compte de l'Espace Membre, qui renvoie ensuite au
+    panier avec la prestation (même parcours que l'Espace Membre génère quand un
+    visiteur non connecté clique « Ajouter au panier » ; « Connexion » sur cette
+    page conserve aussi la prestation pour un adhérent qui a déjà un compte). */
+export const lienBoutique = (id: number) =>
+  `${BOUTIQUE.replace(/\/shop$/, "/signUp")}?to=cart&productId=${id}`;
