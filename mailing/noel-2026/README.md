@@ -77,3 +77,6 @@ visites de /offrir-la-salle avec ces UTM (Vercel Analytics), ventes en ligne dan
 - Point du 08/12 : Resend 585 remis, 23 rejetés (3,8 %), 244 ouverts (40,2 %), 4 cliqueurs, 0 désinscription,
   0 signalement. Stripe : aucune vente en ligne (seul le test à 1 € du 02/12, remboursé). Ventes à l'accueil à demander
   à Cyril. Relance reportée par Benjamin (« plus tard »).
+- Point du 12/12 : Resend 585 remis, 249 ouverts (41 %), toujours 4 cliqueurs, 0 désinscription, 0 signalement.
+  Stripe : toujours aucune vente en ligne. Vercel Analytics ne renvoie aucune visite pour la période (à vérifier :
+  suivi activé sur le projet ?) ; les UTM demandent l'option payante Web Analytics Plus.
