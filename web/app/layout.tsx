@@ -94,7 +94,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Infini Mouv — Salle de sport à Agde | Trouvez votre vraie nature",
+    default: "Infini Mouv, salle de sport à Agde | Trouvez votre vraie nature",
     template: "%s | Infini Mouv Agde",
   },
   description:
@@ -113,7 +113,7 @@ export const metadata: Metadata = {
     locale: "fr_FR",
     url: SITE_URL,
     siteName: "Infini Mouv",
-    title: "Infini Mouv — Salle de sport à Agde",
+    title: "Infini Mouv, salle de sport à Agde",
     description:
       "Une salle de sport saine, lumineuse et moderne à Agde. Trouvez votre vraie nature.",
     images: [

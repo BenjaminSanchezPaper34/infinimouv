@@ -96,7 +96,7 @@ function Jour({
           ))}
         </ul>
       ) : (
-        <p className="pl-jour__vide">—</p>
+        <p className="pl-jour__vide">Pas de cours</p>
       )}
     </div>
   );
@@ -128,7 +128,7 @@ export default function PlanningCours() {
       <p className="pl-note">
         Réservation via l&apos;application Xplor Active (code centre&nbsp;:{" "}
         <strong>infinimouv</strong>) ou directement à l&apos;accueil du club.
-        Planning susceptible d&apos;évoluer — horaires affichés au club.
+        Planning susceptible d&apos;évoluer, horaires affichés au club.
       </p>
     </div>
   );

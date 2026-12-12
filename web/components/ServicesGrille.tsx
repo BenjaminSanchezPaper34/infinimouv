@@ -22,7 +22,7 @@ export default function ServicesGrille({ services }: { services: Service[] }) {
               <div className="svc-carte__media">
                 <Image
                   src={`/images/${sv.photo}`}
-                  alt={`${sv.titre} — salle de sport Infini Mouv à Agde`}
+                  alt={`${sv.titre}, salle de sport Infini Mouv à Agde`}
                   width={720}
                   height={540}
                   sizes="(min-width: 900px) 380px, (min-width: 600px) 45vw, 90vw"

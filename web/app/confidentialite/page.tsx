@@ -5,7 +5,7 @@ import Footer from "@/components/Footer";
 export const metadata: Metadata = {
   title: "Politique de confidentialité",
   description:
-    "Politique de confidentialité et gestion des cookies du site infini-mouv.fr — Infini Mouv, salle de sport à Agde.",
+    "Politique de confidentialité et gestion des cookies du site infini-mouv.fr : Infini Mouv, salle de sport à Agde.",
   alternates: { canonical: "/confidentialite" },
 };
 
@@ -25,9 +25,9 @@ export default function Confidentialite() {
 
             <h2>1. Responsable du traitement</h2>
             <p>
-              <strong>INFINI MOUV</strong> — 4T avenue du 11 Novembre 1918, 34300 Agde
+              <strong>INFINI MOUV</strong>, 4T avenue du 11 Novembre 1918, 34300 Agde
               <br />
-              Téléphone : <a href="tel:+33986673838">09 86 67 38 38</a> — Email :{" "}
+              Téléphone : <a href="tel:+33986673838">09 86 67 38 38</a> · Email :{" "}
               <a href="mailto:agde@infini-mouv.fr">agde@infini-mouv.fr</a>
             </p>
 
@@ -75,9 +75,9 @@ export default function Confidentialite() {
               hébergées ou traitées par nos prestataires techniques :
             </p>
             <ul className="legal__liste">
-              <li><strong>Vercel</strong> — hébergement du site</li>
-              <li><strong>Elfsight</strong> — widgets de formulaire, avis et Instagram</li>
-              <li><strong>Xplor Deciplus</strong> — logiciel de gestion des adhérents du club</li>
+              <li><strong>Vercel</strong> : hébergement du site</li>
+              <li><strong>Elfsight</strong> : widgets de formulaire, avis et Instagram</li>
+              <li><strong>Xplor Deciplus</strong> : logiciel de gestion des adhérents du club</li>
               <li>un prestataire d&apos;envoi d&apos;e-mails, pour la lettre d&apos;information et les accusés de réception de résiliation</li>
             </ul>
 
@@ -100,7 +100,7 @@ export default function Confidentialite() {
               l&apos;adresse du club.
             </p>
             <p>
-              Vous pouvez également introduire une réclamation auprès de la CNIL —{" "}
+              Vous pouvez également introduire une réclamation auprès de la CNIL :{" "}
               <a href="https://www.cnil.fr" target="_blank" rel="noopener noreferrer">www.cnil.fr</a>.
             </p>
 
@@ -116,8 +116,8 @@ export default function Confidentialite() {
               susceptibles de déposer des cookies :
             </p>
             <ul className="legal__liste">
-              <li><strong>Elfsight</strong> — formulaire de contact, avis Google, flux Instagram</li>
-              <li><strong>Google Maps</strong> — carte de localisation du club</li>
+              <li><strong>Elfsight</strong> : formulaire de contact, avis Google, flux Instagram</li>
+              <li><strong>Google Maps</strong> : carte de localisation du club</li>
             </ul>
             <p>
               Ces services d&apos;affichage sont <strong>actifs par défaut</strong> afin

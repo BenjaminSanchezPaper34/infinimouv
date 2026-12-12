@@ -4,7 +4,7 @@ import NavFaithful from "@/components/NavFaithful";
 import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title: "Tarifs & conditions — Abonnement salle de sport à Agde dès 27,90 €",
+  title: "Tarifs & conditions : abonnement salle de sport à Agde dès 27,90 €",
   description:
     "Tarifs de la salle de sport Infini Mouv à Agde : de 27,90 € à 39,90 €/mois selon la durée (1, 3 ou 12 mois), options Confort et Premium. Conditions d'inscription détaillées.",
   alternates: { canonical: "/tarifs" },

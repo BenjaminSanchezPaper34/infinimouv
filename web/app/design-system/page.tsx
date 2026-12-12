@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Design System",
-  description: "Page interne — design system Infini Mouv",
+  description: "Page interne : design system Infini Mouv",
   robots: { index: false, follow: false }, // page cachée : non indexée
 };
 
@@ -76,7 +76,7 @@ export default function DesignSystemPage() {
           </h1>
           <p className="mt-4 max-w-xl text-green-100">
             La source de vérité visuelle d’Infini&nbsp;Mouv. Couleurs,
-            typographie, composants et règles — alignés sur la DA print
+            typographie, composants et règles : alignés sur la DA print
             (vert&nbsp;#006935, Gotham + SF&nbsp;Pro&nbsp;Display).
           </p>
           <nav className="mt-8 flex flex-wrap gap-2 text-sm">
@@ -137,7 +137,7 @@ export default function DesignSystemPage() {
           <div className="grid gap-8 lg:grid-cols-2">
             <div className="rounded-lg border border-line p-6">
               <p className="text-xs uppercase tracking-widest text-muted">
-                Display — Gotham (italique)
+                Display : Gotham (italique)
               </p>
               <p className="font-display mt-3 text-5xl text-green-700">
                 Trouvez votre vraie nature
@@ -149,7 +149,7 @@ export default function DesignSystemPage() {
             </div>
             <div className="rounded-lg border border-line p-6">
               <p className="text-xs uppercase tracking-widest text-muted">
-                Texte — SF Pro Display
+                Texte : SF Pro Display
               </p>
               <p className="mt-3 text-lg">
                 Une salle de sport saine, lumineuse et moderne au cœur d’Agde.
@@ -185,11 +185,11 @@ export default function DesignSystemPage() {
         {/* BOUTONS — système réel du site (classes globales .btn) */}
         <Section id="boutons" n="03" title="Boutons & onglets">
           <div className="flex flex-wrap items-center gap-4">
-            <button className="btn btn--solid">Primaire — .btn--solid</button>
-            <button className="btn btn--ghost">Secondaire — .btn--ghost</button>
+            <button className="btn btn--solid">Primaire : .btn--solid</button>
+            <button className="btn btn--ghost">Secondaire : .btn--ghost</button>
           </div>
           <div className="mt-4 inline-flex items-center gap-4 rounded-lg bg-green-900 p-5">
-            <button className="btn btn--light">Sur fond sombre — .btn--light</button>
+            <button className="btn btn--light">Sur fond sombre : .btn--light</button>
           </div>
 
           <h3 className="mb-3 mt-8 text-lg font-semibold">Onglets de navigation</h3>
@@ -217,10 +217,10 @@ export default function DesignSystemPage() {
             <p className="mb-2 font-semibold text-ink">Règles du système :</p>
             <ul className="list-disc space-y-1 pl-5">
               <li><strong>Un seul composant</strong> : classe <code>.btn</code> + variante. Aucun bouton stylé à la main.</li>
-              <li><code>.btn--solid</code> (vert #006935 plein) = action principale — une seule par section.</li>
+              <li><code>.btn--solid</code> (vert #006935 plein) = action principale : une seule par section.</li>
               <li><code>.btn--ghost</code> (contour lime) = action secondaire, se remplit au survol.</li>
               <li><code>.btn--light</code> (blanc) = réservé aux fonds sombres/verts.</li>
-              <li>Onglets nav = pill fine (bordure lime 1.5px, texte 12.5px) — hover : remplissage lime.</li>
+              <li>Onglets nav = pill fine (bordure lime 1.5px, texte 12.5px) : hover : remplissage lime.</li>
               <li>Commun : pill (radius 100px), Gotham italique uppercase, hover translateY(-3px), focus visible lime.</li>
               <li>Boutons des widgets Elfsight : couleur #006935 + arrondi max, à régler dans le dashboard Elfsight.</li>
             </ul>
@@ -284,7 +284,7 @@ export default function DesignSystemPage() {
                 Infini Mouv
               </p>
               <p className="mt-3 text-xs text-muted">
-                <code>.im-gradient-text</code> — fallback couleur si
+                <code>.im-gradient-text</code> : fallback couleur si
                 background-clip indisponible (Safari).
               </p>
             </div>
@@ -293,7 +293,7 @@ export default function DesignSystemPage() {
       </div>
 
       <footer className="border-t border-line py-10 text-center text-sm text-muted">
-        Infini Mouv · Design System interne — {`v1 · ${"2026"}`}
+        Infini Mouv · Design System interne : {`v1 · ${"2026"}`}
       </footer>
     </main>
   );

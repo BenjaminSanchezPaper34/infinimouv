@@ -6,7 +6,7 @@ import Footer from "@/components/Footer";
 import ServicesGrille from "@/components/ServicesGrille";
 
 export const metadata: Metadata = {
-  title: "Musculation, cardio & équipements Matrix — Salle de sport à Agde",
+  title: "Musculation, cardio & équipements Matrix | Salle de sport à Agde",
   description:
     "Zone musculation Matrix, poids libres, cardio, bike Spivi®, cross-training, nutrition et coachs diplômés. Salle de sport à Agde en accès libre 6h-23h, proche du Cap d'Agde, de Vias et de Marseillan.",
   alternates: { canonical: "/services-equipements" },
@@ -130,7 +130,7 @@ export default function ServicesEquipements() {
               atteindre vos objectifs. Chez Infini Mouv, une large gamme
               d'activités et d'accompagnements pour répondre à tous vos besoins
               sportifs et de bien-être. Que vous soyez débutant ou confirmé,
-              notre équipe vous aide à progresser à votre rythme — plateau
+              notre équipe vous aide à progresser à votre rythme : plateau
               musculation et cardio entièrement équipé (tapis, vélos
               elliptiques, rameurs…) dans un environnement sain à l'air pur.
             </p>

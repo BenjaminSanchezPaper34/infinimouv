@@ -4,7 +4,7 @@ import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
   title: "Mentions légales",
-  description: "Mentions légales du site infini-mouv.fr — Infini Mouv, salle de sport à Agde.",
+  description: "Mentions légales du site infini-mouv.fr : Infini Mouv, salle de sport à Agde.",
   alternates: { canonical: "/mentions-legales" },
   robots: { index: true, follow: true },
 };
@@ -22,7 +22,7 @@ export default function MentionsLegales() {
             <p>
               <strong>INFINI MOUV</strong>
               <br />
-              4T avenue du 11 Novembre 1918 — 34300 Agde, France
+              4T avenue du 11 Novembre 1918, 34300 Agde, France
               <br />
               SIRET : 821 761 277 00028
               <br />
@@ -76,7 +76,7 @@ export default function MentionsLegales() {
               résiliation d&apos;un contrat d&apos;abonnement, l&apos;adhérent peut
               recourir gratuitement au médiateur de la consommation :
               <br />
-              <strong>MTV Médiation Tourisme Voyage</strong> — BP 80 303, 75823 Paris Cedex 17 —{" "}
+              <strong>MTV Médiation Tourisme Voyage</strong>, BP 80 303, 75823 Paris Cedex 17,{" "}
               <a href="https://www.mtv.travel/demande-saisine/" target="_blank" rel="noopener noreferrer">
                 mtv.travel
               </a>

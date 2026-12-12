@@ -49,7 +49,7 @@ export function CarteGoogle() {
   }
   return (
     <iframe
-      title="Infini Mouv — 4 avenue du 11 Novembre 1918, 34300 Agde (parking du cinéma)"
+      title="Infini Mouv, 4 avenue du 11 Novembre 1918, 34300 Agde (parking du cinéma)"
       src="https://www.google.com/maps?q=Infini+Mouv,+4+avenue+du+11+Novembre+1918,+34300+Agde&output=embed"
       loading="lazy"
       referrerPolicy="no-referrer-when-downgrade"

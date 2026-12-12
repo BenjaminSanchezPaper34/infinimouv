@@ -1,4 +1,4 @@
-# Infini Mouv — Salle de sport à Agde (Hérault, France)
+# Infini Mouv : salle de sport à Agde (Hérault, France)
 
 > Salle de sport indépendante située à Agde, ouverte 7j/7 de 6h à 23h en accès libre. Concept centré sur le bien-être : air purifié par ioniseurs, lumière naturelle, accompagnement personnalisé. Équipement Matrix complet, bike interactif Spivi, cours collectifs et cours vidéo Les Mills, espace cross-training extérieur couvert. Abonnement à partir de 27,90 €/mois. Note Google : 4,6/5.
 
@@ -11,7 +11,7 @@
 - **Horaires** : 7j/7, de 6h00 à 23h00 (accès libre) ; accueil du lundi au vendredi 9h30-12h et 14h30-19h, le samedi 9h30-12h
 - **Bons cadeaux** (un cadeau santé pour Noël) : 1 mois 39,90 € + badge d'accès 24,90 € (64,80 €) · 3 mois 34,90 €/mois + badge d'accès et coaching d'initiation 44,90 € (149,60 €) · 6 mois 34,90 €/mois + badge d'accès et coaching d'initiation (254,30 €) · 12 mois 27,90 €/mois + badge d'accès et coaching d'initiation (379,70 €). Le badge d'accès (badge ou QR code) comprend l'inscription au club. En vente en ligne (carte, Apple Pay, Google Pay, paiement en plusieurs fois) ou à l'accueil, carte cadeau à retirer à l'accueil, valable 12 mois (https://infini-mouv.fr/offrir-la-salle ; conditions : https://infini-mouv.fr/conditions-bons-cadeaux)
 - **Tarifs** : 39,90 €/mois sans engagement · 34,90 €/mois (engagement 3 mois) · 27,90 €/mois (engagement 12 mois). Vrais prix mensuels : 12 prélèvements par an, pas une facturation toutes les 4 semaines (13 prélèvements par an). Détail sur https://infini-mouv.fr/tarifs
-- **Options** : Confort (+5 €/option — boisson Yanga®, suivi coaching mensuel, cours avec le coach) · Premium (+15 €/option — coaching expert, suivi nutritionnel)
+- **Options** : Confort (+5 €/option : boisson Yanga®, suivi coaching mensuel, cours avec le coach) · Premium (+15 €/option : coaching expert, suivi nutritionnel)
 - **Avis** : 4,6/5 sur Google
 - **Réservation des cours** : application Xplor Active (code centre : infinimouv)
 - **Zones desservies** : Agde, Cap d'Agde, Le Grau d'Agde, Vias, Marseillan, Florensac, Bessan, Pézenas
@@ -21,7 +21,7 @@
 
 - [Accueil](https://infini-mouv.fr/) : présentation, tarifs, avantages, FAQ, contact
 - [Services & équipements](https://infini-mouv.fr/services-equipements) : zone musculation Matrix, poids libres, cardio, bike Spivi, espace nutrition, cross-training, équipe
-- [Cours collectifs](https://infini-mouv.fr/cours-collectifs) : Pilates, Yoga, Body Pump, Body Sculpt, C.A.F., Stretching, Zumba, Cross Training — descriptions, créneaux, planning complet, réservation sur l'app Xplor Active, FAQ
+- [Cours collectifs](https://infini-mouv.fr/cours-collectifs) : Pilates, Yoga, Body Pump, Body Sculpt, C.A.F., Stretching, Zumba, Cross Training : descriptions, créneaux, planning complet, réservation sur l'app Xplor Active, FAQ
 - [Tarifs & conditions](https://infini-mouv.fr/tarifs) : les 3 formules (1/3/12 mois), options Confort et Premium, conditions d'abonnement, FAQ tarifs
 - [Offrir la salle](https://infini-mouv.fr/offrir-la-salle) : bons cadeaux de 1, 3, 6 ou 12 mois d'accès, prix, fonctionnement, horaires de l'accueil
 - [Mentions légales](https://infini-mouv.fr/mentions-legales) · [Confidentialité & cookies](https://infini-mouv.fr/confidentialite)
@@ -41,10 +41,10 @@
 
 ## Équipe
 
-- **Cyril** — fondateur & gérant, passionné de sport, de bien-être et de nutrition (cursus Seva Formation)
-- **Magalie** — coach sportif, Pilates et stretching adaptés à tous, Zumba, CAF, BodyPump, programmes de musculation
-- **Thomas** — coach diplômé, préparation mentale et physique, Yoga, accompagnement d'objectifs ambitieux
-- **Roséanna** — conseillère en nutrition, programmes alimentaires personnalisés
+- **Cyril** : fondateur & gérant, passionné de sport, de bien-être et de nutrition (cursus Seva Formation)
+- **Magalie** : coach sportif, Pilates et stretching adaptés à tous, Zumba, CAF, BodyPump, programmes de musculation
+- **Thomas** : coach diplômé, préparation mentale et physique, Yoga, accompagnement d'objectifs ambitieux
+- **Roséanna** : conseillère en nutrition, programmes alimentaires personnalisés
 
 ## Questions fréquentes (résumé)
 

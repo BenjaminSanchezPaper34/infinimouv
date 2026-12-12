@@ -32,7 +32,7 @@ const FEATS = [
   {
     icon: "objectif-infinimouv.svg",
     title: "Coaching personnalisé",
-    text: "Nos coachs diplômés assurent un suivi sur mesure : 1 à 2 entretiens par mois pour bâtir votre programme et suivre vos progrès — perte de poids, prise de masse ou retour au sport.",
+    text: "Nos coachs diplômés assurent un suivi sur mesure : 1 à 2 entretiens par mois pour bâtir votre programme et suivre vos progrès : perte de poids, prise de masse ou retour au sport.",
   },
 ];
 
@@ -104,7 +104,7 @@ export default function Home() {
               <br />
               nature
               {/* intention locale pour les moteurs, invisible à l'écran */}
-              <span className="sr-only"> — Infini Mouv, salle de sport à Agde</span>
+              <span className="sr-only"> : Infini Mouv, salle de sport à Agde</span>
             </h1>
             <div className="hero__price">
               <span className="lead">Votre abonnement à partir de</span>
@@ -193,7 +193,7 @@ export default function Home() {
                 <p className="pricing__note">
                   *Vrai prix mensuel (12 prélèvements par an, pas toutes les 4 semaines), pour un engagement de 12 mois sans option. Formules
                   3&nbsp;mois (34,90&nbsp;€) et sans engagement (39,90&nbsp;€)
-                  également disponibles —{" "}
+                  également disponibles,{" "}
                   <a href="/tarifs">voir tous les tarifs et conditions</a>.
                 </p>
               </div>
@@ -327,7 +327,7 @@ export default function Home() {
               <CarteGoogle />
             </div>
             <p className="contact__zone">
-              Salle de sport à Agde, parking du cinéma — à quelques minutes du
+              Salle de sport à Agde, parking du cinéma, à quelques minutes du
               Cap d&apos;Agde, du Grau d&apos;Agde, de Vias et de Marseillan.{" "}
               <a className="contact__itineraire" href={ITINERAIRE} target="_blank" rel="noopener">Itinéraire</a>
             </p>
