@@ -59,7 +59,7 @@ export default function ConditionsBonsCadeaux() {
             <p>
               Sur présentation du reçu à l&apos;accueil du club, l&apos;acheteur reçoit la carte cadeau au nom du
               bénéficiaire, dans son enveloppe. Horaires de l&apos;accueil : du lundi au vendredi de 9h30 à 12h et de
-              14h30 à 19h, le samedi de 9h30 à 12h.
+              14h30 à 20h, le samedi de 9h30 à 12h.
             </p>
 
             <h2>6. Bénéficiaire et activation</h2>
