@@ -11,9 +11,16 @@ const FUMEE_INFINIMOUV = [
 
 import { LienPreferences } from "@/components/Consent";
 import { ITINERAIRE } from "@/lib/club";
+import Newsletter from "@/components/Newsletter";
 
 export default function Footer() {
+  // Le bandeau d'inscription n'apparaît qu'une fois les variables d'envoi posées dans Vercel.
+  const newsletterActive = Boolean(
+    process.env.RESEND_NEWSLETTER_KEY && process.env.RESEND_SEGMENT_NEWSLETTER && process.env.RESEND_SEGMENT_SITE,
+  );
   return (
+    <>
+    {newsletterActive && <Newsletter />}
     <footer className="footer">
       <div className="wrap footer__in">
         <div className="footer__info">
@@ -61,6 +68,8 @@ export default function Footer() {
             <a href="/tarifs">Tarifs</a>
             <span aria-hidden="true">·</span>
             <a href="/cours-collectifs">Cours collectifs</a>
+            <span aria-hidden="true">·</span>
+            <a href="/offrir-la-salle">Offrir la salle</a>
           </nav>
         </div>
         <div className="footer__deco" aria-hidden="true">
@@ -72,5 +81,6 @@ export default function Footer() {
         </div>
       </div>
     </footer>
+    </>
   );
 }

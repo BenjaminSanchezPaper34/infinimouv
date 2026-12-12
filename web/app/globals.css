@@ -265,24 +265,35 @@ body {
 .nav__links { display: flex; align-items: center; gap: 10px; }
 /* Onglets nav = mêmes codes que les boutons (pill Gotham italique), se remplissent au survol */
 /* Onglets : pill fine et discrète (bordure 1.5px, padding réduit) */
-.nav__links a { font-family: var(--font-display); font-style: italic; font-weight: 700; text-transform: uppercase;
+.nav__tab { font-family: var(--font-display); font-style: italic; font-weight: 700; text-transform: uppercase;
   font-size: 12.5px; letter-spacing: .4px; color: var(--im-green-700); background: transparent; border: 1.5px solid var(--im-lime); border-radius: 100px;
-  padding: 6px 15px; transition: color .25s ease, background .25s ease, border-color .25s ease, transform .25s var(--ease-out); }
-.nav__links a:hover { color: var(--im-green-900); background: var(--im-lime); transform: translateY(-1px); }
-.nav__links a:focus-visible { outline: 3px solid var(--im-lime); outline-offset: 3px; }
+  padding: 6px 15px; white-space: nowrap; transition: color .25s ease, background .25s ease, border-color .25s ease, transform .25s var(--ease-out); }
+.nav__links .nav__tab:hover { color: var(--im-green-900); background: var(--im-lime); transform: translateY(-1px); }
+.nav__links .nav__tab:focus-visible { outline: 3px solid var(--im-lime); outline-offset: 3px; }
+/* Rangée invisible qui mesure la largeur naturelle des onglets (voir NavFaithful.tsx) */
+.nav__measure { position: absolute; top: 0; left: 0; display: flex; gap: 10px; visibility: hidden; pointer-events: none; height: 0; overflow: hidden; }
 .nav__social { display: flex; align-items: center; gap: 14px; }
 .nav__social a { color: var(--im-green-700); transition: opacity .2s; }
 .nav__social a:hover { opacity: .6; }
 .nav__social svg { width: 22px; height: 22px; }
-.nav__burger { display: flex; background: none; border: 0; cursor: pointer; padding: 8px; color: var(--im-green-700); }
+.nav__burger { display: none; background: none; border: 0; cursor: pointer; padding: 8px; color: var(--im-green-700); }
 .nav__burger svg { width: 30px; height: 30px; }
-@media (min-width: 861px) { .nav__burger { display: none; } }
+/* Menu burger : dès que les onglets ne tiennent plus sur une ligne. NavFaithful.tsx mesure et pose
+   .nav--compact ; la media query 860px ne sert qu'avant le chargement du script (téléphones).
+   Les deux blocs portent donc les mêmes règles. */
+.nav--compact .nav__burger { display: flex; }
+.nav--compact .nav__social { display: none; }
+.nav--compact .nav__links { position: fixed; inset: var(--nav-h) 0 auto 0; flex-direction: column; gap: 0;
+  background: #fff; border-bottom: 1px solid var(--im-line); max-height: 0; overflow: hidden; transition: max-height .35s ease; }
+.nav--compact .nav__links.open { max-height: 70vh; }
+.nav--compact .nav__links .nav__tab { border: 0; border-radius: 0; width: 100%; text-align: center; padding: 18px; border-bottom: 1px solid var(--im-line); font-size: 16px; }
 @media (max-width: 860px) {
+  .nav__burger { display: flex; }
   .nav__social { display: none; }
   .nav__links { position: fixed; inset: var(--nav-h) 0 auto 0; flex-direction: column; gap: 0;
     background: #fff; border-bottom: 1px solid var(--im-line); max-height: 0; overflow: hidden; transition: max-height .35s ease; }
   .nav__links.open { max-height: 70vh; }
-  .nav__links a { border: 0; border-radius: 0; width: 100%; text-align: center; padding: 18px; border-bottom: 1px solid var(--im-line); font-size: 16px; }
+  .nav__links .nav__tab { border: 0; border-radius: 0; width: 100%; text-align: center; padding: 18px; border-bottom: 1px solid var(--im-line); font-size: 16px; }
 }
 
 /* HERO */
@@ -321,7 +332,10 @@ body {
 .acts__list { display: flex; flex-direction: column; align-items: center; gap: 4px; }
 .act { display: flex; align-items: center; justify-content: center; text-align: center; }
 .act__label { font-family: var(--font-display); font-weight: 900; font-style: italic; text-transform: uppercase;
-  font-size: clamp(26px, 7.2vw, 68px); line-height: 1.12; color: #5aad12; }
+  font-size: clamp(26px, 7.2vw, 68px); line-height: 1.12; color: #5aad12;
+  /* Anti-coupe : l'italique déborde de la boîte du mot ; Safari rogne ce débord sur les
+     éléments animés (apparition au scroll). Marge intérieure = place pour la 1re et la dernière lettre. */
+  display: inline-block; padding: 0 .22em; }
 
 /* NOTRE OFFRE */
 .pricing__grid { display: grid; grid-template-columns: 1fr; gap: 22px; align-items: stretch; }
@@ -431,6 +445,27 @@ body {
 .form-success p { color: var(--im-muted); margin: 0 auto 20px; max-width: 360px; line-height: 1.55; }
 
 /* FOOTER — hauteur compacte */
+/* Inscription à la lettre d'information, juste au-dessus du pied de page */
+.newsletter { background: var(--im-green-900); color: #fff; padding: 44px 0; }
+.newsletter__in { display: grid; gap: 22px; }
+@media (min-width: 900px) { .newsletter__in { grid-template-columns: 1fr 1.3fr; align-items: center; gap: 48px; } }
+.newsletter__titre { font-family: var(--font-display); font-style: italic; font-weight: 900; text-transform: uppercase;
+  font-size: clamp(26px, 6vw, 34px); line-height: 1.05; color: var(--im-lime); }
+.newsletter__texte p { margin-top: 10px; font-size: 16px; line-height: 1.6; color: rgba(255,255,255,.86); }
+.newsletter__champs { display: grid; gap: 10px; }
+@media (min-width: 640px) { .newsletter__champs { grid-template-columns: 0.8fr 1.4fr auto; } }
+.newsletter__champs input { width: 100%; min-height: 50px; border: 1px solid rgba(255,255,255,.22); border-radius: 12px;
+  padding: 12px 16px; font: inherit; font-size: 16px; background: rgba(255,255,255,.08); color: #fff; }
+.newsletter__champs input::placeholder { color: rgba(255,255,255,.6); }
+.newsletter__champs input:focus { outline: 2px solid var(--im-lime); outline-offset: 1px; background: rgba(255,255,255,.14); }
+.newsletter__bouton { min-height: 50px; white-space: nowrap; }
+.newsletter__bouton:disabled { opacity: .7; cursor: wait; transform: none; }
+.newsletter__piege { position: absolute !important; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.newsletter__mention { margin-top: 10px; font-size: 14px; color: rgba(255,255,255,.7); }
+.newsletter__mention a { color: #fff; text-decoration: underline; }
+.newsletter__erreur { margin-top: 10px; font-size: 15px; font-weight: 700; color: #ffd27a; }
+.newsletter__merci { font-size: 18px; font-weight: 700; color: var(--im-lime); }
+
 .footer { position: relative; background: var(--im-ink); color: #fff; padding: 36px 0 26px; overflow: hidden; }
 @media (min-width: 561px) { .footer { padding: 44px 0 30px; } }
 .footer__in { display: flex; align-items: flex-end; gap: 18px 28px; flex-wrap: wrap; }
@@ -776,6 +811,22 @@ body {
 .formule__mention { font-size: 14.5px; color: var(--im-muted); line-height: 1.55; flex: 1 1 auto; }
 .formule__cta { margin-top: 20px; align-self: center; }
 
+/* Argument « vrai mois » sous les formules */
+.vrai-mois { margin: 34px auto 0; max-width: 760px; background: var(--im-green-50);
+  border: 1px solid var(--im-green-100); border-radius: var(--radius-lg); padding: 28px 26px; text-align: center; }
+.vrai-mois__titre { font-family: var(--font-display); font-style: italic; font-weight: 900;
+  text-transform: uppercase; font-size: clamp(24px, 5vw, 30px); color: var(--im-green-700); line-height: 1.05; }
+.vrai-mois__texte { margin-top: 12px; font-size: 16px; line-height: 1.6; color: var(--im-ink-2); }
+.vrai-mois__calcul { margin: 20px 0 0; display: grid; gap: 10px; }
+.vrai-mois__ligne { display: flex; flex-direction: column; gap: 2px; background: var(--im-paper);
+  border: 1px solid var(--im-line); border-radius: var(--radius); padding: 12px 16px; }
+@media (min-width: 640px) { .vrai-mois__ligne { flex-direction: row; justify-content: space-between; align-items: baseline; text-align: left; } }
+.vrai-mois__ligne dt { font-size: 15px; font-weight: 700; color: var(--im-ink); }
+.vrai-mois__ligne dd { margin: 0; font-size: 15px; color: var(--im-muted); }
+.vrai-mois__ligne--nous { border-color: var(--im-green-700); }
+.vrai-mois__ligne--nous dd strong { color: var(--im-green-700); }
+.vrai-mois__conclusion { margin-top: 16px; font-size: 15px; font-weight: 700; color: var(--im-ink-2); }
+
 /* Ce qui est compris */
 .inclus-list { margin-top: 0; }
 @media (min-width: 768px) { .inclus-list { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 40px; } }
@@ -1111,6 +1162,7 @@ a.sim__cta { display: flex; justify-content: center; text-align: center; text-de
 .sim__recap-alerte { background: #fff; color: var(--im-danger); border-radius: 10px; padding: 10px 12px; font-size: 14px; font-weight: 600; margin-bottom: 12px; }
 .sim__cta:disabled { opacity: .7; cursor: wait; }
 
+/* =====================================================
 /* ============================================================
    RETOUR DE PAIEMENT (/inscription-en-ligne/retour)
    Échec, annulation ou attente : carte blanche sobre, actions
@@ -1140,3 +1192,37 @@ a.sim__cta { display: flex; justify-content: center; text-align: center; text-de
 .resil__recu { margin-top: 28px; }
 .resil__recu h2 { font-family: var(--font-body); font-weight: 700; font-size: 21px; color: var(--im-green-700); margin-bottom: 12px; }
 .resil__recu p { max-width: 520px; margin: 0 auto 12px; font-size: 16px; }
+=======
+   BONS CADEAUX (/offrir-la-salle) et popup texte des temps forts
+   ============================================================ */
+@media (min-width: 760px) { .formules--4 { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1100px) { .formules--4 { grid-template-columns: repeat(4, 1fr); } }
+.bons__note { margin-top: 22px; font-size: 15px; color: var(--im-muted); line-height: 1.6; }
+.bons__note strong { color: var(--im-ink); }
+/* Bons cadeaux : frais d'entrée sous le tarif mensuel, total du bon en pied de carte */
+.formule__ajout { font-size: 15px; font-weight: 600; color: var(--im-ink); line-height: 1.45; flex: 1 1 auto; }
+.formule__total { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--im-line); font-size: 14.5px; color: var(--im-muted); }
+.bons-etapes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 18px; counter-reset: none; }
+@media (min-width: 900px) { .bons-etapes { grid-template-columns: repeat(3, 1fr); gap: 24px; } }
+.bons-etape { background: #fff; border: 1px solid var(--im-line); border-radius: var(--radius-lg); padding: 24px 22px; }
+.bons-etape__num { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
+  background: var(--im-green-700); color: #fff; font-family: var(--font-display); font-style: italic; font-weight: 900; font-size: 20px; }
+.bons-etape__titre { margin: 14px 0 6px; font-family: var(--font-body); font-weight: 700; font-size: 18px; color: var(--im-ink); }
+.bons-etape__texte { font-size: 16px; color: var(--im-ink-2); line-height: 1.55; }
+.bons-accueil { display: grid; gap: 24px; align-items: end; }
+@media (min-width: 900px) { .bons-accueil { grid-template-columns: 1fr auto; } }
+.bons-horaires { display: grid; gap: 10px; margin: 0; }
+.bons-horaires div { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 17px; }
+.bons-horaires dt { font-weight: 700; color: var(--im-ink); min-width: 190px; }
+.bons-horaires dd { margin: 0; color: var(--im-ink-2); }
+/* Mobile : jours au-dessus des heures sur toutes les lignes (sinon le samedi, court, restait sur une seule ligne) */
+@media (max-width: 600px) { .bons-horaires div { flex-direction: column; } .bons-horaires dt { min-width: 0; } }
+
+/* Popup texte (temps fort sans visuel) */
+.offer__box--texte { width: min(460px, 100%); background: linear-gradient(160deg, var(--im-green-700), var(--im-green-900)); color: #fff; }
+.offer-texte { padding: 40px 32px 34px; text-align: center; }
+.offer-texte__surtitre { font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: .8px; color: var(--im-lime); }
+.offer-texte__titre { margin-top: 10px; font-family: var(--font-display); font-style: italic; font-weight: 900; text-transform: uppercase;
+  font-size: clamp(30px, 7vw, 40px); line-height: 1.02; }
+.offer-texte__texte { margin-top: 14px; font-size: 16px; line-height: 1.55; color: rgba(255,255,255,.88); }
+.offer-texte__cta { margin-top: 24px; }

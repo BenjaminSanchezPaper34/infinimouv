@@ -8,17 +8,17 @@ export const OFFRE = {
   /** Sert de clé de mémorisation (popup / bandeau fermés). */
   id: "black-november-2026",
 
-  /** Du 1er au 30 novembre inclus : la borne de fin est le 1er décembre à 0 h. */
+  /** Du 1er au 21 novembre inclus (confirmé par Cyril, comme le post Instagram) : la borne de fin est le 22 novembre à 0 h. */
   debut: new Date("2026-11-01T00:00:00"),
-  fin: new Date("2026-12-01T00:00:00"),
+  fin: new Date("2026-11-22T00:00:00"),
   /** Libellé de la date de fin, affiché dans le bandeau. */
-  finLibelle: "30/11",
+  finLibelle: "21/11",
 
   /** Bandeau de rappel (texte, toujours disponible). Repris de la bannière officielle. */
   bandeau: {
-    accroche: "Black November",
+    accroche: "Exclu web Black November",
     offre: "2 mois d'abonnement offerts",
-    condition: "sur l'abonnement 14 mois à 27,90 €",
+    condition: "avec le code BLACKNOVEMBER à l'accueil (abonnement 14 mois à 27,90 €)",
   },
 
   /** Popup visuel, activable format par format : tant qu'un visuel n'est pas
@@ -29,7 +29,7 @@ export const OFFRE = {
     desktopPret: true,
     visuel: "/images/offre-black-november.webp",
     visuelMobile: "/images/offre-black-november-mobile.webp",
-    alt: "Black November chez Infini Mouv : ne payez qu'en 2027, 2 mois d'abonnement offerts. Offre valable sur l'abonnement 14 mois à 27,90 €, voir conditions au club. Accès libre 6h-23h, 7j/7.",
+    alt: "Black November chez Infini Mouv : ne payez qu'en 2027, 2 mois d'abonnement offerts, exclusivité web avec le code BLACKNOVEMBER à présenter à l'accueil. Offre valable sur l'abonnement 14 mois à 27,90 €, voir conditions au club. Accès libre 6h-23h, 7j/7.",
   },
 } as const;
 
@@ -51,6 +51,8 @@ export type TempsFort = {
   lien: string;
   /** Visuel portrait qui remplace le popup du mois (mobile ET desktop). */
   popup?: { cle: string; visuel: string; alt: string };
+  /** Popup sans visuel : titre, texte et bouton, aux couleurs du site. */
+  popupTexte?: { cle: string; surtitre: string; titre: string; texte: string; cta: string; lien: string };
 };
 
 /** Soirée des 10 ans, jeudi 16 octobre 2026 à 18h30.
@@ -91,6 +93,25 @@ export const TEMPS_FORTS: TempsFort[] = [
     lien: "/#soiree",
     popup: POPUP_SOIREE,
   },
+  {
+    /* Bons cadeaux de Noël : prix normal, sans remise (décision de Cyril, 01/12/2026).
+       Vente en ligne (liens Stripe) ou à l'accueil depuis le 02/12/2026. */
+    id: "bons-cadeaux-noel-2026",
+    debut: new Date("2026-12-01T00:00:00+01:00"),
+    fin: new Date("2026-12-25T00:00:00+01:00"),
+    accroche: "Offrez la salle pour Noël",
+    offre: "bons cadeaux de 1 à 12 mois",
+    condition: "dès 27,90 € par mois, en ligne ou à l'accueil",
+    pastille: "Voir les bons cadeaux",
+    lien: "/offrir-la-salle",
+    /* Visuel = post Instagram « Offrez le sport en cadeau » (POSTS-1080x1440-INFINIMOUV.indd, page 1),
+       exporté le 02/12/2026. Nouvelle clé : le visuel remplace le popup texte des 1er et 2 décembre. */
+    popup: {
+      cle: "im-offer-bons-cadeaux-noel-2026-visuel",
+      visuel: "/images/offre-bons-cadeaux-noel.webp",
+      alt: "Nouveau chez Infini Mouv : offrez le sport en cadeau. Bon cadeau salle de sport, disponible à l'accueil et en ligne. 4 avenue du 11 Novembre 1918, 34300 Agde, 09 86 67 38 38, infini-mouv.fr",
+    },
+  },
 ];
 
 /** Le temps fort en cours, s'il y en a un. */
@@ -100,7 +121,8 @@ export function tempsFortEnCours(maintenant = new Date()) {
 
 /** La section Soirée de l'accueil s'affiche jusqu'au lendemain de la soirée. */
 export function soireeAVenir(maintenant = new Date()) {
-  return maintenant < TEMPS_FORTS[TEMPS_FORTS.length - 1].fin;
+  const jourJ = TEMPS_FORTS.find((t) => t.id === "soiree-10-ans-jour-j");
+  return !!jourJ && maintenant < jourJ.fin;
 }
 
 export const CLE_POPUP = `im-offer-${OFFRE.id}`;
@@ -109,6 +131,11 @@ export const CLE_BANDEAU = `im-offer-banner-${OFFRE.id}`;
 /** La promo est-elle en cours à cet instant (heure du visiteur) ? */
 export function offreEnCours(maintenant = new Date()) {
   return maintenant >= OFFRE.debut && maintenant < OFFRE.fin;
+}
+
+/** Promo du mois ou temps fort en cours : le popup et le bandeau peuvent s'afficher. */
+export function sollicitationEnCours(maintenant = new Date()) {
+  return offreEnCours(maintenant) || tempsFortEnCours(maintenant) !== null;
 }
 
 /** Jours restants, jour de fin inclus (« Dernier jour » le 31). */

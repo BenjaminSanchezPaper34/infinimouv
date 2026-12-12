@@ -4,10 +4,11 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { useConsent } from "@/components/Consent";
 import { EVENT_FERME } from "@/components/OfferPopup";
-import { OFFRE, CLE_POPUP, CLE_BANDEAU, offreEnCours, joursRestants, popupDisponible, tempsFortEnCours, pageSansOffre } from "@/lib/offre";
+import { OFFRE, CLE_POPUP, CLE_BANDEAU, joursRestants, popupDisponible, sollicitationEnCours, tempsFortEnCours, pageSansOffre } from "@/lib/offre";
 
 /* Bandeau de rappel de la promotion en cours (configuration : lib/offre.ts) —
-   fixé en bas, fermable, s'éteint seul à la fin de l'offre.
+   fixé en bas, fermable, s'éteint seul à la fin de l'offre. Revient à chaque nouvelle
+   visite même s'il a été fermé (sessionStorage, demande de Benjamin du 02/12/2026).
    Une sollicitation à la fois : si le popup existe, le bandeau attend qu'il
    ait été fermé ; s'il n'y a pas (encore) de visuel, il s'affiche directement. */
 export default function OfferBanner() {
@@ -20,13 +21,15 @@ export default function OfferBanner() {
   const cle = temps ? `im-offer-banner-${temps.id}` : CLE_BANDEAU;
 
   useEffect(() => {
-    if (!offreEnCours() || !pret || pageSansOffre(chemin)) return;
+    if (!sollicitationEnCours() || !pret || pageSansOffre(chemin)) return;
+    // Pas de sollicitation sur la page vers laquelle elle renvoie (bons cadeaux…).
+    if (temps?.lien && window.location.pathname === temps.lien) return;
     try {
-      if (localStorage.getItem(cle) === "closed") return; // déjà fermé
+      if (sessionStorage.getItem(cle) === "closed") return; // déjà fermé pendant cette visite
       // Le bandeau attend la fermeture du popup en cours (soirée ou mois).
-      const clePopup = temps?.popup?.cle ?? CLE_POPUP;
-      const popupPossible = temps?.popup ? true : popupDisponible();
-      if (!popupPossible || localStorage.getItem(clePopup) === "closed") {
+      const clePopup = temps?.popup?.cle ?? temps?.popupTexte?.cle ?? CLE_POPUP;
+      const popupPossible = temps?.popup || temps?.popupTexte ? true : popupDisponible();
+      if (!popupPossible || sessionStorage.getItem(clePopup) === "closed") {
         setShow(true);
         return;
       }
@@ -48,7 +51,7 @@ export default function OfferBanner() {
   function close() {
     setShow(false);
     try {
-      localStorage.setItem(cle, "closed");
+      sessionStorage.setItem(cle, "closed");
     } catch {}
   }
 

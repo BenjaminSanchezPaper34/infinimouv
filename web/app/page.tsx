@@ -191,7 +191,7 @@ export default function Home() {
                   </div>
                 </div>
                 <p className="pricing__note">
-                  *Tarif pour un engagement de 12 mois sans option. Formules
+                  *Vrai prix mensuel (12 prélèvements par an, pas toutes les 4 semaines), pour un engagement de 12 mois sans option. Formules
                   3&nbsp;mois (34,90&nbsp;€) et sans engagement (39,90&nbsp;€)
                   également disponibles —{" "}
                   <a href="/tarifs">voir tous les tarifs et conditions</a>.
@@ -233,7 +233,8 @@ export default function Home() {
           <div className="wrap">
             {/* Ligne statique (HTML serveur) : lisible par Google/IA même sans JS */}
             <p className="reviews-proof">
-              <strong>4,6/5</strong> sur Google — nos adhérents recommandent
+              {/* Pas de nombre d'adhérents : refusé par Cyril le 27/11/2026 */}
+              <strong>4,6/5</strong> sur Google : nos adhérents recommandent
               Infini Mouv, salle de sport à Agde.
             </p>
             <div className="reviews-embed" data-reveal>

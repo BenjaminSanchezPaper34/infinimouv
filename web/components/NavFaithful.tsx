@@ -1,22 +1,55 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 
 const LINKS = [
   ["/services-equipements", "La salle"],
   ["/cours-collectifs", "Cours"],
   ["/tarifs", "Tarifs"],
+  ["/offrir-la-salle", "Bons cadeaux"],
   ["/#contact", "Contact"],
 ];
 
+/* Largeur du bloc réseaux sociaux (2 icônes de 22px + 14px d'écart), masqué en mode burger */
+const SOCIAL_W = 58;
+
 export default function NavFaithful() {
   const [open, setOpen] = useState(false);
+  /* Mode burger dès que les onglets ne tiennent plus sur une ligne (mesure réelle, pas de
+     breakpoint fixe : la largeur dépend des libellés et de la police chargée). */
+  const [compact, setCompact] = useState(false);
+  const inRef = useRef<HTMLDivElement>(null);
+  const logoRef = useRef<HTMLAnchorElement>(null);
+  const measureRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const inner = inRef.current;
+    const logo = logoRef.current;
+    const measure = measureRef.current;
+    if (!inner || !logo || !measure) return;
+    const check = () => {
+      const cs = getComputedStyle(inner);
+      const dispo = inner.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      const gap = parseFloat(cs.columnGap) || 16;
+      const besoin = logo.offsetWidth + measure.scrollWidth + SOCIAL_W + gap * 2 + 8;
+      setCompact(dispo < besoin);
+    };
+    check();
+    const ro = new ResizeObserver(check);
+    ro.observe(inner);
+    document.fonts?.ready.then(check);
+    return () => ro.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!compact) setOpen(false);
+  }, [compact]);
 
   return (
-    <header className="nav">
-      <div className="wrap nav__in">
-        <a className="nav__logo" href="/" aria-label="Accueil Infini Mouv">
+    <header className={`nav${compact ? " nav--compact" : ""}`}>
+      <div className="wrap nav__in" ref={inRef}>
+        <a className="nav__logo" href="/" aria-label="Accueil Infini Mouv" ref={logoRef}>
           <Image
             src="/images/logo-infinimouv.webp"
             alt="Infini Mouv"
@@ -32,11 +65,20 @@ export default function NavFaithful() {
           className={`nav__links${open ? " open" : ""}`}
         >
           {LINKS.map(([href, label]) => (
-            <a key={href} href={href} onClick={() => setOpen(false)}>
+            <a key={href} className="nav__tab" href={href} onClick={() => setOpen(false)}>
               {label}
             </a>
           ))}
         </nav>
+
+        {/* Copie invisible des onglets, toujours en ligne, pour mesurer leur largeur naturelle */}
+        <div className="nav__measure" ref={measureRef} aria-hidden="true">
+          {LINKS.map(([href, label]) => (
+            <span key={href} className="nav__tab">
+              {label}
+            </span>
+          ))}
+        </div>
 
         <div className="nav__social">
           <a

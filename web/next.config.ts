@@ -19,6 +19,14 @@ const nextConfig: NextConfig = {
       { source: "/fr/:path*", destination: "/services-equipements", permanent: true },
       /* Ancien tunnel séparé : l'inscription se fait maintenant sur la page du simulateur */
       { source: "/inscription-en-ligne/adhesion", destination: "/inscription-en-ligne", permanent: false },
+
+      /* Liens courts des mailings vers les paiements Stripe des bons cadeaux : les liens
+         d'un mail restent sur le domaine d'envoi (meilleure délivrabilité). Temporaires
+         (307) car les liens Stripe peuvent changer ; les paramètres utm suivent. */
+      { source: "/offrir/1-mois", destination: "https://buy.stripe.com/28E00i20j3Pc4md1tedEs00", permanent: false },
+      { source: "/offrir/3-mois", destination: "https://buy.stripe.com/eVqdR834n71og4Vgo8dEs01", permanent: false },
+      { source: "/offrir/6-mois", destination: "https://buy.stripe.com/9B66oG0WfclI1a16NydEs02", permanent: false },
+      { source: "/offrir/12-mois", destination: "https://buy.stripe.com/bJebJ0awPdpM2e50padEs03", permanent: false },
     ];
   },
 };
