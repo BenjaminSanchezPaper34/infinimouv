@@ -90,3 +90,11 @@ visites de /offrir-la-salle avec ces UTM (Vercel Analytics), ventes en ligne dan
 - UTM : même campagne + `utm_content=relance`. Test : `FICHIER=relance.html SUJET="…" TEST_TO=… python3 mailing/envoi-test.py`.
 - Liste : à arrêter avec Benjamin (non-ouvreurs seuls, ou tous les destinataires du 03/12) ; retirer les 23 rejetés
   et reservation@deciplus.info. Horaires de l'accueil du 21 au 24/12 à confirmer avec Cyril.
+
+## Relance envoyée le 12/12/2026 (samedi)
+
+- Broadcast Resend 62c04adc-3c1d-4bc6-a4ee-08360aef6f27, segment « Adhérents actifs », 606 destinataires (adresse de réservation Deciplus retirée du segment).
+- Objet « Noël approche : le bon s'achète en 2 minutes », visuel du bon en tête, bon 1 mois mis en avant.
+- Présentation des prix validée par Benjamin : prix mensuel en grand, puis « + 24,90 € d'inscription et badge personnel » (1 mois) ou « + Pack Starter 44,90 € : inscription, badge personnel et séance de coaching de départ » (3, 6, 12 mois), total du bon en petit. Ne plus écrire « badge d'accès 24,90 € » seul (on croirait payer un badge) ni « frais d'inscription ».
+- Détail des CGV du club : inscription 14,90 € + badge ou QR 10 € = 24,90 €. Dépôt de garantie de 40 € non mentionné (non confirmé pour les bons).
+- Page offrir-la-salle alignée sur ce vocabulaire le même jour.
