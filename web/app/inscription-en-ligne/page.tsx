@@ -14,7 +14,7 @@ import { MODE_INSCRIPTION } from "@/lib/boutique-deciplus";
 
 export const metadata: Metadata = {
   title: "Inscription en ligne",
-  robots: { index: false, follow: false }, // page cachée : non indexée
+  // Page publique depuis le 12/12/2026 (ouverture de la vente en ligne).
 };
 
 export default function InscriptionEnLigne() {

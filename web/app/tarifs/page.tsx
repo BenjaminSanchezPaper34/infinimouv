@@ -16,7 +16,7 @@ export const metadata: Metadata = {
    Le jour où le tunnel d'inscription est prêt (module Xplor ou Stripe),
    il suffit de remplacer cette seule constante par son URL.
    ------------------------------------------------------------------ */
-const INSCRIPTION_URL = "/#contact";
+const INSCRIPTION_URL = "/inscription-en-ligne";
 const INSCRIPTION_LABEL = "Je m'inscris";
 
 type Formule = {
