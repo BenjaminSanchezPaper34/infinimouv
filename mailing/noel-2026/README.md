@@ -80,3 +80,13 @@ visites de /offrir-la-salle avec ces UTM (Vercel Analytics), ventes en ligne dan
 - Point du 12/12 : Resend 585 remis, 249 ouverts (41 %), toujours 4 cliqueurs, 0 désinscription, 0 signalement.
   Stripe : toujours aucune vente en ligne. Vercel Analytics ne renvoie aucune visite pour la période (à vérifier :
   suivi activé sur le projet ?) ; les UTM demandent l'option payante Web Analytics Plus.
+
+## Relance (préparée le 12/12/2026)
+- `relance.html` + `relance.txt` : mail court centré sur le délai (dates à retenir : samedi 19/12 dernier samedi
+  pour retirer la carte ; jusqu'au 24/12 achat en ligne, reçu sous le sapin, carte retirée après les fêtes, bon
+  valable 12 mois selon les CGV), un seul bon mis en avant (3 mois), les autres en liens. Pas de grand visuel.
+- Objet : « Noël approche : le bon s'achète en 2 minutes ». Pré-en-tête : « Dernier samedi pour retirer la carte :
+  le 19 décembre. Et même le 24, le reçu suffit sous le sapin. »
+- UTM : même campagne + `utm_content=relance`. Test : `FICHIER=relance.html SUJET="…" TEST_TO=… python3 mailing/envoi-test.py`.
+- Liste : à arrêter avec Benjamin (non-ouvreurs seuls, ou tous les destinataires du 03/12) ; retirer les 23 rejetés
+  et reservation@deciplus.info. Horaires de l'accueil du 21 au 24/12 à confirmer avec Cyril.

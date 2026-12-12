@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<!--
+  Campagne « Offrez la salle à Noël » (Infini Mouv, décembre 2026) : RELANCE du 15-16/12.
+  Version courte, centrée sur le délai avant Noël ; même charte que email.html, sans grand visuel.
+  Modèle de broadcast Resend : HTML en tables + styles en ligne (Gmail, Outlook, Apple Mail).
+  Couleurs reprises des tokens de web/app/globals.css :
+    --im-green-700 #006935 (titres, bouton) · --im-lime #9dd800 (filets, badge)
+    --im-ink #0c1410 (texte, pied) · --im-muted #5a6b61 · --im-line #e4ebe6
+    --im-paper-2 #f5f8f6 (fond des cartes) · --im-green-50 #eef9f2
+  Polices : pile système (Gotham n'est pas chargeable dans un mail).
+  Variables Resend : {{{FIRST_NAME|…}}} (prénom, repli si vide) et
+  {{{RESEND_UNSUBSCRIBE_URL}}} (désinscription en un clic, gérée par Resend).
+  Images servies depuis infini-mouv.fr/mailing/noel-2026/ (web/public/mailing/noel-2026/).
+-->
+<html lang="fr" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="x-apple-disable-message-reformatting">
+<meta name="color-scheme" content="light only">
+<meta name="supported-color-schemes" content="light only">
+<title>Noël approche : le bon s'achète en 2 minutes</title>
+<style>
+  body { margin: 0; padding: 0; background: #eef2ef; }
+  a { color: #006935; }
+  @media (max-width: 620px) {
+    .container { width: 100% !important; }
+    .px { padding-left: 22px !important; padding-right: 22px !important; }
+    .bon { display: block !important; width: 100% !important; box-sizing: border-box; margin-bottom: 12px !important; }
+    .bon-gap { display: none !important; }
+    .tab-row, .tab-cell { display: none !important; }
+    .badge-mobile { display: block !important; max-height: none !important; overflow: visible !important; }
+    .bon-phare { border-radius: 14px !important; }
+    .ajout { height: auto !important; }
+    .h1 { font-size: 30px !important; line-height: 34px !important; }
+  }
+</style>
+</head>
+<body style="margin:0;padding:0;background:#eef2ef;">
+
+<!-- Pré-en-tête -->
+<div style="display:none;max-height:0;overflow:hidden;mso-hide:all;font-size:1px;line-height:1px;color:#eef2ef;"> Dernier samedi pour retirer la carte : le 19 décembre. Et même le 24, le reçu suffit sous le sapin. &#8199;&#65279;&#847;&#8199;&#65279;&#847;&#8199;&#65279;&#847;&#8199;&#65279;&#847;&#8199;&#65279;&#847;&#8199;&#65279;&#847; </div>
+
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#eef2ef;">
+<tr><td align="center" style="padding:24px 10px;">
+
+  <table role="presentation" class="container" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px;max-width:600px;background:#ffffff;border-radius:16px;overflow:hidden;">
+
+    <!-- Logo -->
+    <tr><td align="center" style="padding:26px 30px 22px;">
+      <a href="https://infini-mouv.fr/?utm_source=mailing&amp;utm_medium=email&amp;utm_campaign=bons-cadeaux-noel-2026&amp;utm_content=relance" style="text-decoration:none;">
+        <img src="https://infini-mouv.fr/mailing/noel-2026/logo.png" width="220" height="29" alt="Infini Mouv" style="display:block;border:0;width:220px;height:auto;">
+      </a>
+    </td></tr>
+
+    <!-- Filet lime -->
+    <tr><td style="height:6px;line-height:6px;font-size:0;background:#9dd800;">&nbsp;</td></tr>
+
+    <!-- Titre + accroche -->
+    <tr><td class="px" style="padding:34px 40px 8px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;">
+      <h1 class="h1" style="margin:0 0 18px;font-size:34px;line-height:38px;font-weight:800;letter-spacing:-0.5px;color:#006935;"> Noël approche, le bon s'achète en 2&nbsp;minutes </h1>
+      <p style="margin:0 0 14px;font-size:17px;line-height:26px;color:#0c1410;"> Bonjour {{{FIRST_NAME|à vous}}}, </p>
+      <p style="margin:0 0 14px;font-size:17px;line-height:26px;color:#0c1410;"> Pas encore de cadeau pour un proche&nbsp;? Un bon Infini Mouv s'achète en ligne en deux minutes, sans vous déplacer. La personne active son accès quand elle veut et profite de la salle 7j/7 de 6h à 23h. </p>
+    </td></tr>
+
+    <!-- Les dates à retenir -->
+    <tr><td class="px" style="padding:10px 40px 6px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f5f8f6;border-radius:14px;">
+        <tr><td style="padding:20px 22px 6px;">
+          <p style="margin:0 0 12px;font-size:20px;line-height:26px;font-weight:800;color:#006935;">Les dates à retenir</p>
+          <p style="margin:0 0 14px;font-size:16px;line-height:24px;color:#0c1410;"><strong>Samedi 19 décembre&nbsp;:</strong> dernier samedi pour retirer la carte cadeau à l'accueil avant Noël, de 9h30 à 12h. En semaine, l'accueil vous reçoit de 9h30 à 12h et de 14h30 à 19h.</p>
+          <p style="margin:0 0 14px;font-size:16px;line-height:24px;color:#0c1410;"><strong>Jusqu'au 24 décembre&nbsp;:</strong> achetez en ligne. Le reçu arrive aussitôt par e-mail&nbsp;: imprimez-le et glissez-le sous le sapin. La carte se retire à l'accueil après les fêtes, le bon est valable 12&nbsp;mois.</p>
+        </td></tr>
+      </table>
+    </td></tr>
+
+    <!-- Bon mis en avant : 3 mois -->
+    <tr><td class="px" style="padding:18px 40px 4px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#eef9f2;border:2px solid #006935;border-radius:14px;">
+        <tr><td style="padding:20px 22px 20px;">
+          <p style="margin:0 0 8px;"><span style="display:inline-block;background:#9dd800;color:#0c1410;font-size:12px;line-height:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;padding:3px 9px;border-radius:999px;">La plus populaire</span></p>
+          <p style="margin:0 0 4px;font-size:24px;line-height:30px;font-weight:800;color:#0c1410;">3 mois de salle</p>
+          <p style="margin:0 0 6px;font-size:16px;line-height:24px;color:#0c1410;">Badge d'accès et séance de coaching d'initiation compris.</p>
+          <p style="margin:0 0 14px;line-height:34px;"><span style="font-size:30px;font-weight:800;color:#006935;">149,60&nbsp;€</span><span style="font-size:15px;font-weight:600;color:#5a6b61;">&nbsp;le bon cadeau</span></p>
+          <a href="https://infini-mouv.fr/offrir/3-mois?utm_source=mailing&amp;utm_medium=email&amp;utm_campaign=bons-cadeaux-noel-2026&amp;utm_content=relance" style="display:block;background:#006935;color:#ffffff;text-align:center;font-size:17px;line-height:22px;font-weight:700;text-decoration:none;padding:15px 12px;border-radius:999px;">Offrir 3 mois</a>
+        </td></tr>
+      </table>
+      <p style="margin:16px 2px 0;font-size:15px;line-height:23px;color:#0c1410;">Aussi en <a href="https://infini-mouv.fr/offrir/1-mois?utm_source=mailing&amp;utm_medium=email&amp;utm_campaign=bons-cadeaux-noel-2026&amp;utm_content=relance" style="color:#006935;font-weight:700;">1&nbsp;mois (64,80&nbsp;€)</a>, <a href="https://infini-mouv.fr/offrir/6-mois?utm_source=mailing&amp;utm_medium=email&amp;utm_campaign=bons-cadeaux-noel-2026&amp;utm_content=relance" style="color:#006935;font-weight:700;">6&nbsp;mois (254,30&nbsp;€)</a> et <a href="https://infini-mouv.fr/offrir/12-mois?utm_source=mailing&amp;utm_medium=email&amp;utm_campaign=bons-cadeaux-noel-2026&amp;utm_content=relance" style="color:#006935;font-weight:700;">12&nbsp;mois (379,70&nbsp;€)</a>.</p>
+      <p style="margin:12px 2px 0;font-size:14px;line-height:21px;color:#5a6b61;">Paiement sécurisé par carte bancaire, Apple Pay, Google Pay ou en plusieurs fois. <a href="https://infini-mouv.fr/conditions-bons-cadeaux?utm_source=mailing&amp;utm_medium=email&amp;utm_campaign=bons-cadeaux-noel-2026&amp;utm_content=relance" style="color:#006935;">Conditions de vente</a>.</p>
+      <p style="margin:24px 0 0;font-size:16px;line-height:24px;color:#0c1410;"> À bientôt à la salle,<br>
+        <strong>L'équipe Infini Mouv</strong>
+      </p>
+    </td></tr>
+
+    <tr><td style="height:30px;line-height:30px;font-size:0;">&nbsp;</td></tr>
+
+    <!-- Pied : coordonnées + désinscription -->
+    <tr><td class="px" style="background:#0c1410;padding:26px 40px 28px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;">
+      <p style="margin:0 0 6px;font-size:15px;line-height:22px;color:#ffffff;font-weight:700;">Infini Mouv</p>
+      <p style="margin:0 0 14px;font-size:14px;line-height:21px;color:#c9d4cd;"> 4 avenue du 11 Novembre 1918, 34300 Agde<br>
+        <a href="tel:+33986673838" style="color:#9dd800;text-decoration:none;">09 86 67 38 38</a> &nbsp;·&nbsp; <a href="https://infini-mouv.fr/?utm_source=mailing&amp;utm_medium=email&amp;utm_campaign=bons-cadeaux-noel-2026&amp;utm_content=relance" style="color:#9dd800;text-decoration:none;">infini-mouv.fr</a>
+      </p>
+      <p style="margin:0;font-size:12px;line-height:18px;color:#8fa096;"> Vous recevez ce message parce que vous êtes adhérent d'Infini Mouv. <a href="{{{RESEND_UNSUBSCRIBE_URL}}}" style="color:#c9d4cd;text-decoration:underline;">Se désinscrire</a>
+      </p>
+    </td></tr>
+
+  </table>
+
+</td></tr>
+</table>
+</body>
+</html>
