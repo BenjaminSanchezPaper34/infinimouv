@@ -46,6 +46,19 @@ export default function Confidentialite() {
               pouvez aussi nous écrire. Elles sont conservées tant que vous restez inscrit, et supprimées au plus tard
               3 ans après votre dernière ouverture de nos messages.
             </p>
+            <p id="inscription-en-ligne">
+              La page <strong>Inscription en ligne</strong> calcule votre formule sans enregistrer aucune donnée
+              personnelle. Pour vous inscrire, vous êtes ensuite dirigé vers l&apos;espace membre sécurisé du club,
+              géré par notre logiciel Xplor Deciplus : c&apos;est là que vous créez votre compte et réglez votre
+              abonnement par carte bancaire. Ces données sont traitées pour l&apos;exécution de votre contrat.
+            </p>
+            <p id="resiliation">
+              Si vous utilisez la page <strong>Résilier mon abonnement</strong>, nous recevons vos nom, prénom,
+              date de naissance, e-mail, téléphone, la date d&apos;effet souhaitée et, si vous l&apos;indiquez, le
+              motif. Ces données servent uniquement à traiter votre résiliation et à vous en envoyer un accusé de
+              réception, sur la base de nos obligations légales. Elles sont conservées le temps de la relation
+              contractuelle puis selon les délais de prescription applicables.
+            </p>
 
             <h2>3. Finalités et base légale</h2>
             <p>
@@ -65,7 +78,7 @@ export default function Confidentialite() {
               <li><strong>Vercel</strong> — hébergement du site</li>
               <li><strong>Elfsight</strong> — widgets de formulaire, avis et Instagram</li>
               <li><strong>Xplor Deciplus</strong> — logiciel de gestion des adhérents du club</li>
-              <li>un prestataire d&apos;envoi d&apos;e-mails, pour la lettre d&apos;information</li>
+              <li>un prestataire d&apos;envoi d&apos;e-mails, pour la lettre d&apos;information et les accusés de réception de résiliation</li>
             </ul>
 
             <h2>5. Durée de conservation</h2>
@@ -130,7 +143,7 @@ export default function Confidentialite() {
             <p>
               Cette politique peut évoluer, notamment en cas d&apos;évolution
               législative ou de changement de prestataire. Dernière mise à jour :
-              novembre 2026.
+              décembre 2026.
             </p>
           </div>
         </section>
