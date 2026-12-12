@@ -1,0 +1,68 @@
+/* ------------------------------------------------------------------
+   Mode « boutique Deciplus » de l'inscription en ligne.
+
+   Sans API (refus d'Xplor du 11/12/2026), le visiteur compose sa
+   formule sur notre site puis termine dans la boutique de l'Espace
+   Membre Deciplus, ouverte directement sur la bonne prestation grâce
+   au paramètre ?productId= (lu dans le code de l'Espace Membre : un
+   visiteur connecté voit la prestation ajoutée au panier, un visiteur
+   sans compte passe par l'inscription puis revient au panier).
+
+   Les prestations Deciplus ne distinguent pas QUELLE option est prise,
+   seulement COMBIEN d'options Confort et Premium : la correspondance se
+   fait donc sur (durée, nb Confort, nb Premium). Le détail des options
+   choisies est rappelé au visiteur et réglé à l'accueil.
+
+   Relevé dans le Manager le 12/12/2026 (prestations « au mois »,
+   hors versions COMPTANT). Une combinaison absente n'existe pas dans
+   Deciplus : elle se souscrit à l'accueil, tant que le club ne la crée
+   pas.
+   ------------------------------------------------------------------ */
+
+import type { DureeId } from "./grille";
+
+/** Bascule du parcours : "boutique" aujourd'hui, "api" le jour où Xplor l'autorise. */
+export const MODE_INSCRIPTION: "boutique" | "api" = "boutique";
+
+/** Le pack starter (44,90 €) est-il inclus dans les prestations vendues en ligne ?
+    Non au 12/12/2026 : aucune prestation Deciplus ne l'inclut (il faudrait régler
+    des « frais d'inscription » sur chaque prestation en ligne). Tant que c'est faux,
+    la page annonce un pack starter réglé à l'accueil. */
+export const PACK_EN_LIGNE = false;
+
+/** Adresse de la boutique de l'Espace Membre du club. */
+export const BOUTIQUE = "https://member-app.deciplus.pro/infinimouv/shop";
+
+/* Clé : `${durée}-${nb Confort}-${nb Premium}` → n° de prestation Deciplus. */
+const PRESTATIONS_DECIPLUS: Record<string, number> = {
+  // 12 mois (27,90 €/mois)
+  "12m-0-0": 603, // INFINI MOUV
+  "12m-1-0": 28,  // INFINI MOUV + 1 Option CONFORT
+  "12m-2-0": 31,  // INFINI MOUV + 2 Options CONFORT
+  "12m-3-0": 30,  // INFINI MOUV + 3 Options CONFORT
+  "12m-0-1": 525, // INFINI MOUV + 1 Option PREMIUM
+  "12m-1-1": 564, // INFINI MOUV + 1 Option PREMIUM + 1 option confort
+  "12m-2-1": 566, // INFINI MOUV +2 options conforts+1 option premium
+  "12m-0-2": 526, // INFINI MOUV + 2 Options PREMIUM
+  "12m-1-2": 570, // INFINI MOUV + 2 Option PREMIUM + 1 option confort
+  "12m-2-2": 565, // Infini mouv+2 options premiums+2 options confort
+  // 3 mois (34,90 €/mois)
+  "3m-0-0": 2,    // INFINI MOUV 3 MOIS
+  "3m-1-0": 545,  // INFINI MOUV 3 MOIS + 1 OPTION CONFORT
+  "3m-2-0": 544,  // INFINI MOUV 3 MOIS + 2 OPTIONS CONFORT
+  "3m-3-0": 569,  // INFINI MOUV 3 MOIS + 3 OPTIONS CONFORT
+  "3m-0-1": 572,  // INFINI MOUV 3 MOIS + 1 OPTION PREMIUM
+  // 1 mois (39,90 €)
+  "1m-0-0": 3,    // INFINI MOUV 1 MOIS
+  "1m-1-0": 571,  // INFINI MOUV 1 MOIS + 1 OPTION confort
+  "1m-3-0": 32,   // INFINI MOUV 1 mois + 3 options CONFORT
+  "1m-0-1": 546,  // INFINI MOUV 1 MOIS + 1 OPTION PREMIUM
+};
+
+/** N° de la prestation Deciplus d'une formule, ou null si elle n'existe pas. */
+export function prestationDeciplus(duree: DureeId, nbConfort: number, nbPremium: number): number | null {
+  return PRESTATIONS_DECIPLUS[`${duree}-${nbConfort}-${nbPremium}`] ?? null;
+}
+
+/** Lien direct vers la prestation dans la boutique Deciplus. */
+export const lienBoutique = (id: number) => `${BOUTIQUE}?productId=${id}`;

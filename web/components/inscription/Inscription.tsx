@@ -5,6 +5,7 @@ import { track } from "@vercel/analytics";
 import { ACCES, ACCUEIL, DUREES, FAMILLES, FRAIS, HORAIRES, PRESTATIONS, calculer, clubOuvert, eur, type AccesId, type DureeId } from "@/lib/grille";
 import { OFFRE, offreEnCours } from "@/lib/offre";
 import SignaturePad from "./SignaturePad";
+import { MODE_INSCRIPTION, PACK_EN_LIGNE, lienBoutique, prestationDeciplus } from "@/lib/boutique-deciplus";
 import Bienvenue from "./Bienvenue";
 
 /* ------------------------------------------------------------------
@@ -167,6 +168,11 @@ export default function Inscription() {
   }, [d, pret, fini]);
 
   const calc = useMemo(() => calculer(d.duree, d.options, d.acces), [d.duree, d.options, d.acces]);
+  const boutique = MODE_INSCRIPTION === "boutique";
+  /* Pack starter réglé à l'accueil tant que les prestations Deciplus en ligne ne l'incluent pas. */
+  const packAccueil = boutique && !PACK_EN_LIGNE;
+  /* Mode boutique : n° de la prestation Deciplus correspondant à la formule (null si absente). */
+  const produit = prestationDeciplus(d.duree, calc.nbConfort, calc.nbPremium);
   const mineur = !!d.naissance && (age(d.naissance) ?? 99) < 18;
   const promo = offreEnCours();
   const nbErreurs = Object.keys(erreurs).length;
@@ -327,6 +333,20 @@ export default function Inscription() {
             </p>
           </fieldset>
 
+          {boutique ? (
+            <fieldset className="sim__bloc">
+              <legend className="sim__legende">4. La suite, en 3 minutes</legend>
+              <ol className="sim__etapes">
+                <li><strong>Créez votre compte membre</strong> (ou connectez-vous) sur l&apos;espace sécurisé du club : nom, e-mail, date de naissance.</li>
+                <li><strong>Vérifiez votre formule et payez par carte</strong> : la 1re mensualité aujourd&apos;hui, puis chaque mois automatiquement sur la même carte. Vous acceptez les conditions générales au moment de payer.</li>
+                <li><strong>Venez vous entraîner</strong> : votre QR code est dans l&apos;appli Xplor Active. Badge, photo et séance coaching start se règlent à l&apos;accueil.</li>
+              </ol>
+              <p className="sim__apropos">
+                Engagement selon la durée choisie, résiliation après engagement avec un préavis d&apos;un mois, droit de rétractation de 14 jours.
+                Accueil du club : {ACCUEIL.map((a) => `${a.jours.toLowerCase()} ${a.heures}`).join(", ")}.
+              </p>
+            </fieldset>
+          ) : (<>
           <fieldset className="sim__bloc">
             <legend className="sim__legende">4. Vos coordonnées</legend>
             <div className="sim__acces sim__acces--serre" role="radiogroup" aria-label="Type d'inscription">
@@ -458,6 +478,7 @@ export default function Inscription() {
             </div>
             <p className="sim__apropos">Fait le {new Date().toLocaleDateString("fr-FR")} à Agde, en ligne.</p>
           </fieldset>
+          </>)}
         </div>
 
         {/* ================= Récapitulatif ================= */}
@@ -480,17 +501,19 @@ export default function Inscription() {
               <dd>{eur(calc.mensualite)}</dd>
             </div>
             <div className="sim__ligne">
-              <dt>Pack starter <small>(une fois : frais d&apos;inscription, {calc.acces.id === "qr" ? "QR code" : "badge"}, séance coaching start à réserver à l&apos;accueil)</small></dt>
+              <dt>Pack starter <small>(une fois : frais d&apos;inscription, {calc.acces.id === "qr" ? "QR code" : "badge"}, séance coaching start{packAccueil ? ", réglé à l'accueil à votre 1re visite" : " à réserver à l'accueil"})</small></dt>
               <dd>{eur(FRAIS.packStarter)}</dd>
             </div>
             <div className="sim__ligne sim__ligne--fort">
-              <dt>À régler aujourd&apos;hui</dt>
-              <dd>{eur(calc.aujourdhui)}</dd>
+              <dt>{packAccueil ? "À régler en ligne aujourd'hui" : "À régler aujourd'hui"}</dt>
+              <dd>{eur(packAccueil ? calc.mensualite : calc.aujourdhui)}</dd>
             </div>
-            <div className="sim__ligne sim__ligne--depot">
-              <dt>Dépôt de garantie <small>(empreinte de carte, rien n&apos;est débité)</small></dt>
-              <dd>{eur(0)}</dd>
-            </div>
+            {!boutique && (
+              <div className="sim__ligne sim__ligne--depot">
+                <dt>Dépôt de garantie <small>(empreinte de carte, rien n&apos;est débité)</small></dt>
+                <dd>{eur(0)}</dd>
+              </div>
+            )}
           </dl>
 
           {promo && <p className="sim__recap-offre">{OFFRE.bandeau.accroche} : {OFFRE.bandeau.offre.toLowerCase()} {OFFRE.bandeau.condition}.</p>}
@@ -501,11 +524,23 @@ export default function Inscription() {
             </p>
           )}
           {echec && <p className="sim__recap-alerte" role="alert">{echec}</p>}
+          {boutique ? (
+            produit ? (
+              <a className="btn btn--solid sim__cta" href={lienBoutique(produit)} onClick={() => track("inscription_boutique", { duree: d.duree, confort: calc.nbConfort, premium: calc.nbPremium, produit })}>
+                Continuer vers le paiement sécurisé
+              </a>
+            ) : (
+              <p className="sim__recap-alerte" role="status">
+                Cette combinaison d&apos;options se souscrit à l&apos;accueil du club, ou par téléphone au 09 86 67 38 38.
+              </p>
+            )
+          ) : (<>
           <button type="button" className="btn btn--solid sim__cta" onClick={signer} disabled={envoi}>
             {envoi ? "Validation…" : `Signer et payer ${eur(calc.aujourdhui)}`}
           </button>
+          </>)}
           <p className="sim__note">
-            Démonstration : aucune donnée n&apos;est envoyée, aucun paiement n&apos;est débité.
+            {boutique ? "Paiement sur l'espace membre sécurisé du club (logiciel Deciplus)." : "Démonstration : aucune donnée n'est envoyée, aucun paiement n'est débité."}
             Résiliation après engagement avec un préavis d&apos;un mois.
           </p>
         </div>

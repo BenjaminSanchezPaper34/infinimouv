@@ -983,6 +983,10 @@ body {
 .sim__acces { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
 @media (max-width: 480px) { .sim__acces { grid-template-columns: 1fr; } }
 .sim__apropos { font-size: 14px; line-height: 1.5; color: var(--im-muted); margin-top: 10px; }
+/* Mode boutique Deciplus : les 3 étapes après le simulateur */
+.sim__etapes { margin: 0; padding-left: 1.4em; display: grid; gap: 12px; font-size: 16px; line-height: 1.5; color: var(--im-ink); }
+.sim__etapes li::marker { font-weight: 700; color: var(--im-green-solid); }
+a.sim__cta { display: flex; justify-content: center; text-align: center; text-decoration: none; }
 
 /* Récapitulatif */
 .sim__recap { background: var(--im-green-700); color: #fff; border-radius: var(--radius-lg);
