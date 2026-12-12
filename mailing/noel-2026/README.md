@@ -84,7 +84,7 @@ visites de /offrir-la-salle avec ces UTM (Vercel Analytics), ventes en ligne dan
 ## Relance (préparée le 12/12/2026)
 - `relance.html` + `relance.txt` : mail court centré sur le délai (dates à retenir : samedi 19/12 dernier samedi
   pour retirer la carte ; jusqu'au 24/12 achat en ligne, reçu sous le sapin, carte retirée après les fêtes, bon
-  valable 12 mois selon les CGV), un seul bon mis en avant (3 mois), les autres en liens. Pas de grand visuel.
+  valable 12 mois selon les CGV), visuel bon cadeau en tête, un seul bon mis en avant : le 1 mois à 64,80 € (le plus abordable, choix de Benjamin), les autres en liens. Phrase sur les horaires de semaine retirée (horaires des fêtes non confirmés).
 - Objet : « Noël approche : le bon s'achète en 2 minutes ». Pré-en-tête : « Dernier samedi pour retirer la carte :
   le 19 décembre. Et même le 24, le reçu suffit sous le sapin. »
 - UTM : même campagne + `utm_content=relance`. Test : `FICHIER=relance.html SUJET="…" TEST_TO=… python3 mailing/envoi-test.py`.
