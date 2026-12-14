@@ -337,7 +337,11 @@ export default function Inscription() {
             <fieldset className="sim__bloc">
               <legend className="sim__legende">4. La suite, en 3 minutes</legend>
               <ol className="sim__etapes">
-                <li><strong>Créez votre compte membre</strong> (ou connectez-vous) sur l&apos;espace sécurisé du club : nom, e-mail, date de naissance.</li>
+                <li>
+                  <strong>Créez votre compte membre, en 1 minute.</strong> Le plus rapide : « S&apos;inscrire avec Google »,
+                  sans mot de passe à retenir. Ce compte vous servira ensuite pour votre QR code d&apos;accès et vos réservations de cours.
+                  Déjà adhérent ? Cliquez sur « Connexion ».
+                </li>
                 <li><strong>Vérifiez votre formule et payez par carte</strong> : la 1re mensualité aujourd&apos;hui, puis chaque mois automatiquement sur la même carte. Vous acceptez les conditions générales au moment de payer.</li>
                 <li><strong>Venez vous entraîner</strong> : votre QR code est dans l&apos;appli Xplor Active. Badge, photo et séance coaching start se règlent à l&apos;accueil.</li>
               </ol>
@@ -525,11 +529,12 @@ export default function Inscription() {
           )}
           {echec && <p className="sim__recap-alerte" role="alert">{echec}</p>}
           {boutique ? (
-            produit ? (
+            produit ? (<>
               <a className="btn btn--solid sim__cta" href={lienBoutique(produit)} onClick={() => track("inscription_boutique", { duree: d.duree, confort: calc.nbConfort, premium: calc.nbPremium, produit })}>
                 Continuer vers le paiement sécurisé
               </a>
-            ) : (
+              <p className="sim__note">Dernière étape : votre compte membre (connexion Google possible), puis le paiement par carte.</p>
+            </>) : (
               <p className="sim__recap-alerte" role="status">
                 Cette combinaison d&apos;options se souscrit à l&apos;accueil du club, ou par téléphone au 09 86 67 38 38.
               </p>
