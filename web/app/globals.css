@@ -474,10 +474,13 @@ body {
 
 .footer { position: relative; background: var(--im-ink); color: #fff; padding: 36px 0 26px; overflow: hidden; }
 @media (min-width: 561px) { .footer { padding: 44px 0 30px; } }
-.footer__in { display: flex; align-items: flex-end; gap: 18px 28px; flex-wrap: wrap; }
-.footer__info { flex: 0 1 auto; }
-/* ∞ : remplit l'espace vide entre les coordonnées et la signature, ancré en bas */
-.footer__deco { flex: 1 1 200px; min-width: 0; display: flex; align-items: flex-end; justify-content: center; }
+/* Grille 2 colonnes : coordonnées puis signature à gauche, ∞ sur toute la hauteur à droite.
+   Le ∞ occupe les deux lignes : son bas coïncide avec celui de la signature, donc avec le bas
+   du contenu, et le translateY (= padding bas du footer) le pose exactement sur le bord. */
+.footer__in { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "info deco" "credit deco"; gap: 18px 28px; align-items: end; }
+.footer__info { grid-area: info; }
+.footer__credit-zone { grid-area: credit; }
+.footer__deco { grid-area: deco; align-self: stretch; min-width: 0; display: flex; align-items: flex-end; justify-content: center; }
 /* translateY pousse le ∞ jusqu'au bas du footer (= padding bas), sans décaler le texte */
 .footer__deco img { width: 100%; max-width: 580px; max-height: 188px; height: auto; object-fit: contain; display: block; transform: translateY(30px); }
 /* Mobile : colonne — coordonnées → signature (sous le copyright) → ∞ collé au bas */
