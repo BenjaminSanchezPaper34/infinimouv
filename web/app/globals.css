@@ -403,8 +403,14 @@ body {
 .faq details { border: 1px solid var(--im-line); border-radius: 16px; margin-bottom: 12px; background: #fff; overflow: hidden; }
 .faq summary { list-style: none; cursor: pointer; padding: 18px 20px; font-weight: 600; color: var(--im-ink); font-size: 16px; display: flex; align-items: center; gap: 14px; }
 .faq summary::-webkit-details-marker { display: none; }
-.faq summary::before { content: "+"; flex: 0 0 auto; width: 26px; height: 26px; border-radius: 50%;
-  background: linear-gradient(180deg, var(--im-lime), var(--im-green-700)); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 19px; line-height: 1; transition: transform .25s ease; }
+/* Le « + » est dessiné (deux barres blanches centrées) et non tapé : un glyphe de police
+   n'est jamais centré au pixel dans un rond. La rotation à 45° en fait un « × » à l'ouverture. */
+.faq summary::before { content: ""; flex: 0 0 auto; width: 26px; height: 26px; border-radius: 50%;
+  background:
+    linear-gradient(#fff, #fff) center / 12px 2px no-repeat,
+    linear-gradient(#fff, #fff) center / 2px 12px no-repeat,
+    linear-gradient(180deg, var(--im-lime), var(--im-green-700));
+  transition: transform .25s ease; }
 .faq details[open] summary::before { transform: rotate(45deg); }
 .faq__a { padding: 0 20px 20px 60px; color: var(--im-muted); font-size: 15px; }
 
