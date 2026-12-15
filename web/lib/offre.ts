@@ -72,6 +72,24 @@ const POPUP_SOIREE = { cle: "im-offer-soiree-10-ans", visuel: SOIREE.affiche, al
 
 export const TEMPS_FORTS: TempsFort[] = [
   {
+    /* Décembre offert : post Instagram du 15/12/2026 (POSTS-1080x1440-INFINIMOUV.indd, version code en bas).
+       Placé en tête : prend le popup et le bandeau jusqu'au 31/12 inclus, devant les bons cadeaux
+       (qui gardent leur onglet dans la navigation et leur page). Textes repris du visuel. */
+    id: "decembre-offert-2026",
+    debut: new Date("2026-12-15T00:00:00+01:00"),
+    fin: new Date("2027-01-01T00:00:00+01:00"),
+    accroche: "N'attendez pas 2027",
+    offre: "décembre offert",
+    condition: "avec le code HAPPYCHRISTMAS, sur l'abonnement 12 mois à 27,90 €, jusqu'au 31/12",
+    pastille: "Voir les tarifs",
+    lien: "/tarifs",
+    popup: {
+      cle: "im-offer-decembre-offert-2026",
+      visuel: "/images/offre-decembre-offert.webp",
+      alt: "Décembre offert chez Infini Mouv : n'attendez pas 2027, inscrivez-vous maintenant avec le code HAPPYCHRISTMAS. Jusqu'au 31/12, sur l'abonnement 12 mois à 27,90 €, voir conditions au club.",
+    },
+  },
+  {
     id: "soiree-10-ans-annonce",
     debut: new Date("2026-10-09T00:00:00+02:00"),
     fin: new Date("2026-10-16T00:00:00+02:00"),
