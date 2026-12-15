@@ -1062,7 +1062,10 @@ a.sim__cta { display: flex; justify-content: center; text-align: center; text-de
 .sim__ligne--fort { font-size: 15.5px; }
 .sim__ligne--fort dd { color: #b6e240; font-size: 17px; }
 .sim__cta { width: 100%; justify-content: center; margin-top: auto; padding-top: 12px;
-  background: #fff; color: var(--im-green-700); }
+  background: #fff; color: var(--im-green-700);
+  /* Libellé long (« Continuer vers le paiement sécurisé ») : il passe à la ligne
+     dans la pilule au lieu d'en déborder sur téléphone. */
+  white-space: normal; line-height: 1.25; padding-left: 22px; padding-right: 22px; max-width: 100%; }
 .sim__cta:hover { background: #b6e240; color: var(--im-ink); }
 .sim__note { font-size: 12px; opacity: .85; line-height: 1.5; margin-top: 12px; }
 
