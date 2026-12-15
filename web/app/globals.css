@@ -258,7 +258,9 @@ body {
 /* NAV */
 .nav { position: fixed; inset: 0 0 auto 0; z-index: 1000; height: var(--nav-h); display: flex; align-items: center; background: transparent; }
 .nav::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 200px; z-index: -1; pointer-events: none;
-  background: linear-gradient(180deg, rgba(255,255,255,.97) 0%, rgba(255,255,255,.85) 36%, rgba(255,255,255,0) 100%); }
+  /* Dégradé « scrim » : 16 paliers sur une courbe adoucie (ease-in-out) au lieu de 3 paliers
+     linéaires, qui laissaient une cassure visible. Opacité de départ conservée (.97). */
+  background: linear-gradient(180deg, rgba(255,255,255,0.97) 0.0%, rgba(255,255,255,0.957) 6.7%, rgba(255,255,255,0.922) 13.3%, rgba(255,255,255,0.869) 20.0%, rgba(255,255,255,0.8) 26.7%, rgba(255,255,255,0.719) 33.3%, rgba(255,255,255,0.629) 40.0%, rgba(255,255,255,0.533) 46.7%, rgba(255,255,255,0.436) 53.3%, rgba(255,255,255,0.341) 60.0%, rgba(255,255,255,0.251) 66.7%, rgba(255,255,255,0.17) 73.3%, rgba(255,255,255,0.101) 80.0%, rgba(255,255,255,0.048) 86.7%, rgba(255,255,255,0.013) 93.3%, rgba(255,255,255,0.0) 100.0%); }
 .nav__in { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; }
 .nav__logo img { height: 34px; width: auto; }
 @media (min-width: 561px) { .nav__logo img { height: 40px; } }
