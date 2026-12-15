@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import PageHero from "@/components/PageHero";
 import Motion from "@/components/Motion";
 import NavFaithful from "@/components/NavFaithful";
 import Footer from "@/components/Footer";
@@ -70,9 +71,7 @@ export default function CoursCollectifs() {
       />
 
       <main>
-        <section className="cours-hero" aria-hidden="true">
-          <Image src="/images/courscollectifs-infinimouv.webp" alt="" fill priority sizes="100vw" className="cours-hero__img" />
-        </section>
+        <PageHero src="/images/courscollectifs-infinimouv.webp" />
 
         {/* ============ INTRO + L'ESSENTIEL ============ */}
         <section className="section section--soft">

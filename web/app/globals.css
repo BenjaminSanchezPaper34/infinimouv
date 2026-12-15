@@ -783,7 +783,6 @@ body {
 /* ============================================================
    PAGE TARIFS & CONDITIONS
    ============================================================ */
-.tarifs-hero { padding-top: calc(var(--nav-h) + 40px); }
 
 /* Formules */
 .formules { display: grid; grid-template-columns: 1fr; gap: 20px; }

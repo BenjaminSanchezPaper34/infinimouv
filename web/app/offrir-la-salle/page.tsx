@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Motion from "@/components/Motion";
 import NavFaithful from "@/components/NavFaithful";
 import Footer from "@/components/Footer";
+import PageHero from "@/components/PageHero";
 
 const DESC =
   "Bon cadeau salle de sport à Agde : offrez 1, 3, 6 ou 12 mois d'accès à Infini Mouv, dès 27,90 € par mois, inscription comprise. Achat en ligne ou à l'accueil, carte cadeau à retirer au club.";
@@ -138,7 +139,9 @@ export default function OffrirLaSalle() {
       />
 
       <main>
-        <section className="section section--soft tarifs-hero">
+        <PageHero src="/images/bons-cadeaux-infinimouv.webp" position="50% 50%" />
+
+        <section className="section section--soft">
           <div className="wrap">
             <h1 className="h-section">
               <span className="grad">Offrez la salle</span>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Motion from "@/components/Motion";
 import NavFaithful from "@/components/NavFaithful";
 import Footer from "@/components/Footer";
+import PageHero from "@/components/PageHero";
 
 export const metadata: Metadata = {
   title: "Tarifs & conditions : abonnement salle de sport à Agde dès 27,90 €",
@@ -118,7 +119,9 @@ export default function Tarifs() {
       />
 
       <main>
-        <section className="section section--soft tarifs-hero">
+        <PageHero src="/images/tarifs-infinimouv.webp" position="50% 55%" />
+
+        <section className="section section--soft">
           <div className="wrap">
             <h1 className="h-section">
               <span className="grad">Tarifs &amp; conditions</span>
