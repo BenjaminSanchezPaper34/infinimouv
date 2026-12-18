@@ -324,7 +324,7 @@ export default function Inscription() {
             <legend className="sim__legende">3. Votre accès au club</legend>
             <div className="sim__encadre">
               <p>
-                <strong>Votre QR code, sur votre téléphone.</strong> Il est compris dans le pack starter et vous ouvre la salle
+                <strong>Votre QR code, sur votre téléphone.</strong>{" "}Il est compris dans le pack starter et vous ouvre la salle
                 sans passer par l&apos;accueil. Vous préférez un badge ? Demandez-le à l&apos;accueil du club.
               </p>
             </div>
@@ -340,7 +340,7 @@ export default function Inscription() {
               <legend className="sim__legende">4. La suite, en 3 minutes</legend>
               <ol className="sim__etapes">
                 <li>
-                  <strong>Créez votre compte membre, en 1 minute.</strong> Le plus rapide : « S&apos;inscrire avec Google »,
+                  <strong>Créez votre compte membre, en 1 minute.</strong>{" "}Le plus rapide : « S&apos;inscrire avec Google »,
                   sans mot de passe à retenir. Ce compte vous servira ensuite pour votre QR code d&apos;accès et vos réservations de cours.
                   Déjà adhérent ? Cliquez sur « Connexion ».
                 </li>
