@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { track } from "@vercel/analytics";
-import { ACCES, ACCUEIL, DUREES, FAMILLES, FRAIS, HORAIRES, PRESTATIONS, calculer, clubOuvert, eur, type AccesId, type DureeId } from "@/lib/grille";
+import { ACCES, ACCUEIL, DUREES, FAMILLES, FRAIS, HORAIRES, PRESTATIONS, basculerPrestation, calculer, clubOuvert, eur, nettoyerPrestations, type AccesId, type DureeId } from "@/lib/grille";
 import { OFFRE, offreEnCours } from "@/lib/offre";
 import SignaturePad from "./SignaturePad";
 import { MODE_INSCRIPTION, PACK_EN_LIGNE, lienBoutique, prestationDeciplus } from "@/lib/boutique-deciplus";
@@ -151,7 +151,7 @@ export default function Inscription() {
     let repris: Partial<Dossier> = {};
     try { repris = JSON.parse(sessionStorage.getItem(CLE_DOSSIER) || "{}"); } catch {}
     // eslint-disable-next-line react-hooks/set-state-in-effect -- lecture unique au montage (stockage navigateur)
-    setD({ ...VIERGE, ...repris, mention: "" });
+    setD({ ...VIERGE, ...repris, options: nettoyerPrestations(repris.options ?? []), mention: "" });
     setPret(true);
   }, []);
 
@@ -183,7 +183,7 @@ export default function Inscription() {
   };
 
   const basculerOption = (id: string) =>
-    maj("options", d.options.includes(id) ? d.options.filter((o) => o !== id) : [...d.options, id]);
+    maj("options", basculerPrestation(d.options, id));
 
   const signer = () => {
     const e = controler(d, !!signature);
@@ -317,6 +317,7 @@ export default function Inscription() {
                 </div>
               </div>
             ))}
+            <p className="sim__apropos">Suivi coaching : mensuel ou expert, une seule formule à la fois. Choisir l&apos;une remplace l&apos;autre.</p>
           </fieldset>
 
           <fieldset className="sim__bloc">

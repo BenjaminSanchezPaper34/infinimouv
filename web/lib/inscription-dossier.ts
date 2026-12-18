@@ -10,6 +10,8 @@
    systématiquement : on ne fait jamais confiance au navigateur.
    ------------------------------------------------------------------ */
 
+import { nettoyerPrestations } from "./grille";
+
 /* Identifiants des offres : doivent rester alignés sur lib/grille.ts
    (DUREES, PRESTATIONS, ACCES). Recopiés ici pour garder ce fichier
    autonome et lisible côté serveur. */
@@ -141,7 +143,7 @@ export function poidsDataUrl(dataUrl: string): number {
 export function lireDossier(brut: unknown): DossierInscription {
   const o = (brut && typeof brut === "object" ? brut : {}) as Record<string, unknown>;
   const options = Array.isArray(o.options)
-    ? [...new Set(o.options.filter((x): x is OptionInscription => (OPTIONS_IDS as readonly unknown[]).includes(x)))]
+    ? (nettoyerPrestations(o.options.filter((x): x is OptionInscription => (OPTIONS_IDS as readonly unknown[]).includes(x))) as OptionInscription[])
     : [];
   const iban = texte(o.iban, 50);
   const bic = texte(o.bic, 20);

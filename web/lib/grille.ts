@@ -23,6 +23,20 @@ export const PRESTATIONS = [
   { id: "nutrition", famille: "Premium", nom: "Suivi nutritionnel personnalisé", mensuel: 1500 },
 ] as const;
 
+/* Suivi coaching : une seule formule à la fois, mensuel (Confort) OU expert (Premium). */
+const COACHINGS: readonly string[] = ["coaching", "expert"];
+
+/** Coche ou décoche une option. Choisir un suivi coaching remplace l'autre. */
+export function basculerPrestation(options: string[], id: string) {
+  if (options.includes(id)) return options.filter((o) => o !== id);
+  const gardees = COACHINGS.includes(id) ? options.filter((o) => !COACHINGS.includes(o)) : options;
+  return [...gardees, id];
+}
+
+/** Liste d'options nettoyée (doublons, deux coachings) : le dernier choisi l'emporte. */
+export const nettoyerPrestations = (options: string[]) =>
+  [...new Set(options)].reduce<string[]>(basculerPrestation, []);
+
 export const FAMILLES = [
   { nom: "Confort", tarif: "5 €/mois par option" },
   { nom: "Premium", tarif: "15 €/mois par option" },
