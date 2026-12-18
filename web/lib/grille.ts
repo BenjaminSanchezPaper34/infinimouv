@@ -42,7 +42,8 @@ export const FAMILLES = [
   { nom: "Premium", tarif: "15 €/mois par option" },
 ] as const;
 
-/* Accès au club : QR code ou badge, au choix, compris dans le pack starter
+/* Accès au club. En ligne : QR code uniquement (décision du 18/12/2026), le badge
+   se demande à l'accueil. QR code ou badge : compris dans le pack starter
    (décision du club du 27/11/2026 : même prix au départ).
    Remplacement en cas de perte, détérioration ou vol (article 3 du contrat) :
    badge 10 €, QR code 15 €. */

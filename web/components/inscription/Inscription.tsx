@@ -151,7 +151,7 @@ export default function Inscription() {
     let repris: Partial<Dossier> = {};
     try { repris = JSON.parse(sessionStorage.getItem(CLE_DOSSIER) || "{}"); } catch {}
     // eslint-disable-next-line react-hooks/set-state-in-effect -- lecture unique au montage (stockage navigateur)
-    setD({ ...VIERGE, ...repris, options: nettoyerPrestations(repris.options ?? []), mention: "" });
+    setD({ ...VIERGE, ...repris, options: nettoyerPrestations(repris.options ?? []), acces: "qr", mention: "" });
     setPret(true);
   }, []);
 
@@ -282,7 +282,7 @@ export default function Inscription() {
   if (fini) {
     return (
       <div ref={haut} className="sim-fin">
-        <Bienvenue prenom={d.prenom.trim() || "vous"} graine={`${d.prenom}${d.nom}${d.email}`} badge={d.acces === "badge"} />
+        <Bienvenue prenom={d.prenom.trim() || "vous"} graine={`${d.prenom}${d.nom}${d.email}`} badge={false} />
       </div>
     );
   }
@@ -322,12 +322,13 @@ export default function Inscription() {
 
           <fieldset className="sim__bloc">
             <legend className="sim__legende">3. Votre accès au club</legend>
-            <div className="sim__acces" role="radiogroup" aria-label="Moyen d'accès au club">
-              {ACCES.map((a) => choix("acces", d.acces === a.id, () => maj("acces", a.id), a.nom,
-                "Compris dans le pack starter",
-                a.id === "qr" ? "Sur votre téléphone, dès l'inscription" : "Nominatif, à retirer à l'accueil"))}
+            <div className="sim__encadre">
+              <p>
+                <strong>Votre QR code, sur votre téléphone.</strong> Il est compris dans le pack starter et vous ouvre la salle
+                sans passer par l&apos;accueil. Vous préférez un badge ? Demandez-le à l&apos;accueil du club.
+              </p>
             </div>
-            <p className="sim__apropos">En cas de perte, détérioration ou vol : remplacement du QR code {eur(ACCES[0].remplacement)}, du badge {eur(ACCES[1].remplacement)}.</p>
+            <p className="sim__apropos">En cas de perte, détérioration ou vol : remplacement du QR code {eur(ACCES[0].remplacement)}.</p>
             <p className="sim__apropos">
               Accueil du club : {ACCUEIL.map((a) => `${a.jours.toLowerCase()} ${a.heures}`).join(", ")}.
               Accès libre de {HORAIRES.ouverture}h à {HORAIRES.fermeture}h, 7j/7.
@@ -344,7 +345,7 @@ export default function Inscription() {
                   Déjà adhérent ? Cliquez sur « Connexion ».
                 </li>
                 <li><strong>Vérifiez votre formule et payez par carte</strong> : la 1re mensualité aujourd&apos;hui, puis chaque mois automatiquement sur la même carte. Vous acceptez les conditions générales au moment de payer.</li>
-                <li><strong>Venez vous entraîner</strong> : votre QR code est dans l&apos;appli Xplor Active. Badge, photo et séance coaching start se règlent à l&apos;accueil.</li>
+                <li><strong>Venez vous entraîner</strong> : votre QR code est dans l&apos;appli Xplor Active. Photo et séance coaching start se règlent à l&apos;accueil.</li>
               </ol>
               <p className="sim__apropos">
                 Engagement selon la durée choisie, résiliation après engagement avec un préavis d&apos;un mois, droit de rétractation de 14 jours.
@@ -435,20 +436,7 @@ export default function Inscription() {
               {engagement("demarrage", <>Je souhaite accéder au club dès aujourd&apos;hui, sans attendre la fin du délai de rétractation de 14 jours. Si je me rétracte, je réglerai la période déjà utilisée.</>, false)}
               {d.demarrage && !ouvert && (
                 <div className="sim__encadre sim__encadre--alerte sim__encadre--serre" role="status">
-                  {d.acces === "badge" ? (
-                    <>
-                      <p>
-                        <strong>Le club est fermé en ce moment</strong> (accès de {HORAIRES.ouverture}h à {HORAIRES.fermeture}h) :
-                        votre badge ne pourra être retiré à l&apos;accueil qu&apos;à la réouverture.
-                        Avec le QR code, au même prix, vous entrez dès {HORAIRES.ouverture}h, directement depuis votre téléphone.
-                      </p>
-                      <button type="button" className="sim__encadre-bouton" onClick={() => { maj("acces", "qr"); track("inscription_bascule_qr"); }}>
-                        Passer au QR code
-                      </button>
-                    </>
-                  ) : (
-                    <p><strong>Le club est fermé en ce moment :</strong> votre QR code fonctionnera dès la réouverture, à {HORAIRES.ouverture}h.</p>
-                  )}
+                  <p><strong>Le club est fermé en ce moment :</strong> votre QR code fonctionnera dès la réouverture, à {HORAIRES.ouverture}h.</p>
                 </div>
               )}
               {engagement("newsletter", <>Je souhaite recevoir la newsletter du club par e-mail (offres et actualités).</>, false)}
@@ -506,7 +494,7 @@ export default function Inscription() {
               <dd>{eur(calc.mensualite)}</dd>
             </div>
             <div className="sim__ligne">
-              <dt>Pack starter <small>(une fois : frais d&apos;inscription, {calc.acces.id === "qr" ? "QR code" : "badge"}, séance coaching start{packAccueil ? ", réglé à l'accueil à votre 1re visite" : " à réserver à l'accueil"})</small></dt>
+              <dt>Pack starter <small>(une fois : frais d&apos;inscription, QR code, séance coaching start{packAccueil ? ", réglé à l'accueil à votre 1re visite" : " à réserver à l'accueil"})</small></dt>
               <dd>{eur(FRAIS.packStarter)}</dd>
             </div>
             <div className="sim__ligne sim__ligne--fort">
