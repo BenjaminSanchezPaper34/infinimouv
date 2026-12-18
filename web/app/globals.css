@@ -1045,7 +1045,7 @@ body {
 @media (max-width: 480px) { .sim__acces { grid-template-columns: 1fr; } }
 .sim__apropos { font-size: 14px; line-height: 1.5; color: var(--im-muted); margin-top: 10px; }
 /* Mode boutique Deciplus : les 3 étapes après le simulateur */
-.sim__etapes { margin: 0; padding-left: 1.4em; display: grid; gap: 12px; font-size: 16px; line-height: 1.5; color: var(--im-ink); }
+.sim__etapes { list-style: decimal; margin: 0; padding-left: 1.4em; display: grid; gap: 12px; font-size: 16px; line-height: 1.5; color: var(--im-ink); }
 .sim__etapes li::marker { font-weight: 700; color: var(--im-green-solid); }
 a.sim__cta { display: flex; justify-content: center; text-align: center; text-decoration: none; }
 
@@ -1167,6 +1167,7 @@ a.sim__cta { display: flex; justify-content: center; text-align: center; text-de
 .sim__encadre .champs { margin: 14px 0 0; }
 /* Encadré avec pictogramme (QR code d'accès) */
 .sim__encadre--icone { display: flex; align-items: flex-start; gap: 16px; padding: 18px 16px; }
+.sim__encadre strong, .sim__etapes strong { font-weight: 700; }
 .sim__encadre--icone strong { display: block; margin-bottom: 4px; font-size: 16px; }
 .sim__icone { flex: none; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 14px;
   color: var(--im-green-700); background: var(--im-green-50); }
