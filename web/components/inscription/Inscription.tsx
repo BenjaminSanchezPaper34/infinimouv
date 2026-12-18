@@ -125,6 +125,20 @@ function controler(d: Dossier, signee: boolean) {
   return e;
 }
 
+/** Icône QR code (tracé Lucide « qr-code », licence ISC). Décorative. */
+function IconeQr() {
+  return (
+    <span className="sim__icone" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+        <rect width="5" height="5" x="3" y="3" rx="1" />
+        <rect width="5" height="5" x="16" y="3" rx="1" />
+        <rect width="5" height="5" x="3" y="16" rx="1" />
+        <path d="M21 16h-3a2 2 0 0 0-2 2v3M21 21v.01M12 7v3a2 2 0 0 1-2 2H7M3 12h.01M12 3h.01M12 16v.01M16 12h1M21 12v.01M12 21v-1" />
+      </svg>
+    </span>
+  );
+}
+
 export default function Inscription() {
   const [d, setD] = useState<Dossier>(VIERGE);
   const [signature, setSignature] = useState<string | null>(null);
@@ -322,9 +336,11 @@ export default function Inscription() {
 
           <fieldset className="sim__bloc">
             <legend className="sim__legende">3. Votre accès au club</legend>
-            <div className="sim__encadre">
+            <div className="sim__encadre sim__encadre--icone">
+              <IconeQr />
               <p>
-                <strong>Votre QR code, sur votre téléphone.</strong>{" "}Il est compris dans le pack starter et vous ouvre la salle
+                <strong>Votre QR code, sur votre téléphone</strong>
+                Il est compris dans le pack starter et vous ouvre la salle
                 sans passer par l&apos;accueil. Vous préférez un badge ? Demandez-le à l&apos;accueil du club.
               </p>
             </div>

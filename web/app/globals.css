@@ -1165,6 +1165,12 @@ a.sim__cta { display: flex; justify-content: center; text-align: center; text-de
 .sim__encadre { background: #fff; border: 1px solid var(--im-line); border-radius: 14px; padding: 14px 16px; margin-top: 14px; font-size: 15px; line-height: 1.5; }
 .sim__encadre--alerte { border-color: var(--im-green-300); background: var(--im-green-50); margin: 0 0 22px; }
 .sim__encadre .champs { margin: 14px 0 0; }
+/* Encadré avec pictogramme (QR code d'accès) */
+.sim__encadre--icone { display: flex; align-items: flex-start; gap: 16px; padding: 18px 16px; }
+.sim__encadre--icone strong { display: block; margin-bottom: 4px; font-size: 16px; }
+.sim__icone { flex: none; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 14px;
+  color: var(--im-green-700); background: var(--im-green-50); }
+.sim__icone svg { width: 40px; height: 40px; }
 .sim__encadre--serre { margin: 0; }
 .sim__encadre-bouton { margin-top: 12px; min-height: 44px; padding: 0 20px; border-radius: 100px; background: var(--im-green-700);
   color: #fff; font-weight: 700; font-size: 15px; transition: background .2s ease; }

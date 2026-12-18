@@ -82,9 +82,9 @@ const OPTIONS = [
 
 const CONDITIONS = [
   ["Durée et reconduction", "L'abonnement est souscrit pour la durée choisie (1, 3 ou 12 mois), puis se renouvelle par tacite reconduction."],
-  ["Résiliation", "Possible à tout moment après la période d'engagement, par lettre recommandée avec accusé de réception, avec un préavis d'un mois."],
-  ["Accès au club", "Un badge ou un QR code personnel vous est remis : il est nominatif et ne peut être prêté."],
-  ["Paiement", "Au comptant pour la période choisie, ou mensuellement par prélèvement bancaire."],
+  ["Résiliation", "Possible à tout moment après la période d'engagement, en ligne, par e-mail ou par courrier, avec un préavis d'un mois."],
+  ["Accès au club", "Votre QR code personnel arrive sur votre téléphone ; un badge est possible sur demande à l'accueil. Il est nominatif et ne peut être prêté."],
+  ["Paiement", "En ligne, chaque mois par carte bancaire. À l'accueil, au comptant pour la période choisie ou chaque mois par prélèvement bancaire."],
 ];
 
 const FAQ_TARIFS: [string, string][] = [
@@ -93,7 +93,7 @@ const FAQ_TARIFS: [string, string][] = [
   ["Y a-t-il un abonnement sans engagement ?", "Oui, la formule 1 mois à 39,90 €/mois est sans engagement de durée : elle se renouvelle de mois en mois et peut être résiliée avec un préavis d'un mois."],
   ["Les cours collectifs sont-ils compris dans l'abonnement ?", "Les cours vidéo Les Mills® sont compris dans l'abonnement de base. Les cours collectifs encadrés par un coach (C.A.F., Zumba, Pilates, Body Pump, Body Sculpt, Yoga, Stretching, Cross Training) font partie de l'option Confort, à 5 € par mois."],
   ["Que comprend l'abonnement de base ?", "L'accès libre 7j/7 de 6h à 23h, la musculation guidée et les poids libres, le cardio-training, le cross-training en accès libre, les cours vidéo Les Mills®, le bike Spivi® et l'accès aux douches."],
-  ["Comment résilier mon abonnement ?", "Par lettre recommandée avec accusé de réception adressée au club, en respectant un préavis d'un mois. La résiliation devient définitive après restitution de votre badge d'accès."],
+  ["Comment résilier mon abonnement ?", "En ligne, sur la page « Résilier mon abonnement » (lien en bas du site), par e-mail à agde@infini-mouv.fr ou par courrier. Le préavis est d'un mois, après la période d'engagement. Le club vous confirme la date de fin par e-mail."],
 ];
 
 export default function Tarifs() {
@@ -262,10 +262,11 @@ export default function Tarifs() {
               ))}
             </dl>
             <p className="conditions__note">
-              Conditions générales de vente complètes remises et signées lors de
-              l&apos;inscription au club. Des frais d&apos;inscription, un badge
-              d&apos;accès et un dépôt de garantie sont à prévoir à la
-              souscription&nbsp;: les montants vous sont communiqués au club.
+              À l&apos;inscription, un pack starter de 44,90&nbsp;€ est à régler une seule
+              fois&nbsp;: frais d&apos;inscription, QR code ou badge, et séance coaching
+              start. Pour une inscription à l&apos;accueil, un dépôt de garantie peut être
+              demandé. Les conditions générales de vente complètes vous sont présentées
+              avant le paiement en ligne, ou remises au club.
             </p>
           </div>
         </section>
