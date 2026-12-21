@@ -98,3 +98,9 @@ visites de /offrir-la-salle avec ces UTM (Vercel Analytics), ventes en ligne dan
 - Présentation des prix validée par Benjamin : prix mensuel en grand, puis « + 24,90 € d'inscription et badge personnel » (1 mois) ou « + Pack Starter 44,90 € : inscription, badge personnel et séance de coaching de départ » (3, 6, 12 mois), total du bon en petit. Ne plus écrire « badge d'accès 24,90 € » seul (on croirait payer un badge) ni « frais d'inscription ».
 - Détail des CGV du club : inscription 14,90 € + badge ou QR 10 € = 24,90 €. Dépôt de garantie de 40 € non mentionné (non confirmé pour les bons).
 - Page offrir-la-salle alignée sur ce vocabulaire le même jour.
+
+## Point du 21/12/2026 et dernière minute (préparée, PAS envoyée)
+
+- Relance du 12/12 : 583 remis sur 606, 240 ouverts (39,6 %), 2 personnes ont cliqué (accueil du site et désinscription, aucun bouton d'achat), 1 désinscription, 0 signalement. Ventes Stripe non relevées (session déconnectée).
+- `derniere-minute.html` / `.txt` : angle « sans courir les magasins », bon 1 mois en avant, `utm_content=derniere-minute`. Brouillon Resend 6c0f44b3-ab67-4455-bf3b-4379126f16db, segment « Adhérents actifs ».
+- Objet « Noël dans 3 jours : le cadeau sans courir les magasins » : exact uniquement pour un envoi le 22/12.
