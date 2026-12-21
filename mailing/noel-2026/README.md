@@ -99,7 +99,7 @@ visites de /offrir-la-salle avec ces UTM (Vercel Analytics), ventes en ligne dan
 - Détail des CGV du club : inscription 14,90 € + badge ou QR 10 € = 24,90 €. Dépôt de garantie de 40 € non mentionné (non confirmé pour les bons).
 - Page offrir-la-salle alignée sur ce vocabulaire le même jour.
 
-## Point du 21/12/2026 et dernière minute (préparée, PAS envoyée)
+## Point du 21/12/2026 et dernière minute (programmée le 22/12 à 9h, 605 contacts)
 
 - Relance du 12/12 : 583 remis sur 606, 240 ouverts (39,6 %), 2 personnes ont cliqué (accueil du site et désinscription, aucun bouton d'achat), 1 désinscription, 0 signalement. Ventes Stripe non relevées (session déconnectée).
 - `derniere-minute.html` / `.txt` : angle « sans courir les magasins », bon 1 mois en avant, `utm_content=derniere-minute`. Brouillon Resend 6c0f44b3-ab67-4455-bf3b-4379126f16db, segment « Adhérents actifs ».
