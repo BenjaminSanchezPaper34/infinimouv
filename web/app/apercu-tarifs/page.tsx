@@ -62,7 +62,7 @@ const C12 = centimes(PRIX_12);
 const BASE_INCLUS = [
   "Accès libre 7j/7, de 6h à 23h",
   "Musculation guidée et poids libres (Matrix)",
-  "Cardio-training : tapis, vélos, elliptiques, rameurs",
+  "Cardio : tapis, vélos, elliptiques, rameurs, escaliers",
   "Cross-training en accès libre (espace extérieur couvert)",
   "Cours vidéos Les Mills®",
   "Bike interactif Les Mills®",
