@@ -50,6 +50,10 @@ const FORMULES: Formule[] = [
   },
 ];
 
+/** Équivalent à la semaine d'un prix mensuel : 12 mois répartis sur 52 semaines. */
+const prixSemaine = (prix: string) =>
+  ((parseFloat(prix.replace(",", ".")) * 12) / 52).toFixed(2).replace(".", ",");
+
 const BASE_INCLUS = [
   "Accès libre 7j/7, de 6h à 23h",
   "Musculation guidée et poids libres (Matrix)",
@@ -162,12 +166,28 @@ export default function Tarifs() {
                       <span className="formule__sur-demande">Tarif sur demande</span>
                     )}
                   </div>
+                  {f.prix && (
+                    <p className="formule__semaine">soit {prixSemaine(f.prix)}&nbsp;€ par semaine</p>
+                  )}
                   <p className="formule__mention">{f.mention}</p>
                   <a className={`btn ${f.phare ? "btn--solid" : "btn--ghost"} formule__cta`} href={INSCRIPTION_URL}>
                     {INSCRIPTION_LABEL}
                   </a>
                 </article>
               ))}
+            </div>
+
+            {/* Compris dans toutes les formules : directement sous les cartes (demande du 28/12/2026) */}
+            <div className="inclus">
+              <h3 className="inclus__titre">Compris dans l&apos;abonnement</h3>
+              <ul className="adv-list inclus-list">
+                {BASE_INCLUS.map((item) => (
+                  <li key={item}>
+                    <span className="ck">✓</span>
+                    <div><h4>{item}</h4></div>
+                  </li>
+                ))}
+              </ul>
             </div>
 
             {/* Argument « vrai mois » (demande de Benjamin et Cyril, 02/12/2026) :
@@ -198,23 +218,6 @@ export default function Tarifs() {
                 À prix affiché égal, un tarif sur 4 semaines vous fait payer un mois de plus chaque année.
               </p>
             </div>
-          </div>
-        </section>
-
-        {/* ---------- CE QUI EST COMPRIS ---------- */}
-        <section className="section section--soft" aria-labelledby="inclus-title">
-          <div className="wrap">
-            <h2 className="h-section" id="inclus-title">
-              <span className="grad">Compris dans l'abonnement</span>
-            </h2>
-            <ul className="adv-list inclus-list">
-              {BASE_INCLUS.map((item) => (
-                <li key={item}>
-                  <span className="ck">✓</span>
-                  <div><h4>{item}</h4></div>
-                </li>
-              ))}
-            </ul>
           </div>
         </section>
 
