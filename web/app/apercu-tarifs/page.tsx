@@ -67,7 +67,7 @@ const BASE_INCLUS = [
   "Cours vidéo Les Mills® (sans coach)",
   "Bike interactif Spivi®",
   "Vestiaires et douches",
-  "1 option Confort, à choisir ci-dessous",
+  "1 option Confort au choix",
 ];
 
 const OPTIONS = [
