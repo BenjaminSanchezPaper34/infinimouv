@@ -5,8 +5,7 @@
    Une fois tranché : reporter dans /tarifs, puis supprimer ce dossier.
    ------------------------------------------------------------------ */
 import type { Metadata } from "next";
-import { headers } from "next/headers";
-import { notFound } from "next/navigation";
+import { reserverAuxApercus } from "./garde";
 import Motion from "@/components/Motion";
 import NavFaithful from "@/components/NavFaithful";
 import Footer from "@/components/Footer";
@@ -108,8 +107,7 @@ const FAQ_TARIFS: [string, string][] = [
 
 export default async function ApercuTarifs() {
   /* Jamais servie sur le domaine du client */
-  const hote = (await headers()).get("host") ?? "";
-  if (!hote.endsWith(".vercel.app") && !hote.startsWith("localhost")) notFound();
+  await reserverAuxApercus();
 
   return (
     <div className="site" id="top">
@@ -166,8 +164,7 @@ export default async function ApercuTarifs() {
                   )}
                   <p className="formule__mention">{f.mention}</p>
                   {f.gel && <p className="formule__gel">Gel de l&apos;abonnement possible pendant 1 mois</p>}
-                  {/* Bouton inactif : l'inscription en ligne applique encore les tarifs actuels */}
-                  <span className={`btn ${f.phare ? "btn--solid" : "btn--ghost"} formule__cta`}>Je m&apos;inscris</span>
+                  <a className={`btn ${f.phare ? "btn--solid" : "btn--ghost"} formule__cta`} href={`/apercu-tarifs/inscription?duree=${parseInt(f.duree)}m`}>Je m&apos;inscris</a>
                 </article>
               ))}
             </div>
@@ -300,7 +297,7 @@ export default async function ApercuTarifs() {
               correspond.
             </p>
             <div className="tarifs-cta__actions">
-              <span className="btn btn--solid">Je m&apos;inscris</span>
+              <a className="btn btn--solid" href="/apercu-tarifs/inscription">Je m&apos;inscris</a>
               <a className="btn btn--ghost" href="tel:+33986673838">09 86 67 38 38</a>
             </div>
           </div>

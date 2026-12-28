@@ -824,6 +824,7 @@ body {
 
 .formule__gel { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--im-line); font-size: 14.5px; font-weight: 700; color: var(--im-ink); }
 /* Mention de la page d'aperçu /apercu-tarifs */
+.apercu-note a { color: var(--im-green-700); text-decoration: underline; text-underline-offset: 3px; }
 .apercu-note { margin: 0 0 16px; font-size: 16px; font-weight: 700; color: var(--im-ink); }
 
 /* Argument « vrai mois » sous les formules */
