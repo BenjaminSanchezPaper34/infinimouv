@@ -198,13 +198,17 @@ export default async function ApercuTarifs() {
               </p>
               <dl className="vrai-mois__calcul">
                 <div className="vrai-mois__ligne vrai-mois__ligne--nous">
-                  <dt>{PRIX_12}&nbsp;€ par mois, chez nous</dt>
+                  <dt>{PRIX_12}&nbsp;€ par mois, chez nous
+                    <span className="vrai-mois__note">Pas de mauvaise surprise avec un 2e prélèvement dans le mois</span>
+                  </dt>
                   <dd>12 × {PRIX_12}&nbsp;€ = <strong>{euros(C12 * 12)}&nbsp;€ par an</strong>
                     <span className="vrai-mois__semaine">soit <strong>{euros((C12 * 12) / 52)}&nbsp;€ par semaine</strong></span>
                   </dd>
                 </div>
                 <div className="vrai-mois__ligne">
-                  <dt>{PRIX_12}&nbsp;€ toutes les 4 semaines</dt>
+                  <dt>{PRIX_12}&nbsp;€ toutes les 4 semaines
+                    <span className="vrai-mois__note">Un mois dans l&apos;année, vous êtes prélevé 2 fois</span>
+                  </dt>
                   <dd>13 × {PRIX_12}&nbsp;€ = <strong>{euros(C12 * 13)}&nbsp;€ par an</strong>
                     <span className="vrai-mois__semaine">soit <strong>{euros((C12 * 13) / 52)}&nbsp;€ par semaine</strong></span>
                   </dd>

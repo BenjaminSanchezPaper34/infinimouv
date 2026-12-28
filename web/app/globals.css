@@ -823,6 +823,7 @@ body {
 .formule__cta { margin-top: 20px; align-self: center; }
 
 .formule__gel { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--im-line); font-size: 14.5px; font-weight: 700; color: var(--im-ink); }
+.vrai-mois__note { display: block; margin-top: 2px; font-size: 14px; font-weight: 400; color: var(--im-muted); }
 /* Aperçu : la carte verte se compose avec les options cochées */
 .sim__recap--compose .sim__ligne dt { font-size: 15px; opacity: 1; }
 .sim__recap--compose .sim__ligne dt small { font-size: 14px; opacity: .8; }
