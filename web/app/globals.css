@@ -847,6 +847,9 @@ body {
 .sim__ligne--vide dt, .sim__ligne--vide dd { font-weight: 600; opacity: .75; }
 @keyframes sim-ajout { from { opacity: 0; transform: translateY(-10px); } }
 @media (prefers-reduced-motion: reduce) { .sim__ligne--ajout { animation: none; } }
+/* Place réservée sur la carte sans gel : les lignes « Frais d'adhésion » restent alignées côte à côte */
+.formule__gel--vide { display: none; }
+@media (min-width: 1000px) { .formule__gel--vide { display: block; visibility: hidden; } }
 /* Mention de la page d'aperçu /apercu-tarifs */
 .apercu-note a { color: var(--im-green-700); text-decoration: underline; text-underline-offset: 3px; }
 .apercu-note { margin: 0 0 16px; font-size: 16px; font-weight: 700; color: var(--im-ink); }
@@ -876,8 +879,11 @@ body {
 .inclus-list { margin-top: 0; }
 /* 2 colonnes seulement quand chaque élément tient sur une ligne ; en dessous, une seule colonne */
 @media (min-width: 1240px) { .inclus-list { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 22px; } }
-/* 8 éléments lus de haut en bas, colonne par colonne : même ordre sur téléphone et ordinateur */
-@media (min-width: 1240px) { .inclus-list--colonnes { grid-template-rows: repeat(4, auto); grid-auto-flow: column; } }
+/* 8 éléments lus de haut en bas, colonne par colonne. Colonnes à la largeur du texte,
+   l'ensemble centré sous les formules (demande de Cyril, 28/12/2026) */
+@media (min-width: 640px) { .inclus-list--colonnes { width: fit-content; margin-inline: auto; } }
+@media (min-width: 1040px) { .inclus-list--colonnes { display: grid; grid-template-columns: repeat(2, max-content);
+  grid-template-rows: repeat(4, auto); grid-auto-flow: column; gap: 16px 88px; } }
 .inclus-list h4 { margin-bottom: 0; }
 
 /* Options */

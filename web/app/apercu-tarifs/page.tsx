@@ -174,7 +174,7 @@ export default async function ApercuTarifs() {
                   <p className="formule__frais">
                     Frais d&apos;adhésion <s>{eur(FRAIS.packStarter)}</s> <strong>0&nbsp;€</strong>
                   </p>
-                  {f.gel && <p className="formule__gel">Gel de l&apos;abonnement possible pendant 1 mois</p>}
+                  <p className={`formule__gel${f.gel ? "" : " formule__gel--vide"}`} aria-hidden={!f.gel}>{f.gel ? "Gel de l'abonnement possible pendant 1 mois" : "\u00a0"}</p>
                   <a className={`btn ${f.phare ? "btn--solid" : "btn--ghost"} formule__cta`} href={`/apercu-tarifs/inscription?duree=${parseInt(f.duree)}m`}>Je m&apos;inscris</a>
                 </article>
               ))}
