@@ -822,6 +822,10 @@ body {
 .formule__mention { font-size: 14.5px; color: var(--im-muted); line-height: 1.55; flex: 1 1 auto; }
 .formule__cta { margin-top: 20px; align-self: center; }
 
+.formule__gel { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--im-line); font-size: 14.5px; font-weight: 700; color: var(--im-ink); }
+/* Mention de la page d'aperçu /apercu-tarifs */
+.apercu-note { margin: 0 0 16px; font-size: 16px; font-weight: 700; color: var(--im-ink); }
+
 /* Argument « vrai mois » sous les formules */
 .vrai-mois { margin-top: 40px; background: var(--im-green-50);
   border: 1px solid var(--im-green-100); border-radius: var(--radius-lg); padding: 28px 26px; text-align: center; }
