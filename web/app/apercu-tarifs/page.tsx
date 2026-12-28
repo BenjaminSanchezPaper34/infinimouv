@@ -75,7 +75,7 @@ const OPTIONS = [
     /* Une option Confort est intégrée d'office au prix, l'adhérent choisit laquelle (Benjamin, 28/12/2026) */
     nom: "Option Confort",
     prix: "Comprise",
-    unite: "1 au choix, puis +5 € / mois par option en plus",
+    unite: "puis +5 € l'option",
     items: [
       "Boisson hydratante Yanga® en accès illimité",
       "Suivi coaching mensuel",
