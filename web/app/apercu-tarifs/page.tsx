@@ -193,8 +193,9 @@ export default async function ApercuTarifs() {
               <h3 className="vrai-mois__titre">Un mois, c&apos;est un mois</h3>
               <p className="vrai-mois__texte">
                 Certaines salles affichent leur prix «&nbsp;toutes les 4 semaines&nbsp;». Une année
-                compte 52 semaines&nbsp;: cela fait 13 prélèvements par an, pas 12. Chez Infini Mouv,
-                le prix affiché est un vrai prix mensuel.
+                compte 52 semaines&nbsp;: cela fait 13 prélèvements par an, pas 12.
+                <br />
+                Chez Infini Mouv, le prix affiché est un vrai prix mensuel.
               </p>
               <dl className="vrai-mois__calcul">
                 <div className="vrai-mois__ligne vrai-mois__ligne--nous">
