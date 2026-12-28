@@ -845,9 +845,8 @@ body {
 .inclus__titre { font-family: var(--font-display); font-style: italic; font-weight: 900; text-transform: uppercase;
   font-size: clamp(24px, 5vw, 30px); color: var(--im-green-700); line-height: 1.05; text-align: center; margin-bottom: 22px; }
 .inclus-list { margin-top: 0; }
-@media (min-width: 768px) { .inclus-list { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 40px; } }
-/* 3 colonnes calées sur les 3 cartes de formules (même gouttière) */
-@media (min-width: 1000px) { .inclus-list { grid-template-columns: repeat(3, 1fr); gap: 18px 22px; } }
+/* 2 colonnes seulement quand chaque élément tient sur une ligne ; en dessous, une seule colonne */
+@media (min-width: 1040px) { .inclus-list { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 22px; } }
 .inclus-list h4 { margin-bottom: 0; }
 
 /* Options */
