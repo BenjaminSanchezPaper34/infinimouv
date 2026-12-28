@@ -84,8 +84,8 @@ const OPTIONS = [
   },
   {
     nom: "Option Ami invité",
-    prix: null, // prix non communiqué : à fixer avec Cyril
-    unite: "",
+    prix: "À cocher", // pas de prix : l'adhérent la coche s'il la veut (Benjamin, 28/12/2026)
+    unite: "à l'inscription, si vous la voulez",
     items: ["1 ami invité, 1 fois par semaine", "Uniquement pendant les horaires d'accueil"],
   },
 ];
@@ -103,7 +103,7 @@ const FAQ_TARIFS: [string, string][] = [
   ["Combien coûte un abonnement à la salle de sport Infini Mouv ?", "Trois formules : 42,90 €/mois sans engagement (1 mois), 37,90 €/mois avec un engagement de 3 mois, et 32,90 €/mois avec un engagement de 12 mois. Les cours collectifs, le suivi coaching mensuel et la boisson Yanga® sont compris."],
   ["Les cours collectifs sont-ils compris dans l'abonnement ?", "Oui, dans toutes les formules : les cours encadrés par un coach (C.A.F., Zumba, Pilates, Body Pump, Body Sculpt, Yoga, Stretching, Cross Training) et les cours vidéo Les Mills®."],
   ["Puis-je geler mon abonnement ?", "Oui, pendant 1 mois, sur les formules 3 mois et 12 mois."],
-  ["Puis-je venir avec un ami ?", "Oui, avec l'option Ami invité : 1 ami, 1 fois par semaine, uniquement pendant les horaires d'accueil."],
+  ["Puis-je venir avec un ami ?", "Oui, en cochant l'option Ami invité à l'inscription : 1 ami, 1 fois par semaine, uniquement pendant les horaires d'accueil."],
 ];
 
 export default async function ApercuTarifs() {
@@ -235,7 +235,7 @@ export default async function ApercuTarifs() {
                 >
                   <h3 className="option-card__nom">{o.nom}</h3>
                   <div className="option-card__prix">
-                    <span className="option-card__montant">{o.prix ?? "Prix à définir"}</span>
+                    <span className="option-card__montant">{o.prix}</span>
                     <span className="option-card__unite">{o.unite}</span>
                   </div>
                   <ul className="option-card__items">
