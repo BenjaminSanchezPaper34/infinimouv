@@ -276,7 +276,7 @@ export default async function ApercuTarifs() {
                 <span className="pack__dates">offert {OFFRE_JANVIER.dates}</span>
               </div>
               <div>
-                <p className="pack__texte">Tout ce qu&apos;il faut pour bien démarrer, à régler une seule fois à l&apos;inscription&nbsp;:</p>
+                <p className="pack__texte">Tout ce qu&apos;il faut pour bien démarrer&nbsp;:</p>
                 <ul className="adv-list pack__liste">
                   {PACK_STARTER.map((x) => (
                     <li key={x}><span className="ck">✓</span><div><h4>{x}</h4></div></li>
