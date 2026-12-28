@@ -5,7 +5,9 @@
    Une fois tranché : reporter dans /tarifs, puis supprimer ce dossier.
    ------------------------------------------------------------------ */
 import type { Metadata } from "next";
+import { FRAIS, PACK_STARTER, eur } from "@/lib/grille";
 import { reserverAuxApercus } from "./garde";
+import { OFFRE_JANVIER } from "./offre-janvier";
 import Motion from "@/components/Motion";
 import NavFaithful from "@/components/NavFaithful";
 import Footer from "@/components/Footer";
@@ -74,8 +76,8 @@ const OPTIONS = [
   {
     /* Une option Confort est intégrée d'office au prix, l'adhérent choisit laquelle (Benjamin, 28/12/2026) */
     nom: "Option Confort",
-    prix: "Comprise",
-    unite: "puis +5 € l'option",
+    prix: "Offerte",
+    unite: "la 1re, puis +5 € l'option",
     items: [
       "Boisson hydratante Yanga® en accès illimité",
       "Suivi coaching mensuel",
@@ -92,19 +94,13 @@ const OPTIONS = [
   },
 ];
 
-const CONDITIONS = [
-  ["Durée et reconduction", "L'abonnement est souscrit pour la durée choisie (1, 3 ou 12 mois), puis se renouvelle par tacite reconduction."],
-  ["Gel de l'abonnement", "Possible pendant 1 mois sur les formules 3 mois et 12 mois."],
-  ["Résiliation", "Possible à tout moment après la période d'engagement, en ligne, par e-mail ou par courrier, avec un préavis d'un mois."],
-  ["Accès au club", "Votre QR code personnel arrive sur votre téléphone ; un badge est possible sur demande à l'accueil. Il est nominatif et ne peut être prêté."],
-  ["Paiement", "En ligne, chaque mois par carte bancaire. À l'accueil, au comptant pour la période choisie ou chaque mois par prélèvement bancaire."],
-];
-
 const FAQ_TARIFS: [string, string][] = [
   ["Le prix est-il par mois ou toutes les 4 semaines ?", "Par mois. Nos tarifs (32,90 €, 37,90 € ou 42,90 €) sont de vrais prix mensuels : 12 prélèvements par an. Prélèvement à date fixe chaque mois : pas de mauvaise surprise avec un 2e prélèvement dans le mois. Un tarif affiché « toutes les 4 semaines » donne 13 prélèvements par an, soit un mois de plus à payer chaque année."],
-  ["Combien coûte un abonnement à la salle de sport Infini Mouv ?", "Trois formules : 42,90 €/mois sans engagement (1 mois), 37,90 €/mois avec un engagement de 3 mois, et 32,90 €/mois avec un engagement de 12 mois. Une option Confort au choix est comprise dans le prix, les suivantes sont à 5 € par mois."],
-  ["Quelle option Confort puis-je choisir ?", "Une option est comprise dans votre abonnement, au choix : la boisson Yanga® en accès illimité, le suivi coaching mensuel, les cours collectifs encadrés par un coach, ou 1 ami invité 1 fois par semaine. Vous pouvez en ajouter d'autres, à 5 € par mois l'option."],
-  ["Les cours collectifs sont-ils compris dans l'abonnement ?", "Les cours vidéos Les Mills® sont compris pour tous. Les cours encadrés par un coach (C.A.F., Zumba, Pilates, Body Pump, Body Sculpt, Yoga, Stretching, Cross Training) sont compris si vous les choisissez comme option Confort, ou à 5 € par mois en option supplémentaire."],
+  ["Combien coûte un abonnement à la salle de sport Infini Mouv ?", "Trois formules : 42,90 €/mois sans engagement (1 mois), 37,90 €/mois avec un engagement de 3 mois, et 32,90 €/mois avec un engagement de 12 mois. La première option Confort est offerte, les suivantes sont à 5 € par mois."],
+  ["Quelle option Confort puis-je choisir ?", "La première est offerte avec votre abonnement, au choix : la boisson Yanga® en accès illimité, le suivi coaching mensuel, les cours collectifs encadrés par un coach, ou 1 ami invité 1 fois par semaine. Vous pouvez en ajouter d'autres, à 5 € par mois l'option."],
+  ["Les cours collectifs sont-ils compris dans l'abonnement ?", "Les cours vidéos Les Mills® sont compris pour tous. Les cours encadrés par un coach (C.A.F., Zumba, Pilates, Body Pump, Body Sculpt, Yoga, Stretching, Cross Training) sont offerts si vous les choisissez comme première option Confort, ou à 5 € par mois en option supplémentaire."],
+  ["Y a-t-il des frais d'adhésion ?", "Le pack starter est à 44,90 €, à régler une seule fois : frais d'inscription, QR code ou badge, et séance coaching start. Il est offert en entier pour toute inscription du 1er au 30 janvier."],
+  ["Comment résilier mon abonnement ?", "En ligne, sur la page « Résilier mon abonnement » (lien en bas du site), par e-mail à agde@infini-mouv.fr ou par courrier. Le préavis est d'un mois, après la période d'engagement."],
   ["Puis-je geler mon abonnement ?", "Oui, pendant 1 mois, sur les formules 3 mois et 12 mois."],
   ["Puis-je venir avec un ami ?", "Oui, en choisissant l'ami invité comme option Confort : 1 ami, 1 fois par semaine, uniquement pendant les horaires d'accueil."],
 ];
@@ -124,7 +120,7 @@ export default async function ApercuTarifs() {
         <section className="section section--soft">
           <div className="wrap">
             <h1 className="h-section">
-              <span className="grad">Tarifs &amp; conditions</span>
+              <span className="grad">Nos tarifs</span>
               <span className="sr-only"> de la salle de sport Infini Mouv à Agde</span>
             </h1>
             <p className="apercu-note">Aperçu pour validation : ces tarifs ne sont pas en ligne.</p>
@@ -142,6 +138,14 @@ export default async function ApercuTarifs() {
             <h2 className="h-section" id="formules-title">
               <span className="grad">Nos formules</span>
             </h2>
+            {/* Offre de janvier : pack starter entier offert */}
+            <div className="offre-janvier">
+              <p className="offre-janvier__titre">Frais d&apos;adhésion à 0&nbsp;€</p>
+              <p className="offre-janvier__texte">
+                Offre de janvier, {OFFRE_JANVIER.dates}&nbsp;: votre pack starter à{" "}
+                {eur(FRAIS.packStarter)} est offert.
+              </p>
+            </div>
             <div className="formules">
               {FORMULES.map((f, i) => (
                 <article
@@ -167,6 +171,9 @@ export default async function ApercuTarifs() {
                     <p className="formule__semaine">soit {prixSemaine(f.prix)}&nbsp;€ par semaine</p>
                   )}
                   <p className="formule__mention">{f.mention}</p>
+                  <p className="formule__frais">
+                    Frais d&apos;adhésion <s>{eur(FRAIS.packStarter)}</s> <strong>0&nbsp;€</strong>
+                  </p>
                   {f.gel && <p className="formule__gel">Gel de l&apos;abonnement possible pendant 1 mois</p>}
                   <a className={`btn ${f.phare ? "btn--solid" : "btn--ghost"} formule__cta`} href={`/apercu-tarifs/inscription?duree=${parseInt(f.duree)}m`}>Je m&apos;inscris</a>
                 </article>
@@ -192,8 +199,8 @@ export default async function ApercuTarifs() {
             <div className="vrai-mois" data-reveal>
               <h3 className="vrai-mois__titre">Un mois, c&apos;est un mois</h3>
               <p className="vrai-mois__texte">
-                Certaines salles affichent leur prix «&nbsp;toutes les 4 semaines&nbsp;». Une année
-                compte 52 semaines&nbsp;: cela fait 13 prélèvements par an, pas 12.
+                Une année compte 52 semaines. Un tarif toutes les 4 semaines, cela fait
+                13 prélèvements par an, pas 12.
                 <br />
                 Chez Infini Mouv, le prix affiché est un vrai prix mensuel.
               </p>
@@ -229,7 +236,7 @@ export default async function ApercuTarifs() {
               <span className="grad">Les options</span>
             </h2>
             <p className="svc-intro">
-              Une option Confort est comprise dans votre abonnement : vous choisissez
+              La première option Confort est offerte avec votre abonnement : vous choisissez
               laquelle. Chaque option Confort en plus est à 5&nbsp;€ par mois. Les options Premium s'ajoutent si vous le souhaitez.
             </p>
             <div className="options-grid">
@@ -256,26 +263,30 @@ export default async function ApercuTarifs() {
           </div>
         </section>
 
-        {/* ---------- CONDITIONS ---------- */}
-        <section className="section section--soft" aria-labelledby="conditions-title">
+        {/* ---------- PACK STARTER ---------- (remplace les conditions, renvoyées aux CGV) */}
+        <section className="section section--soft" aria-labelledby="pack-title">
           <div className="wrap">
-            <h2 className="h-section" id="conditions-title">
-              <span className="grad">Conditions d'abonnement</span>
+            <h2 className="h-section" id="pack-title">
+              <span className="grad">Le pack starter</span>
             </h2>
-            <dl className="conditions">
-              {CONDITIONS.map(([titre, texte]) => (
-                <div className="condition" data-reveal key={titre}>
-                  <dt>{titre}</dt>
-                  <dd>{texte}</dd>
-                </div>
-              ))}
-            </dl>
+            <div className="pack" data-reveal>
+              <div className="pack__prix">
+                <s>{eur(FRAIS.packStarter)}</s>
+                <span className="pack__montant">0&nbsp;€</span>
+                <span className="pack__dates">offert {OFFRE_JANVIER.dates}</span>
+              </div>
+              <div>
+                <p className="pack__texte">Tout ce qu&apos;il faut pour bien démarrer, à régler une seule fois à l&apos;inscription&nbsp;:</p>
+                <ul className="adv-list pack__liste">
+                  {PACK_STARTER.map((x) => (
+                    <li key={x}><span className="ck">✓</span><div><h4>{x}</h4></div></li>
+                  ))}
+                </ul>
+              </div>
+            </div>
             <p className="conditions__note">
-              À l&apos;inscription, un pack starter de 44,90&nbsp;€ est à régler une seule
-              fois&nbsp;: frais d&apos;inscription, QR code ou badge, et séance coaching
-              start. Pour une inscription à l&apos;accueil, un dépôt de garantie peut être
-              demandé. Les conditions générales de vente complètes vous sont présentées
-              avant le paiement en ligne, ou remises au club.
+              Durée, résiliation et paiement&nbsp;: voir les{" "}
+              <a href="/documents/contrat-inscription-infini-mouv.pdf" target="_blank" rel="noopener">conditions générales de vente</a>.
             </p>
           </div>
         </section>

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { ACCES, ACCUEIL, FRAIS, HORAIRES, eur } from "@/lib/grille";
+import { OFFRE_JANVIER } from "../offre-janvier";
 import { PACK_EN_LIGNE } from "@/lib/boutique-deciplus";
 
 /* Grille du projet (centimes). À reporter dans lib/grille.ts une fois validée. */
@@ -11,7 +12,7 @@ const DUREES = [
   { id: "12m", label: "12 mois", mensuel: 3290, engagement: "Engagement 12 mois", gel: true },
 ];
 
-/* La 1re option Confort choisie est comprise dans le prix, chaque option en plus coûte 5 €/mois. */
+/* La 1re option Confort choisie est offerte, chaque option en plus coûte 5 €/mois. */
 const CONFORT_SUPPLEMENT = 500;
 const CONFORT = [
   { id: "yanga", nom: "Boisson hydratante Yanga® en accès illimité", note: "" },
@@ -27,11 +28,12 @@ const PREMIUM = [
 
 export default function Configurateur({ dureeInitiale }: { dureeInitiale?: string }) {
   const [dureeId, setDureeId] = useState(DUREES.some((x) => x.id === dureeInitiale) ? dureeInitiale! : "12m");
-  const [conforts, setConforts] = useState<string[]>([]); // dans l'ordre des clics : le 1er est compris
+  const [conforts, setConforts] = useState<string[]>([]); // dans l'ordre des clics : la 1re est offerte
   const [cochees, setCochees] = useState<string[]>([]);
 
   const duree = DUREES.find((x) => x.id === dureeId)!;
   const choisies = PREMIUM.filter((o) => cochees.includes(o.id));
+  const pack = OFFRE_JANVIER.packOffert ? 0 : FRAIS.packStarter;
   const supplements = Math.max(0, conforts.length - 1);
   const mensualite = duree.mensuel + supplements * CONFORT_SUPPLEMENT + choisies.reduce((t, o) => t + o.mensuel, 0);
   const confortsChoisis = conforts.map((id) => CONFORT.find((c) => c.id === id)!);
@@ -64,7 +66,7 @@ export default function Configurateur({ dureeInitiale }: { dureeInitiale?: strin
         </fieldset>
 
         <fieldset className="sim__bloc">
-          <legend className="sim__legende">2. Vos options Confort <span className="sim__facultatif">(la 1re est comprise, puis {eur(CONFORT_SUPPLEMENT)}/mois par option en plus)</span></legend>
+          <legend className="sim__legende">2. Vos options Confort <span className="sim__facultatif">(la 1re est offerte, puis {eur(CONFORT_SUPPLEMENT)}/mois par option en plus)</span></legend>
           <div className="sim__options">
             {CONFORT.map((o) => (
               <label key={o.id} className={`sim-option${conforts.includes(o.id) ? " est-choisi" : ""}`}>
@@ -75,7 +77,7 @@ export default function Configurateur({ dureeInitiale }: { dureeInitiale?: strin
                   {o.note && <span className="sim-option__resume" style={{ fontSize: 14 }}>{o.note}</span>}
                 </span>
                 <span className="sim-option__prix">
-                  {conforts.length === 0 || conforts[0] === o.id ? "Compris" : <>+{eur(CONFORT_SUPPLEMENT)}<small>/mois</small></>}
+                  {conforts.length === 0 || conforts[0] === o.id ? "Offerte" : <>+{eur(CONFORT_SUPPLEMENT)}<small>/mois</small></>}
                 </span>
               </label>
             ))}
@@ -146,7 +148,7 @@ export default function Configurateur({ dureeInitiale }: { dureeInitiale?: strin
           {confortsChoisis.map((c, n) => (
             <div className="sim__ligne sim__ligne--ajout" key={c.id}>
               <dt><span aria-hidden="true">✓ </span>{c.nom}<small>Option Confort{c.note && `, ${c.note.toLowerCase()}`}</small></dt>
-              <dd>{n === 0 ? "Comprise" : `+${eur(CONFORT_SUPPLEMENT)}`}</dd>
+              <dd>{n === 0 ? "Offerte" : `+${eur(CONFORT_SUPPLEMENT)}`}</dd>
             </div>
           ))}
           {choisies.map((o) => (
@@ -157,12 +159,12 @@ export default function Configurateur({ dureeInitiale }: { dureeInitiale?: strin
           ))}
           <div className="sim__ligne sim__ligne--fort"><dt>Total par mois</dt><dd>{eur(mensualite)}</dd></div>
           <div className="sim__ligne">
-            <dt>Pack starter <small>(une fois{PACK_EN_LIGNE ? "" : ", réglé à l'accueil à votre 1re visite"})</small></dt>
-            <dd>{eur(FRAIS.packStarter)}</dd>
+            <dt>Pack starter <small>({OFFRE_JANVIER.packOffert ? `offert ${OFFRE_JANVIER.dates}` : "une fois"})</small></dt>
+            <dd>{OFFRE_JANVIER.packOffert && <s style={{ opacity: 0.7, fontWeight: 400 }}>{eur(FRAIS.packStarter)}</s>} {eur(pack)}</dd>
           </div>
           <div className="sim__ligne sim__ligne--fort">
             <dt>À régler en ligne aujourd&apos;hui</dt>
-            <dd>{eur(mensualite + (PACK_EN_LIGNE ? FRAIS.packStarter : 0))}</dd>
+            <dd>{eur(mensualite + (PACK_EN_LIGNE ? pack : 0))}</dd>
           </div>
         </dl>
         <p className="sim__note" style={{ fontSize: 14 }}>Aperçu : le paiement n&apos;est pas branché sur ces tarifs.</p>
