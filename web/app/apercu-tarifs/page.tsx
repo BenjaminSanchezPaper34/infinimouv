@@ -101,7 +101,7 @@ const CONDITIONS = [
 ];
 
 const FAQ_TARIFS: [string, string][] = [
-  ["Le prix est-il par mois ou toutes les 4 semaines ?", "Par mois. Nos tarifs (32,90 €, 37,90 € ou 42,90 €) sont de vrais prix mensuels : 12 prélèvements par an. Un tarif affiché « toutes les 4 semaines » donne 13 prélèvements par an, soit un mois de plus à payer chaque année."],
+  ["Le prix est-il par mois ou toutes les 4 semaines ?", "Par mois. Nos tarifs (32,90 €, 37,90 € ou 42,90 €) sont de vrais prix mensuels : 12 prélèvements par an. Prélèvement à date fixe chaque mois : pas de mauvaise surprise avec un 2e prélèvement dans le mois. Un tarif affiché « toutes les 4 semaines » donne 13 prélèvements par an, soit un mois de plus à payer chaque année."],
   ["Combien coûte un abonnement à la salle de sport Infini Mouv ?", "Trois formules : 42,90 €/mois sans engagement (1 mois), 37,90 €/mois avec un engagement de 3 mois, et 32,90 €/mois avec un engagement de 12 mois. Une option Confort au choix est comprise dans le prix, les suivantes sont à 5 € par mois."],
   ["Quelle option Confort puis-je choisir ?", "Une option est comprise dans votre abonnement, au choix : la boisson Yanga® en accès illimité, le suivi coaching mensuel, les cours collectifs encadrés par un coach, ou 1 ami invité 1 fois par semaine. Vous pouvez en ajouter d'autres, à 5 € par mois l'option."],
   ["Les cours collectifs sont-ils compris dans l'abonnement ?", "Les cours vidéos Les Mills® sont compris pour tous. Les cours encadrés par un coach (C.A.F., Zumba, Pilates, Body Pump, Body Sculpt, Yoga, Stretching, Cross Training) sont compris si vous les choisissez comme option Confort, ou à 5 € par mois en option supplémentaire."],
