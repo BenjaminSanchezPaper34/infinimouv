@@ -20,7 +20,7 @@ const NB_SEANCES = JOURS.reduce((n, j) => n + (MIDI[j]?.length ?? 0) + (SOIR[j]?
 const FAQ: [string, string][] = [
   ["Comment réserver un cours collectif ?", "Via l'application Xplor Active (code centre « infinimouv »), ou directement à l'accueil du club. Utilisez sur l'app la même adresse mail que lors de votre inscription à la salle."],
   ["Combien de personnes par cours ?", "De 3 à 12 personnes. En dessous de 3 inscrits, le cours est annulé. Pensez à annuler votre réservation au moins 24 h à l'avance pour libérer la place."],
-  ["Les cours collectifs sont-ils compris dans l'abonnement ?", "Les cours vidéo Les Mills® sont compris dans l'abonnement de base. Les cours encadrés par un coach font partie de l'option Confort, à 5 € par mois."],
+  ["Les cours collectifs sont-ils compris dans l'abonnement ?", "Les cours vidéos Les Mills® sont compris dans l'abonnement de base. Les cours encadrés par un coach font partie de l'option Confort, à 5 € par mois."],
   ["Quel niveau faut-il pour participer ?", "Renseignez-vous auprès de l'équipe à l'accueil : elle vous oriente vers le cours adapté à votre niveau et à vos objectifs."],
 ];
 

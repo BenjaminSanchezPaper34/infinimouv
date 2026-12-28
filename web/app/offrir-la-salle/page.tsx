@@ -59,7 +59,7 @@ const FAQ: [string, string][] = [
   ["Comment récupérer la carte cadeau ?", "Présentez votre reçu à l'accueil, sur votre téléphone ou imprimé : on vous remet la carte cadeau au nom de la personne, dans son enveloppe."],
   ["Combien de temps le bon est-il valable ?", "Le bon doit être activé dans les 12 mois suivant l'achat. La durée offerte commence le jour où la personne active son accès à l'accueil."],
   ["Peut-on changer le nom de la personne qui reçoit le bon ?", "Non, le bon est nominatif : le nom indiqué à l'achat ne peut plus être modifié ensuite."],
-  ["Que comprend le bon cadeau ?", "L'accès libre à la salle 7j/7 de 6h à 23h (musculation, cardio, cross-training, cours vidéo, vestiaires et douches), l'inscription et le badge personnel. Dès 3 mois, le Pack Starter ajoute une séance de coaching de départ."],
+  ["Que comprend le bon cadeau ?", "L'accès libre à la salle 7j/7 de 6h à 23h (musculation, cardio, cross-training, cours vidéos, vestiaires et douches), l'inscription et le badge personnel. Dès 3 mois, le Pack Starter ajoute une séance de coaching de départ."],
 ];
 
 const HORAIRES_ACCUEIL: [string, string][] = [

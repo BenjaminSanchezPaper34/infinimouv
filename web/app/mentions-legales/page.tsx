@@ -58,7 +58,7 @@ export default function MentionsLegales() {
               totale ou partielle, sans autorisation écrite préalable est interdite.
             </p>
             <p>
-              Les marques citées (Matrix, Spivi®, Les Mills®, Yanga®, Xplor Active,
+              Les marques citées (Matrix, Les Mills®, Yanga®, Xplor Active,
               Éric Favre, Nutripure) demeurent la propriété de leurs titulaires
               respectifs.
             </p>

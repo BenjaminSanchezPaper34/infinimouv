@@ -19,7 +19,7 @@ const JSON_LD = {
     "https://infini-mouv.fr/images/musculation-infinimouv.webp",
   ],
   description:
-    "Salle de sport à Agde : musculation, cardio, cross-training, cours collectifs Les Mills, bike Spivi, coaching. Ouverte 7j/7 de 6h à 23h.",
+    "Salle de sport à Agde : musculation, cardio, cross-training, cours collectifs et bike Les Mills, coaching. Ouverte 7j/7 de 6h à 23h.",
   telephone: "+33986673838",
   email: "agde@infini-mouv.fr",
   address: {
@@ -43,7 +43,7 @@ const JSON_LD = {
       "@type": "Offer",
       name: "Abonnement salle de sport",
       description:
-        "Musculation, cross-training, cardio-training, cours virtuels Les Mills, bike interactif Spivi, douches.",
+        "Musculation, cross-training, cardio-training, cours vidéos et bike interactif Les Mills, douches.",
       price: "27.90",
       priceCurrency: "EUR",
     },

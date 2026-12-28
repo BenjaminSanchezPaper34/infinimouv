@@ -50,7 +50,7 @@ const FAQ = [
   ["Où se trouve la salle de sport Infini Mouv à Agde ?", "Au 4 avenue du 11 Novembre 1918, 34300 Agde (parking du cinéma), à quelques minutes du Cap d'Agde, du Grau d'Agde, de Vias et de Marseillan."],
   ["Y a-t-il des cours de Pilates à Agde ?", "Oui, deux séances de Pilates par semaine le jeudi (12h15 et 19h15), encadrées par un coach, ainsi que du Yoga le mercredi et du Stretching. Voir le planning des cours."],
   ["Combien coûte un abonnement chez Infini Mouv ?", "Trois formules : 27,90€/mois avec engagement 12 mois, 34,90€/mois avec engagement 3 mois, et 39,90€/mois sans engagement. Options Confort (+5€) et Premium (+15€) disponibles."],
-  ["Quels cours collectifs sont proposés ?", "Cours Les Mills (BodyPump, BodyCombat, RPM…), CAF, Yoga, Pilates, Stretching, Zumba, Cross Training et bike interactif Spivi."],
+  ["Quels cours collectifs sont proposés ?", "Cours Les Mills (BodyPump, BodyCombat, RPM…), CAF, Yoga, Pilates, Stretching, Zumba, Cross Training et bike interactif Les Mills."],
   ["Y a-t-il du coaching personnalisé ?", "Oui, nos coachs diplômés proposent un suivi personnalisé avec 1 à 2 entretiens individuels par mois."],
   ["Comment réserver un cours collectif ?", "Via l'application Xplor Active (code centre « infinimouv ») ou directement à l'accueil du club."],
   ["Y a-t-il un parking ?", "Oui, le parking du cinéma se trouve juste à côté de la salle."],
@@ -152,7 +152,7 @@ export default function Home() {
                   <li>Cross-training</li>
                   <li>Cardio-training</li>
                   <li>Cours virtuels Les Mills®</li>
-                  <li>Bike interactif Spivi®</li>
+                  <li>Bike interactif Les Mills®</li>
                   <li>Accès aux douches</li>
                 </ul>
                 <div className="plan__price">

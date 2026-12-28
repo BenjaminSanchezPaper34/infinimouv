@@ -44,7 +44,7 @@ export default function ConditionsBonsCadeaux() {
             </p>
             <p>
               L&apos;accès comprend l&apos;offre de base du club : accès libre 7j/7 de 6h à 23h, musculation, cardio,
-              cross-training en libre, cours vidéo, vestiaires et douches. Les options Confort et Premium ne sont pas
+              cross-training en libre, cours vidéos, vestiaires et douches. Les options Confort et Premium ne sont pas
               incluses et peuvent être ajoutées à l&apos;accueil.
             </p>
 

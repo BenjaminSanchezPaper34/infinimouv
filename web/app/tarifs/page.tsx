@@ -59,8 +59,8 @@ const BASE_INCLUS = [
   "Musculation guidée et poids libres (Matrix)",
   "Cardio-training : tapis, vélos, elliptiques, rameurs",
   "Cross-training en accès libre (espace extérieur couvert)",
-  "Cours vidéo Les Mills® (sans coach)",
-  "Bike interactif Spivi®",
+  "Cours vidéos Les Mills®",
+  "Bike interactif Les Mills®",
   "Vestiaires et douches",
 ];
 
@@ -95,8 +95,8 @@ const FAQ_TARIFS: [string, string][] = [
   ["Le prix est-il par mois ou toutes les 4 semaines ?", "Par mois. Nos tarifs (27,90 €, 34,90 € ou 39,90 €) sont de vrais prix mensuels : 12 prélèvements par an. Un tarif affiché « toutes les 4 semaines » donne 13 prélèvements par an, soit un mois de plus à payer chaque année."],
   ["Combien coûte un abonnement à la salle de sport Infini Mouv ?", "Trois formules : 39,90 €/mois sans engagement (1 mois), 34,90 €/mois avec un engagement de 3 mois, et 27,90 €/mois avec un engagement de 12 mois. Les options Confort (+5 €) et Premium (+15 €) s'ajoutent librement."],
   ["Y a-t-il un abonnement sans engagement ?", "Oui, la formule 1 mois à 39,90 €/mois est sans engagement de durée : elle se renouvelle de mois en mois et peut être résiliée avec un préavis d'un mois."],
-  ["Les cours collectifs sont-ils compris dans l'abonnement ?", "Les cours vidéo Les Mills® sont compris dans l'abonnement de base. Les cours collectifs encadrés par un coach (C.A.F., Zumba, Pilates, Body Pump, Body Sculpt, Yoga, Stretching, Cross Training) font partie de l'option Confort, à 5 € par mois."],
-  ["Que comprend l'abonnement de base ?", "L'accès libre 7j/7 de 6h à 23h, la musculation guidée et les poids libres, le cardio-training, le cross-training en accès libre, les cours vidéo Les Mills®, le bike Spivi® et l'accès aux douches."],
+  ["Les cours collectifs sont-ils compris dans l'abonnement ?", "Les cours vidéos Les Mills® sont compris dans l'abonnement de base. Les cours collectifs encadrés par un coach (C.A.F., Zumba, Pilates, Body Pump, Body Sculpt, Yoga, Stretching, Cross Training) font partie de l'option Confort, à 5 € par mois."],
+  ["Que comprend l'abonnement de base ?", "L'accès libre 7j/7 de 6h à 23h, la musculation guidée et les poids libres, le cardio-training, le cross-training en accès libre, les cours vidéos et le bike interactif Les Mills®, et l'accès aux douches."],
   ["Comment résilier mon abonnement ?", "En ligne, sur la page « Résilier mon abonnement » (lien en bas du site), par e-mail à agde@infini-mouv.fr ou par courrier. Le préavis est d'un mois, après la période d'engagement. Le club vous confirme la date de fin par e-mail."],
 ];
 

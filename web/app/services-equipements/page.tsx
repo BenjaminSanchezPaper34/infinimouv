@@ -8,7 +8,7 @@ import ServicesGrille from "@/components/ServicesGrille";
 export const metadata: Metadata = {
   title: "Musculation, cardio & équipements Matrix | Salle de sport à Agde",
   description:
-    "Zone musculation Matrix, poids libres, cardio, bike Spivi®, cross-training, nutrition et coachs diplômés. Salle de sport à Agde en accès libre 6h-23h, proche du Cap d'Agde, de Vias et de Marseillan.",
+    "Zone musculation Matrix, poids libres, cardio, bike Les Mills®, cross-training, nutrition et coachs diplômés. Salle de sport à Agde en accès libre 6h-23h, proche du Cap d'Agde, de Vias et de Marseillan.",
   alternates: { canonical: "/services-equipements" },
 };
 
@@ -22,11 +22,11 @@ const SERVICES = [
     points: ["Machines guidées Matrix", "Poids libres et cage Smith", "Accès libre 7j/7"],
   },
   {
-    titre: "Cardio & bike interactif Spivi®",
+    titre: "Cardio & bike interactif Les Mills®",
     photo: "bike-infinimouv.webp",
     texte:
-      "Tapis, vélos elliptiques et rameurs pour travailler l'endurance à votre rythme. Notre partenaire Spivi® propose en plus des séances de biking immersives, seul ou en groupe.",
-    points: ["Tapis, elliptiques, rameurs", "Bike interactif Spivi®", "Séances libres ou encadrées"],
+      "Tapis, vélos elliptiques et rameurs pour travailler l'endurance à votre rythme. Notre partenaire Les Mills® propose en plus des séances de biking immersives, seul ou en groupe.",
+    points: ["Tapis, elliptiques, rameurs", "Bike interactif Les Mills®", "Séances libres ou encadrées"],
   },
   {
     titre: "Cours collectifs Les Mills®",
@@ -74,7 +74,7 @@ const ENGAGEMENTS = [
   ["Coachs sportifs ciblés", "nutrition, vitalité, performances…"],
   ["Appareils innovants de mesure", "« bilan énergie » pour suivre votre évolution."],
   ["Partenariats de qualité", "fournisseurs rigoureusement sélectionnés."],
-  ["Marques de confiance", "Matrix, Spivi®, Les Mills®, Éric Favre, Nutripure, Yanga®."],
+  ["Marques de confiance", "Matrix, Les Mills®, Éric Favre, Nutripure, Yanga®."],
 ];
 
 const YANGA = [

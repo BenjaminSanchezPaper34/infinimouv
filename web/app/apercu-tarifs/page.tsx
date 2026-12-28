@@ -64,8 +64,8 @@ const BASE_INCLUS = [
   "Musculation guidée et poids libres (Matrix)",
   "Cardio-training : tapis, vélos, elliptiques, rameurs",
   "Cross-training en accès libre (espace extérieur couvert)",
-  "Cours vidéo Les Mills® (sans coach)",
-  "Bike interactif Spivi®",
+  "Cours vidéos Les Mills®",
+  "Bike interactif Les Mills®",
   "Vestiaires et douches",
   "1 option Confort au choix",
 ];
@@ -104,7 +104,7 @@ const FAQ_TARIFS: [string, string][] = [
   ["Le prix est-il par mois ou toutes les 4 semaines ?", "Par mois. Nos tarifs (32,90 €, 37,90 € ou 42,90 €) sont de vrais prix mensuels : 12 prélèvements par an. Un tarif affiché « toutes les 4 semaines » donne 13 prélèvements par an, soit un mois de plus à payer chaque année."],
   ["Combien coûte un abonnement à la salle de sport Infini Mouv ?", "Trois formules : 42,90 €/mois sans engagement (1 mois), 37,90 €/mois avec un engagement de 3 mois, et 32,90 €/mois avec un engagement de 12 mois. Une option Confort au choix est comprise dans le prix."],
   ["Quelle option Confort puis-je choisir ?", "Une option est comprise dans votre abonnement, au choix : la boisson Yanga® en accès illimité, le suivi coaching mensuel, les cours collectifs encadrés par un coach, ou 1 ami invité 1 fois par semaine."],
-  ["Les cours collectifs sont-ils compris dans l'abonnement ?", "Les cours vidéo Les Mills® sont compris pour tous. Les cours encadrés par un coach (C.A.F., Zumba, Pilates, Body Pump, Body Sculpt, Yoga, Stretching, Cross Training) sont compris si vous les choisissez comme option Confort."],
+  ["Les cours collectifs sont-ils compris dans l'abonnement ?", "Les cours vidéos Les Mills® sont compris pour tous. Les cours encadrés par un coach (C.A.F., Zumba, Pilates, Body Pump, Body Sculpt, Yoga, Stretching, Cross Training) sont compris si vous les choisissez comme option Confort."],
   ["Puis-je geler mon abonnement ?", "Oui, pendant 1 mois, sur les formules 3 mois et 12 mois."],
   ["Puis-je venir avec un ami ?", "Oui, en choisissant l'ami invité comme option Confort : 1 ami, 1 fois par semaine, uniquement pendant les horaires d'accueil."],
 ];

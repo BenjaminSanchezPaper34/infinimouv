@@ -1,6 +1,6 @@
 # Infini Mouv : salle de sport à Agde (Hérault, France)
 
-> Salle de sport indépendante située à Agde, ouverte 7j/7 de 6h à 23h en accès libre. Concept centré sur le bien-être : air purifié par ioniseurs, lumière naturelle, accompagnement personnalisé. Équipement Matrix complet, bike interactif Spivi, cours collectifs et cours vidéo Les Mills, espace cross-training extérieur couvert. Abonnement à partir de 27,90 €/mois. Note Google : 4,6/5.
+> Salle de sport indépendante située à Agde, ouverte 7j/7 de 6h à 23h en accès libre. Concept centré sur le bien-être : air purifié par ioniseurs, lumière naturelle, accompagnement personnalisé. Équipement Matrix complet, cours collectifs, cours vidéos et bike interactif Les Mills, espace cross-training extérieur couvert. Abonnement à partir de 27,90 €/mois. Note Google : 4,6/5.
 
 ## Informations clés
 
@@ -20,7 +20,7 @@
 ## Pages principales
 
 - [Accueil](https://infini-mouv.fr/) : présentation, tarifs, avantages, FAQ, contact
-- [Services & équipements](https://infini-mouv.fr/services-equipements) : zone musculation Matrix, poids libres, cardio, bike Spivi, espace nutrition, cross-training, équipe
+- [Services & équipements](https://infini-mouv.fr/services-equipements) : zone musculation Matrix, poids libres, cardio, bike Les Mills, espace nutrition, cross-training, équipe
 - [Cours collectifs](https://infini-mouv.fr/cours-collectifs) : Pilates, Yoga, Body Pump, Body Sculpt, C.A.F., Stretching, Zumba, Cross Training : descriptions, créneaux, planning complet, réservation sur l'app Xplor Active, FAQ
 - [Tarifs & conditions](https://infini-mouv.fr/tarifs) : les 3 formules (1/3/12 mois), options Confort et Premium, conditions d'abonnement, FAQ tarifs
 - [Offrir la salle](https://infini-mouv.fr/offrir-la-salle) : bons cadeaux de 1, 3, 6 ou 12 mois d'accès, prix, fonctionnement, horaires de l'accueil
@@ -30,7 +30,7 @@
 
 - **Musculation** : plateau complet équipé Matrix, machines guidées + poids libres (haltères, barres, bancs, cage Smith)
 - **Cardio-training** : tapis, vélos elliptiques, rameurs, escalators
-- **Bike interactif Spivi®** : salle dédiée, cours immersifs, pratique libre ou en groupe
+- **Bike interactif Les Mills®** : salle dédiée, cours immersifs, pratique libre ou en groupe
 - **Cross Training** : espace extérieur couvert ouvert par tous les temps, cage Crossfit, cordes, kettlebells, plateaux de squat
 - **Cours collectifs avec coach** : C.A.F., Pilates, Stretching, Zumba (sous licence), BodyPump Les Mills, Yoga, Cross Training, Body Sculpt (nouveau)
 - **Cours Les Mills® en vidéo** : BodyPump, BodyCombat, BodyBalance, BodyAttack, RPM, Sh'Bam
