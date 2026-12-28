@@ -823,6 +823,14 @@ body {
 .formule__cta { margin-top: 20px; align-self: center; }
 
 .formule__gel { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--im-line); font-size: 14.5px; font-weight: 700; color: var(--im-ink); }
+/* Aperçu : la carte verte se compose avec les options cochées */
+.sim__recap--compose .sim__ligne dt { font-size: 15px; opacity: 1; }
+.sim__recap--compose .sim__ligne dt small { font-size: 14px; opacity: .8; }
+.sim__ligne--ajout dt { font-weight: 700; }
+.sim__ligne--ajout { animation: sim-ajout .45s cubic-bezier(.22,1,.36,1); }
+.sim__ligne--vide dt, .sim__ligne--vide dd { font-weight: 600; opacity: .75; }
+@keyframes sim-ajout { from { opacity: 0; transform: translateY(-10px); } }
+@media (prefers-reduced-motion: reduce) { .sim__ligne--ajout { animation: none; } }
 /* Mention de la page d'aperçu /apercu-tarifs */
 .apercu-note a { color: var(--im-green-700); text-decoration: underline; text-underline-offset: 3px; }
 .apercu-note { margin: 0 0 16px; font-size: 16px; font-weight: 700; color: var(--im-ink); }

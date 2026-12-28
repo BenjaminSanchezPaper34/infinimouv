@@ -127,7 +127,7 @@ export default function Configurateur({ dureeInitiale }: { dureeInitiale?: strin
             </fieldset>
       </div>
 
-      <div className="sim__recap" aria-live="polite">
+      <div className="sim__recap sim__recap--compose" aria-live="polite">
         <h2 className="sim__recap-titre">Votre abonnement</h2>
         <div className="sim__mensualite">
           <span className="sim__mensualite-montant">{eur(mensualite)}</span>
@@ -135,10 +135,22 @@ export default function Configurateur({ dureeInitiale }: { dureeInitiale?: strin
         </div>
         <dl className="sim__lignes">
           <div className="sim__ligne"><dt>Formule {duree.label}{duree.gel && <small>Gel possible pendant 1 mois</small>}</dt><dd>{eur(duree.mensuel)}</dd></div>
-          <div className="sim__ligne"><dt>Option Confort<small>{confort ? confort.nom : "À choisir dans la liste"}</small></dt><dd>{confort ? "Comprise" : "À choisir"}</dd></div>
+          {/* La carte se compose avec ce que la personne coche : une ligne par option, qui entre en douceur */}
+          {confort ? (
+            <div className="sim__ligne sim__ligne--ajout" key={confort.id}>
+              <dt><span aria-hidden="true">✓ </span>{confort.nom}<small>Option Confort{confort.note && `, ${confort.note.toLowerCase()}`}</small></dt>
+              <dd>Comprise</dd>
+            </div>
+          ) : (
+            <div className="sim__ligne sim__ligne--vide"><dt>Votre option Confort</dt><dd>À choisir</dd></div>
+          )}
           {choisies.map((o) => (
-            <div className="sim__ligne" key={o.id}><dt>{o.nom}</dt><dd>+{eur(o.mensuel)}</dd></div>
+            <div className="sim__ligne sim__ligne--ajout" key={o.id}>
+              <dt><span aria-hidden="true">✓ </span>{o.nom}<small>Option Premium</small></dt>
+              <dd>+{eur(o.mensuel)}</dd>
+            </div>
           ))}
+          <div className="sim__ligne sim__ligne--fort"><dt>Total par mois</dt><dd>{eur(mensualite)}</dd></div>
           <div className="sim__ligne">
             <dt>Pack starter <small>(une fois{PACK_EN_LIGNE ? "" : ", réglé à l'accueil à votre 1re visite"})</small></dt>
             <dd>{eur(FRAIS.packStarter)}</dd>
