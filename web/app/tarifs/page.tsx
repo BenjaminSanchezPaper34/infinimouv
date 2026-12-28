@@ -171,7 +171,8 @@ export default function Tarifs() {
             </div>
 
             {/* Argument « vrai mois » (demande de Benjamin et Cyril, 02/12/2026) :
-                comparaison générique, aucun concurrent nommé, chiffres vérifiables. */}
+                comparaison générique, aucun concurrent nommé, chiffres vérifiables.
+                Prix à la semaine = total annuel / 52 (334,80 / 52 et 362,70 / 52). */}
             <div className="vrai-mois" data-reveal>
               <h3 className="vrai-mois__titre">Un mois, c&apos;est un mois</h3>
               <p className="vrai-mois__texte">
@@ -182,11 +183,15 @@ export default function Tarifs() {
               <dl className="vrai-mois__calcul">
                 <div className="vrai-mois__ligne vrai-mois__ligne--nous">
                   <dt>27,90&nbsp;€ par mois, chez nous</dt>
-                  <dd>12 × 27,90&nbsp;€ = <strong>334,80&nbsp;€ par an</strong></dd>
+                  <dd>12 × 27,90&nbsp;€ = <strong>334,80&nbsp;€ par an</strong>
+                    <span className="vrai-mois__semaine">soit <strong>6,44&nbsp;€ par semaine</strong></span>
+                  </dd>
                 </div>
                 <div className="vrai-mois__ligne">
                   <dt>27,90&nbsp;€ toutes les 4 semaines</dt>
-                  <dd>13 × 27,90&nbsp;€ = <strong>362,70&nbsp;€ par an</strong></dd>
+                  <dd>13 × 27,90&nbsp;€ = <strong>362,70&nbsp;€ par an</strong>
+                    <span className="vrai-mois__semaine">soit <strong>6,98&nbsp;€ par semaine</strong></span>
+                  </dd>
                 </div>
               </dl>
               <p className="vrai-mois__conclusion">

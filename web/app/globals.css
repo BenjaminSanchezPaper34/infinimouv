@@ -833,6 +833,8 @@ body {
 @media (min-width: 640px) { .vrai-mois__ligne { flex-direction: row; justify-content: space-between; align-items: baseline; text-align: left; } }
 .vrai-mois__ligne dt { font-size: 15px; font-weight: 700; color: var(--im-ink); }
 .vrai-mois__ligne dd { margin: 0; font-size: 15px; color: var(--im-muted); }
+.vrai-mois__semaine { display: block; margin-top: 2px; }
+@media (min-width: 640px) { .vrai-mois__ligne dd { text-align: right; } }
 .vrai-mois__ligne--nous { border-color: var(--im-green-700); }
 .vrai-mois__ligne--nous dd strong { color: var(--im-green-700); }
 .vrai-mois__conclusion { margin-top: 16px; font-size: 15px; font-weight: 700; color: var(--im-ink-2); }
