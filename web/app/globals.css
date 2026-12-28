@@ -861,6 +861,8 @@ body {
 .inclus-list { margin-top: 0; }
 /* 2 colonnes seulement quand chaque élément tient sur une ligne ; en dessous, une seule colonne */
 @media (min-width: 1240px) { .inclus-list { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 22px; } }
+/* 8 éléments lus de haut en bas, colonne par colonne : même ordre sur téléphone et ordinateur */
+@media (min-width: 1240px) { .inclus-list--colonnes { grid-template-rows: repeat(4, auto); grid-auto-flow: column; } }
 .inclus-list h4 { margin-bottom: 0; }
 
 /* Options */

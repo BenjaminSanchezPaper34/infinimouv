@@ -176,7 +176,7 @@ export default async function ApercuTarifs() {
             {/* Compris dans toutes les formules : directement sous les cartes (demande du 28/12/2026) */}
             <div className="inclus">
               <h3 className="inclus__titre">Compris dans l&apos;abonnement</h3>
-              <ul className="adv-list inclus-list">
+              <ul className="adv-list inclus-list inclus-list--colonnes">
                 {BASE_INCLUS.map((item) => (
                   <li key={item}>
                     <span className="ck">✓</span>
