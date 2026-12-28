@@ -11,28 +11,37 @@ const DUREES = [
   { id: "12m", label: "12 mois", mensuel: 3290, engagement: "Engagement 12 mois", gel: true },
 ];
 
-/* Ancienne option Confort : comprise d'office, ne se décoche pas. */
-const COMPRIS = [
-  "Cours collectifs encadrés par un coach",
-  "Suivi coaching mensuel",
-  "Boisson hydratante Yanga® en accès illimité",
+/* Une option Confort est intégrée d'office au prix : l'adhérent choisit laquelle. */
+const CONFORT = [
+  { id: "yanga", nom: "Boisson hydratante Yanga® en accès illimité", note: "" },
+  { id: "coaching", nom: "Suivi coaching mensuel", note: "" },
+  { id: "cours", nom: "Cours collectifs encadrés par un coach", note: "" },
+  { id: "ami", nom: "1 ami invité, 1 fois par semaine", note: "Uniquement pendant les horaires d'accueil" },
 ];
 
-const OPTIONS = [
-  { id: "expert", nom: "Suivi coaching expert", note: "Premium", mensuel: 1500 },
-  { id: "nutrition", nom: "Suivi nutritionnel personnalisé", note: "Premium", mensuel: 1500 },
-  { id: "ami", nom: "1 ami invité, 1 fois par semaine", note: "Uniquement pendant les horaires d'accueil", mensuel: 0 },
+const PREMIUM = [
+  { id: "expert", nom: "Suivi coaching expert", mensuel: 1500 },
+  { id: "nutrition", nom: "Suivi nutritionnel personnalisé", mensuel: 1500 },
 ];
 
 export default function Configurateur({ dureeInitiale }: { dureeInitiale?: string }) {
   const [dureeId, setDureeId] = useState(DUREES.some((x) => x.id === dureeInitiale) ? dureeInitiale! : "12m");
+  const [confortId, setConfortId] = useState<string | null>(null);
   const [cochees, setCochees] = useState<string[]>([]);
 
   const duree = DUREES.find((x) => x.id === dureeId)!;
-  const choisies = OPTIONS.filter((o) => cochees.includes(o.id));
+  const choisies = PREMIUM.filter((o) => cochees.includes(o.id));
   const mensualite = duree.mensuel + choisies.reduce((t, o) => t + o.mensuel, 0);
-  const basculer = (id: string) =>
+  const confort = CONFORT.find((c) => c.id === confortId);
+  /* Même règle que sur le site : un seul suivi coaching à la fois, mensuel OU expert. */
+  const choisirConfort = (id: string) => {
+    setConfortId(id);
+    if (id === "coaching") setCochees((p) => p.filter((x) => x !== "expert"));
+  };
+  const basculer = (id: string) => {
+    if (id === "expert" && confortId === "coaching" && !cochees.includes(id)) setConfortId(null);
     setCochees((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]));
+  };
 
   return (
     <div className="sim sim--inscription">
@@ -53,29 +62,35 @@ export default function Configurateur({ dureeInitiale }: { dureeInitiale?: strin
         </fieldset>
 
         <fieldset className="sim__bloc">
-          <legend className="sim__legende">2. Compris dans votre abonnement</legend>
-          <ul className="adv-list" style={{ marginTop: 0 }}>
-            {COMPRIS.map((c) => (
-              <li key={c}><span className="ck">✓</span><div><h4 style={{ marginBottom: 0 }}>{c}</h4></div></li>
-            ))}
-          </ul>
-        </fieldset>
-
-        <fieldset className="sim__bloc">
-          <legend className="sim__legende">3. Vos options <span className="sim__facultatif">(cochez celles que vous voulez)</span></legend>
-          <div className="sim__options">
-            {OPTIONS.map((o) => (
-              <label key={o.id} className={`sim-option${cochees.includes(o.id) ? " est-choisi" : ""}`}>
-                <input type="checkbox" checked={cochees.includes(o.id)} onChange={() => basculer(o.id)} />
+          <legend className="sim__legende">2. Votre option Confort <span className="sim__facultatif">(comprise dans le prix, choisissez-en une)</span></legend>
+          <div className="sim__options" role="radiogroup" aria-label="Option Confort comprise">
+            {CONFORT.map((o) => (
+              <label key={o.id} className={`sim-option${o.id === confortId ? " est-choisi" : ""}`}>
+                <input type="radio" name="confort" checked={o.id === confortId} onChange={() => choisirConfort(o.id)} />
                 <span className="sim-option__coche" aria-hidden="true">✓</span>
                 <span className="sim-option__corps">
                   <span className="sim-option__nom">{o.nom}</span>
-                  <span className="sim-option__resume" style={{ fontSize: 14 }}>{o.note}</span>
+                  {o.note && <span className="sim-option__resume" style={{ fontSize: 14 }}>{o.note}</span>}
                 </span>
-                {o.mensuel > 0 && <span className="sim-option__prix">+{eur(o.mensuel)}<small>/mois</small></span>}
+                <span className="sim-option__prix">Compris</span>
               </label>
             ))}
           </div>
+        </fieldset>
+
+        <fieldset className="sim__bloc">
+          <legend className="sim__legende">3. Vos options Premium <span className="sim__facultatif">(facultatif)</span></legend>
+          <div className="sim__options">
+            {PREMIUM.map((o) => (
+              <label key={o.id} className={`sim-option${cochees.includes(o.id) ? " est-choisi" : ""}`}>
+                <input type="checkbox" checked={cochees.includes(o.id)} onChange={() => basculer(o.id)} />
+                <span className="sim-option__coche" aria-hidden="true">✓</span>
+                <span className="sim-option__corps"><span className="sim-option__nom">{o.nom}</span></span>
+                <span className="sim-option__prix">+{eur(o.mensuel)}<small>/mois</small></span>
+              </label>
+            ))}
+          </div>
+          <p className="sim__apropos">Suivi coaching : mensuel ou expert, une seule formule à la fois.</p>
         </fieldset>
 
           <fieldset className="sim__bloc">
@@ -120,8 +135,9 @@ export default function Configurateur({ dureeInitiale }: { dureeInitiale?: strin
         </div>
         <dl className="sim__lignes">
           <div className="sim__ligne"><dt>Formule {duree.label}{duree.gel && <small>Gel possible pendant 1 mois</small>}</dt><dd>{eur(duree.mensuel)}</dd></div>
+          <div className="sim__ligne"><dt>Option Confort<small>{confort ? confort.nom : "À choisir dans la liste"}</small></dt><dd>{confort ? "Comprise" : "À choisir"}</dd></div>
           {choisies.map((o) => (
-            <div className="sim__ligne" key={o.id}><dt>{o.nom}</dt><dd>{o.mensuel > 0 ? `+${eur(o.mensuel)}` : "✓"}</dd></div>
+            <div className="sim__ligne" key={o.id}><dt>{o.nom}</dt><dd>+{eur(o.mensuel)}</dd></div>
           ))}
           <div className="sim__ligne">
             <dt>Pack starter <small>(une fois{PACK_EN_LIGNE ? "" : ", réglé à l'accueil à votre 1re visite"})</small></dt>

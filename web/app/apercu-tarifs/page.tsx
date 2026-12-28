@@ -67,25 +67,28 @@ const BASE_INCLUS = [
   "Cours vidéo Les Mills® (sans coach)",
   "Bike interactif Spivi®",
   "Vestiaires et douches",
-  /* Ancienne option Confort, désormais comprise d'office */
-  "Cours collectifs encadrés par un coach",
-  "Suivi coaching mensuel",
-  "Boisson hydratante Yanga® en accès illimité",
+  "1 option Confort, à choisir ci-dessous",
 ];
 
 const OPTIONS = [
+  {
+    /* Une option Confort est intégrée d'office au prix, l'adhérent choisit laquelle (Benjamin, 28/12/2026) */
+    nom: "Option Confort",
+    prix: "Comprise",
+    unite: "1 au choix",
+    items: [
+      "Boisson hydratante Yanga® en accès illimité",
+      "Suivi coaching mensuel",
+      "Cours collectifs encadrés par un coach",
+      "1 ami invité, 1 fois par semaine (uniquement pendant les horaires d'accueil)",
+    ],
+  },
   {
     nom: "Option Premium",
     prix: "+15 €",
     unite: "par option / mois",
     items: ["Suivi coaching expert", "Suivi nutritionnel personnalisé"],
     fonce: true,
-  },
-  {
-    nom: "Option Ami invité",
-    prix: "À cocher", // pas de prix : l'adhérent la coche s'il la veut (Benjamin, 28/12/2026)
-    unite: "à l'inscription, si vous la voulez",
-    items: ["1 ami invité, 1 fois par semaine", "Uniquement pendant les horaires d'accueil"],
   },
 ];
 
@@ -99,10 +102,11 @@ const CONDITIONS = [
 
 const FAQ_TARIFS: [string, string][] = [
   ["Le prix est-il par mois ou toutes les 4 semaines ?", "Par mois. Nos tarifs (32,90 €, 37,90 € ou 42,90 €) sont de vrais prix mensuels : 12 prélèvements par an. Un tarif affiché « toutes les 4 semaines » donne 13 prélèvements par an, soit un mois de plus à payer chaque année."],
-  ["Combien coûte un abonnement à la salle de sport Infini Mouv ?", "Trois formules : 42,90 €/mois sans engagement (1 mois), 37,90 €/mois avec un engagement de 3 mois, et 32,90 €/mois avec un engagement de 12 mois. Les cours collectifs, le suivi coaching mensuel et la boisson Yanga® sont compris."],
-  ["Les cours collectifs sont-ils compris dans l'abonnement ?", "Oui, dans toutes les formules : les cours encadrés par un coach (C.A.F., Zumba, Pilates, Body Pump, Body Sculpt, Yoga, Stretching, Cross Training) et les cours vidéo Les Mills®."],
+  ["Combien coûte un abonnement à la salle de sport Infini Mouv ?", "Trois formules : 42,90 €/mois sans engagement (1 mois), 37,90 €/mois avec un engagement de 3 mois, et 32,90 €/mois avec un engagement de 12 mois. Une option Confort au choix est comprise dans le prix."],
+  ["Quelle option Confort puis-je choisir ?", "Une option est comprise dans votre abonnement, au choix : la boisson Yanga® en accès illimité, le suivi coaching mensuel, les cours collectifs encadrés par un coach, ou 1 ami invité 1 fois par semaine."],
+  ["Les cours collectifs sont-ils compris dans l'abonnement ?", "Les cours vidéo Les Mills® sont compris pour tous. Les cours encadrés par un coach (C.A.F., Zumba, Pilates, Body Pump, Body Sculpt, Yoga, Stretching, Cross Training) sont compris si vous les choisissez comme option Confort."],
   ["Puis-je geler mon abonnement ?", "Oui, pendant 1 mois, sur les formules 3 mois et 12 mois."],
-  ["Puis-je venir avec un ami ?", "Oui, en cochant l'option Ami invité à l'inscription : 1 ami, 1 fois par semaine, uniquement pendant les horaires d'accueil."],
+  ["Puis-je venir avec un ami ?", "Oui, en choisissant l'ami invité comme option Confort : 1 ami, 1 fois par semaine, uniquement pendant les horaires d'accueil."],
 ];
 
 export default async function ApercuTarifs() {
@@ -220,7 +224,8 @@ export default async function ApercuTarifs() {
               <span className="grad">Les options</span>
             </h2>
             <p className="svc-intro">
-              Les options s'ajoutent à l'abonnement et se cumulent librement.
+              Une option Confort est comprise dans votre abonnement : vous choisissez
+              laquelle. Les options Premium s'ajoutent si vous le souhaitez.
             </p>
             <div className="options-grid">
               {OPTIONS.map((o, i) => (
