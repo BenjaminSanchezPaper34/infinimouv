@@ -824,25 +824,25 @@ body {
 
 .formule__gel { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--im-line); font-size: 14.5px; font-weight: 700; color: var(--im-ink); }
 .vrai-mois__note { display: block; margin-top: 2px; font-size: 14px; font-weight: 400; color: var(--im-muted); }
-/* Aperçu : comparaison 12 / 13 prélèvements (texte et repères, aucun aspect de bouton) */
-.compar { display: grid; gap: 28px; margin: 28px auto 0; max-width: 940px; text-align: left; }
-@media (min-width: 760px) { .compar { grid-template-columns: 1fr 1fr; gap: 0; }
-  .compar__col { padding: 0 36px; } .compar__col + .compar__col { border-left: 1px solid var(--im-line); } }
-@media (max-width: 759px) { .compar__col + .compar__col { border-top: 1px solid var(--im-line); padding-top: 28px; } }
-.compar__titre { font-size: 16px; font-weight: 700; color: var(--im-ink); }
-.compar__nombre { margin-top: 2px; font-size: 16px; color: var(--im-ink-2); }
-/* Tuiles de mois : le 13e prélèvement, même taille que les autres, est la seule tuile rouge */
-.compar { --alerte: #c62828; }
-.compar__mois { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 14px; }
-@media (min-width: 1000px) { .compar__mois { grid-template-columns: repeat(7, 1fr); } }
-.compar__mois span { display: grid; place-items: center; height: 44px; border-radius: 6px; background: #fff; font-size: 14px; font-weight: 600; color: var(--im-ink-2); }
-.compar__col--nous .compar__mois span { background: var(--im-green-700); color: #fff; }
-.compar__mois .en-plus { background: var(--alerte); color: #fff; font-weight: 800; }
-.compar__bilan { margin-top: 4px; font-size: 16px; font-weight: 700; color: var(--im-green-700); }
-.compar__bilan--plus { color: var(--alerte); }
-.compar__calcul { margin-top: 14px; font-size: 16px; line-height: 1.5; color: var(--im-ink-2); }
+/* Aperçu : une frise de 12 mois + un 13e prélèvement en rouge, commentée au-dessus et en dessous.
+   Sur ordinateur, une accolade fine montre ce que couvre chaque cas : 12 tuiles, puis 13. */
+.compar { --alerte: #c62828; margin: 28px auto 0; max-width: 960px; text-align: center; }
+.compar__mois { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 18px 0; }
+.compar__mois span { display: grid; place-items: center; height: 46px; border-radius: 6px; background: var(--im-green-700); font-size: 14px; font-weight: 600; color: #fff; }
+.compar__mois .en-plus { background: var(--alerte); font-weight: 800; }
+.compar__titre { font-size: 18px; font-weight: 700; color: var(--im-green-700); }
+.compar__cas--quatre .compar__titre, .compar__bilan { color: var(--alerte); }
+.compar__calcul { margin-top: 4px; font-size: 16px; line-height: 1.5; color: var(--im-ink-2); }
 .compar__calcul strong { font-weight: 700; color: var(--im-ink); }
-.compar__note { margin-top: 8px; font-size: 15px; line-height: 1.5; color: var(--im-muted); }
+.compar__bilan { margin-top: 2px; font-size: 16px; font-weight: 700; }
+.compar__note { margin-top: 4px; font-size: 15px; line-height: 1.5; color: var(--im-muted); }
+@media (min-width: 900px) {
+  .compar__mois { grid-template-columns: repeat(13, 1fr); margin: 8px 0; }
+  .compar__cas--nous { width: calc((100% + 6px) * 12 / 13 - 6px); }
+  .compar__cas--nous::after, .compar__cas--quatre::before { content: ""; display: block; height: 10px; border: 1px solid var(--im-muted); }
+  .compar__cas--nous::after { margin-top: 14px; border-bottom: 0; }
+  .compar__cas--quatre::before { margin-bottom: 14px; border-top: 0; }
+}
 
 /* Aperçu : offre de janvier et pack starter */
 .offre-janvier { margin: 26px 0 34px; padding: 24px 26px; border-radius: var(--radius-lg); background: var(--im-green-700); color: #fff; text-align: center; }
