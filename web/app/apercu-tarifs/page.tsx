@@ -95,6 +95,7 @@ const OPTIONS = [
 ];
 
 /* « Un mois, c'est un mois » : le même prix affiché, prélevé chaque mois ou toutes les 4 semaines. */
+const MOIS = ["Janv", "Févr", "Mars", "Avr", "Mai", "Juin", "Juil", "Août", "Sept", "Oct", "Nov", "Déc"];
 const COMPARAISON = [
   { titre: "Chaque mois, chez nous", nombre: 12, nous: true, note: "Prélèvement à date fixe chaque mois : pas de mauvaise surprise avec un 2e prélèvement dans le mois." },
   { titre: "Toutes les 4 semaines", nombre: 13, nous: false, note: "La date se décale à chaque prélèvement et, un mois dans l'année, vous êtes prélevé 2 fois." },
@@ -234,12 +235,16 @@ export default async function ApercuTarifs() {
                 {COMPARAISON.map((c) => (
                   <div className={`compar__col${c.nous ? " compar__col--nous" : ""}`} key={c.titre}>
                     <h4 className="compar__titre">{c.titre}</h4>
-                    <p className="compar__nombre">{c.nombre} <span>prélèvements par an</span></p>
-                    <div className="compar__points" aria-hidden="true">
-                      {Array.from({ length: c.nombre }, (_, n) => <i key={n} className={n === 12 ? "en-plus" : undefined} />)}
+                    <p className="compar__nombre">{c.nombre} prélèvements par an</p>
+                    <div className="compar__mois" aria-hidden="true">
+                      {MOIS.map((m) => <span key={m}>{m}</span>)}
+                      {!c.nous && <span className="en-plus">13e</span>}
                     </div>
                     <p className="compar__calcul">
                       {c.nombre} × {PRIX_12}&nbsp;€ = <strong>{euros(C12 * c.nombre)}&nbsp;€ par an</strong>, soit {euros((C12 * c.nombre) / 52)}&nbsp;€ par semaine
+                    </p>
+                    <p className={`compar__bilan${c.nous ? "" : " compar__bilan--plus"}`}>
+                      {c.nous ? "Rien à payer en plus" : <>{PRIX_12}&nbsp;€ de plus à payer chaque année</>}
                     </p>
                     <p className="compar__note">{c.note}</p>
                   </div>
