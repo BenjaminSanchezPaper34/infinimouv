@@ -43,7 +43,7 @@ export default function ResilierMonAbonnement() {
             <FormulaireResiliation />
             <p className="resil__autre">
               Vous préférez un autre moyen ? Écrivez à <a href="mailto:agde@infini-mouv.fr">agde@infini-mouv.fr</a>,
-              appelez le <a href="tel:+33986673838">09 86 67 38 38</a> ou passez à l&apos;accueil.
+              appelez le <a href="tel:+33986673838">09 86 67 38 38</a>{" "}ou passez à l&apos;accueil.
             </p>
           </div>
         </section>
