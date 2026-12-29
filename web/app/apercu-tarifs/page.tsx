@@ -94,6 +94,12 @@ const OPTIONS = [
   },
 ];
 
+/* « Un mois, c'est un mois » : le même prix affiché, prélevé chaque mois ou toutes les 4 semaines. */
+const COMPARAISON = [
+  { titre: "Chaque mois, chez nous", nombre: 12, nous: true, note: "Prélèvement à date fixe chaque mois : pas de mauvaise surprise avec un 2e prélèvement dans le mois." },
+  { titre: "Toutes les 4 semaines", nombre: 13, nous: false, note: "La date se décale à chaque prélèvement et, un mois dans l'année, vous êtes prélevé 2 fois." },
+];
+
 /* Contenu du pack starter (icônes Lucide : clipboard-pen, qr-code simplifié, dumbbell, licence ISC). */
 const PACK = [
   {
@@ -223,24 +229,22 @@ export default async function ApercuTarifs() {
                 <br />
                 Chez Infini Mouv, le prix affiché est un vrai prix mensuel.
               </p>
-              <dl className="vrai-mois__calcul">
-                <div className="vrai-mois__ligne vrai-mois__ligne--nous">
-                  <dt>{PRIX_12}&nbsp;€ par mois, chez nous
-                    <span className="vrai-mois__note">Prélèvement à date fixe chaque mois&nbsp;: pas de mauvaise surprise avec un 2e prélèvement dans le mois</span>
-                  </dt>
-                  <dd>12 × {PRIX_12}&nbsp;€ = <strong>{euros(C12 * 12)}&nbsp;€ par an</strong>
-                    <span className="vrai-mois__semaine">soit <strong>{euros((C12 * 12) / 52)}&nbsp;€ par semaine</strong></span>
-                  </dd>
-                </div>
-                <div className="vrai-mois__ligne">
-                  <dt>{PRIX_12}&nbsp;€ toutes les 4 semaines
-                    <span className="vrai-mois__note">La date se décale à chaque prélèvement et, un mois dans l&apos;année, vous êtes prélevé 2 fois</span>
-                  </dt>
-                  <dd>13 × {PRIX_12}&nbsp;€ = <strong>{euros(C12 * 13)}&nbsp;€ par an</strong>
-                    <span className="vrai-mois__semaine">soit <strong>{euros((C12 * 13) / 52)}&nbsp;€ par semaine</strong></span>
-                  </dd>
-                </div>
-              </dl>
+              {/* Comparaison purement informative : ni cadre ni arrondi, pour ne pas ressembler à des boutons */}
+              <div className="compar">
+                {COMPARAISON.map((c) => (
+                  <div className={`compar__col${c.nous ? " compar__col--nous" : ""}`} key={c.titre}>
+                    <h4 className="compar__titre">{c.titre}</h4>
+                    <p className="compar__nombre">{c.nombre} <span>prélèvements par an</span></p>
+                    <div className="compar__points" aria-hidden="true">
+                      {Array.from({ length: c.nombre }, (_, n) => <i key={n} className={n === 12 ? "en-plus" : undefined} />)}
+                    </div>
+                    <p className="compar__calcul">
+                      {c.nombre} × {PRIX_12}&nbsp;€ = <strong>{euros(C12 * c.nombre)}&nbsp;€ par an</strong>, soit {euros((C12 * c.nombre) / 52)}&nbsp;€ par semaine
+                    </p>
+                    <p className="compar__note">{c.note}</p>
+                  </div>
+                ))}
+              </div>
               <p className="vrai-mois__conclusion">
                 À prix affiché égal, un tarif sur 4 semaines vous fait payer un mois de plus chaque année.
               </p>

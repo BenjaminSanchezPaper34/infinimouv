@@ -824,6 +824,23 @@ body {
 
 .formule__gel { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--im-line); font-size: 14.5px; font-weight: 700; color: var(--im-ink); }
 .vrai-mois__note { display: block; margin-top: 2px; font-size: 14px; font-weight: 400; color: var(--im-muted); }
+/* Aperçu : comparaison 12 / 13 prélèvements (texte et repères, aucun aspect de bouton) */
+.compar { display: grid; gap: 28px; margin: 28px auto 0; max-width: 940px; text-align: left; }
+@media (min-width: 760px) { .compar { grid-template-columns: 1fr 1fr; gap: 0; }
+  .compar__col { padding: 0 36px; } .compar__col + .compar__col { border-left: 1px solid var(--im-line); } }
+@media (max-width: 759px) { .compar__col + .compar__col { border-top: 1px solid var(--im-line); padding-top: 28px; } }
+.compar__titre { font-size: 16px; font-weight: 700; color: var(--im-ink); }
+.compar__nombre { display: flex; align-items: baseline; gap: 10px; margin-top: 6px; font-family: var(--font-display); font-style: italic; font-weight: 900; font-size: 52px; line-height: 1; color: var(--im-muted); }
+.compar__nombre span { font-family: var(--font-body); font-style: normal; font-weight: 600; font-size: 16px; color: var(--im-ink-2); }
+.compar__col--nous .compar__nombre { color: var(--im-green-700); }
+.compar__points { display: flex; gap: 7px; margin-top: 14px; }
+.compar__points i { width: 12px; height: 12px; border-radius: 50%; background: #b9c4bd; }
+.compar__col--nous .compar__points i { background: var(--im-green-700); }
+.compar__points .en-plus { background: var(--im-ink); }
+.compar__calcul { margin-top: 14px; font-size: 16px; line-height: 1.5; color: var(--im-ink-2); }
+.compar__calcul strong { font-weight: 700; color: var(--im-ink); }
+.compar__note { margin-top: 8px; font-size: 15px; line-height: 1.5; color: var(--im-muted); }
+
 /* Aperçu : offre de janvier et pack starter */
 .offre-janvier { margin: 26px 0 34px; padding: 24px 26px; border-radius: var(--radius-lg); background: var(--im-green-700); color: #fff; text-align: center; }
 .offre-janvier__titre { font-family: var(--font-display); font-style: italic; font-weight: 900; text-transform: uppercase; font-size: clamp(28px, 6vw, 44px); line-height: 1.05; color: #b6e240; }
