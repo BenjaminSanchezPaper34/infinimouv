@@ -154,7 +154,7 @@ export default async function ApercuTarifs() {
         </section>
 
         {/* ---------- FORMULES ---------- */}
-        <section className="section" aria-labelledby="formules-title">
+        <section className="section" id="nos-formules" aria-labelledby="formules-title">
           <div className="wrap">
             <h2 className="h-section" id="formules-title">
               <span className="grad">Nos formules</span>

@@ -199,7 +199,7 @@ export default function Home() {
               </div>
             </div>
             <div className="cta-band">
-              <a className="btn btn--solid" href="/#contact">
+              <a className="btn btn--solid" href="/tarifs#nos-formules">
                 Je m&apos;inscris
               </a>
             </div>
