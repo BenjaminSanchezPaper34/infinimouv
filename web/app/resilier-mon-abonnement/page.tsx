@@ -30,6 +30,16 @@ export default function ResilierMonAbonnement() {
               un accusé de réception par e-mail, avec la date et l&apos;heure de votre demande. Le club vous
               confirme ensuite par écrit la date à laquelle votre contrat prend fin.
             </p>
+            {/* Rappel des règles du contrat (articles 5, 11.1 et 11.3), exceptions comprises */}
+            <div className="resil__regles">
+              <h2>À savoir avant de résilier</h2>
+              <ul>
+                <li><strong>Votre engagement reste dû.</strong> Si votre période d&apos;engagement est en cours, la résiliation prend effet selon les conditions de votre contrat, et non le jour de votre demande.</li>
+                <li><strong>Un préavis d&apos;un mois s&apos;applique</strong> à partir de la réception de votre demande. Ce mois est prélevé normalement et vous gardez l&apos;accès à la salle.</li>
+                <li><strong>Des exceptions existent :</strong> mutation professionnelle, rupture du contrat de travail, déménagement lointain, maladie ou accident grave, sur justificatif.</li>
+              </ul>
+              <p>Le détail figure dans les <a href="/documents/contrat-inscription-infini-mouv.pdf" target="_blank" rel="noopener">conditions générales de vente</a>, articles 5 et 11.</p>
+            </div>
             <FormulaireResiliation />
             <p className="resil__autre">
               Vous préférez un autre moyen ? Écrivez à <a href="mailto:agde@infini-mouv.fr">agde@infini-mouv.fr</a>,

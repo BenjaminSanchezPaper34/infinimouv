@@ -2,13 +2,28 @@
 
 /* ------------------------------------------------------------------
    Formulaire de résiliation en ligne (page /resilier-mon-abonnement).
-   Un seul écran, puis la confirmation : remplir, cocher, envoyer.
+   Deux écrans : les informations, puis un récapitulatif modifiable d'où part la
+   notification (article D. 215-3 du Code de la consommation).
    Mêmes briques visuelles que l'inscription en ligne (champ, bascule,
    sim-option) ; contrôle partagé avec le serveur (lib/resiliation.ts).
    ------------------------------------------------------------------ */
 
 import { useRef, useState } from "react";
 import { FORMULAIRE_VIDE, aujourdhuiIso, controlerResiliation, type FormulaireResiliation } from "@/lib/resiliation";
+
+/* Motif facultatif. Aucune donnée de santé demandée en clair : ce cas est regroupé avec l'article 11.3. */
+const AUTRE = "Autre raison";
+const MOTIFS = [
+  "Le prix",
+  "Je n'ai plus le temps de venir",
+  "Je déménage",
+  "Je change de salle",
+  "Le club ne me convient pas",
+  "Cas prévu à l'article 11.3 du contrat (justificatif à fournir)",
+  AUTRE,
+];
+
+const dateFr = (iso: string) => iso.split("-").reverse().join("/");
 
 type Recu = { reference: string; recuLe: string; demo?: boolean; accuse?: boolean };
 
@@ -18,6 +33,8 @@ export default function FormulaireResiliation() {
   const [envoi, setEnvoi] = useState(false);
   const [echec, setEchec] = useState<string | null>(null);
   const [recu, setRecu] = useState<Recu | null>(null);
+  const [recap, setRecap] = useState(false);
+  const [raison, setRaison] = useState("");
   const [piege, setPiege] = useState("");
   const haut = useRef<HTMLDivElement>(null);
 
@@ -26,22 +43,31 @@ export default function FormulaireResiliation() {
     if (erreurs[k]) setErreurs((e) => { const n = { ...e }; delete n[k]; return n; });
   };
 
+  const allerA = (versRecap: boolean) => {
+    setEchec(null);
+    setRecap(versRecap);
+    setTimeout(() => { haut.current?.scrollIntoView({ block: "start" }); haut.current?.focus({ preventScroll: true }); });
+  };
+
   const envoyer = (ev: React.FormEvent) => {
     ev.preventDefault();
-    const e = controlerResiliation(f);
+    // Le clic final sur le récapitulatif vaut confirmation : pas de case à cocher en plus.
+    const demande = { ...f, motif: raison === AUTRE && f.motif.trim() ? `${AUTRE} : ${f.motif.trim()}` : raison, confirmation: true };
+    const e = controlerResiliation(demande);
     setErreurs(e);
     if (Object.keys(e).length) {
       // On amène le visiteur sur le premier champ à corriger.
-      const premier = document.querySelector<HTMLElement>(`[name="${Object.keys(e)[0]}"]`);
-      premier?.focus();
+      setRecap(false);
+      setTimeout(() => document.querySelector<HTMLElement>(`[name="${Object.keys(e)[0]}"]`)?.focus());
       return;
     }
+    if (!recap) { allerA(true); return; }
     setEnvoi(true);
     setEchec(null);
     fetch("/api/resiliation", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ ...f, site: piege }),
+      body: JSON.stringify({ ...demande, site: piege }),
     })
       .then(async (rep) => {
         const r = await rep.json().catch(() => ({ ok: false }));
@@ -50,7 +76,7 @@ export default function FormulaireResiliation() {
           haut.current?.scrollIntoView({ behavior: "smooth" });
           return;
         }
-        if (r.erreurs) { setErreurs(r.erreurs); return; }
+        if (r.erreurs) { setErreurs(r.erreurs); setRecap(false); return; }
         setEchec(r.message || "Votre demande n'a pas pu être envoyée. Réessayez, ou contactez le club.");
       })
       .catch(() => setEchec("Connexion impossible. Vérifiez votre réseau puis réessayez."))
@@ -93,8 +119,39 @@ export default function FormulaireResiliation() {
     );
   }
 
+  if (recap) {
+    const lignes: [string, string][] = [
+      ["Adhérent", `${f.prenom} ${f.nom}`],
+      ["Date de naissance", dateFr(f.naissance)],
+      ["Téléphone", f.tel],
+      ["E-mail", f.email],
+      ["Date d'effet souhaitée", f.effet === "date" ? dateFr(f.date) : "Au plus tôt"],
+      ["Motif", raison ? (raison === AUTRE && f.motif.trim() ? f.motif.trim() : raison) : "Non précisé"],
+    ];
+    return (
+      <div ref={haut} tabIndex={-1} className="resil__ancre">
+        <form className="resil" onSubmit={envoyer}>
+          <h2 className="sim__legende">Vérifiez votre demande</h2>
+          <dl className="resil__recap">
+            {lignes.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
+          </dl>
+          <p className="sim__apropos">
+            La date de fin réelle dépend de votre engagement et du préavis d&apos;un mois. Le club vous la confirmera par écrit.
+          </p>
+          {echec && <p className="form__error" role="alert">{echec}</p>}
+          <div className="resil__actions">
+            <button type="submit" className="btn btn--solid resil__envoyer" disabled={envoi}>
+              {envoi ? "Envoi en cours..." : "Envoyer ma demande de résiliation"}
+            </button>
+            <button type="button" className="btn btn--ghost resil__envoyer" onClick={() => allerA(false)} disabled={envoi}>Modifier</button>
+          </div>
+        </form>
+      </div>
+    );
+  }
+
   return (
-    <div ref={haut}>
+    <div ref={haut} tabIndex={-1} className="resil__ancre">
       <form className="resil" onSubmit={envoyer} noValidate>
         <fieldset className="sim__bloc">
           <legend className="sim__legende">1. Qui êtes-vous ?</legend>
@@ -129,30 +186,18 @@ export default function FormulaireResiliation() {
         <fieldset className="sim__bloc">
           <legend className="sim__legende">3. Motif <span className="sim__facultatif">(facultatif)</span></legend>
           <label className="champ">
-            <span className="champ__label">Vous pouvez nous dire pourquoi, cela nous aide à progresser.</span>
-            <textarea className="champ__saisie resil__motif" name="motif" rows={4} maxLength={1000} value={f.motif} onChange={(ev) => maj("motif", ev.target.value)} />
+            <span className="champ__label">Pourquoi partez-vous ?</span>
+            <select className="champ__saisie" name="raison" value={raison} onChange={(ev) => setRaison(ev.target.value)}>
+              <option value="">Je ne souhaite pas préciser</option>
+              {MOTIFS.map((m) => <option key={m} value={m}>{m}</option>)}
+            </select>
           </label>
-        </fieldset>
-
-        <fieldset className="sim__bloc">
-          <legend className="sim__legende">4. Confirmation</legend>
-          <div className="sim__options">
-            <label className={`sim-option sim-option--texte${f.confirmation ? " est-choisi" : ""}`}>
-              <input
-                type="checkbox"
-                name="confirmation"
-                checked={f.confirmation}
-                onChange={(ev) => maj("confirmation", ev.target.checked)}
-                aria-invalid={!!erreurs.confirmation}
-                aria-describedby={erreurs.confirmation ? "err-confirmation" : undefined}
-              />
-              <span className="sim-option__coche" aria-hidden="true">✓</span>
-              <span className="sim-option__corps">
-                <span className="sim-option__texte">Je demande la résiliation de mon abonnement Infini Mouv.</span>
-                {erreurs.confirmation && <span className="champ__erreur" id="err-confirmation">{erreurs.confirmation}</span>}
-              </span>
+          {raison === AUTRE && (
+            <label className="champ resil__precision">
+              <span className="champ__label">Précisez si vous le souhaitez</span>
+              <textarea className="champ__saisie resil__motif" name="motif" rows={3} maxLength={900} value={f.motif} onChange={(ev) => maj("motif", ev.target.value)} />
             </label>
-          </div>
+          )}
         </fieldset>
 
         {/* Champ piège invisible pour les robots (jamais vu ni rempli par un humain). */}
@@ -160,11 +205,7 @@ export default function FormulaireResiliation() {
           <label>Site web <input tabIndex={-1} autoComplete="off" value={piege} onChange={(ev) => setPiege(ev.target.value)} /></label>
         </div>
 
-        {echec && <p className="form__error" role="alert">{echec}</p>}
-
-        <button type="submit" className="btn btn--solid resil__envoyer" disabled={envoi}>
-          {envoi ? "Envoi en cours..." : "Envoyer ma demande de résiliation"}
-        </button>
+        <button type="submit" className="btn btn--solid resil__envoyer">Vérifier ma demande</button>
       </form>
     </div>
   );

@@ -1276,11 +1276,24 @@ a.sim__cta { display: flex; justify-content: center; text-align: center; text-de
 @media (min-width: 561px) { .resil__envoyer { width: auto; } }
 .resil__envoyer:disabled { opacity: .6; cursor: progress; transform: none; }
 .resil__piege { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.resil__ancre { scroll-margin-top: 110px; outline: none; }
+.resil__regles { margin-top: 24px; padding: 24px; border-radius: var(--radius-lg); background: var(--im-green-50); }
+.resil__regles h2 { font-family: var(--font-body); font-size: 19px; font-weight: 700; color: var(--im-ink); }
+.resil__regles ul { display: grid; gap: 10px; margin: 12px 0; padding-left: 20px; list-style: disc; }
+.resil__regles li, .resil__regles p { font-size: 16px; line-height: 1.55; color: var(--im-ink-2); }
+.resil__regles strong { font-weight: 700; color: var(--im-ink); }
+.resil__regles a { color: var(--im-green-700); text-decoration: underline; text-underline-offset: 3px; }
+.resil__precision { margin-top: 14px; }
+.resil__recap { margin: 14px 0; }
+.resil__recap div { display: flex; flex-wrap: wrap; gap: 2px 20px; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--im-line); font-size: 16px; }
+.resil__recap dt { color: var(--im-muted); }
+.resil__recap dd { margin: 0; font-weight: 600; color: var(--im-ink); overflow-wrap: anywhere; }
+.resil__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
 .resil__autre { font-size: 15.5px; color: var(--im-muted); line-height: 1.6; margin-top: 32px; }
 .resil__recu { margin-top: 28px; }
 .resil__recu h2 { font-family: var(--font-body); font-weight: 700; font-size: 21px; color: var(--im-green-700); margin-bottom: 12px; }
 .resil__recu p { max-width: 520px; margin: 0 auto 12px; font-size: 16px; }
-=======
+/* ============================================================
    BONS CADEAUX (/offrir-la-salle) et popup texte des temps forts
    ============================================================ */
 @media (min-width: 760px) { .formules--4 { grid-template-columns: repeat(2, 1fr); } }

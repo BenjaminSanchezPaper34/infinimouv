@@ -168,7 +168,8 @@ export function popupDisponible() {
 }
 
 /** Pages où ni popup ni bandeau ne s'affichent : l'inscription en ligne
-    reprend déjà l'offre et ne doit pas être interrompu. */
+    reprend déjà l'offre et ne doit pas être interrompu, et la résiliation doit rester
+    directement accessible (article D. 215-1 du Code de la consommation). */
 export function pageSansOffre(chemin: string | null) {
-  return !!chemin && (chemin.startsWith("/inscription-en-ligne") || chemin.startsWith("/apercu-tarifs"));
+  return !!chemin && ["/inscription-en-ligne", "/apercu-tarifs", "/resilier-mon-abonnement"].some((p) => chemin.startsWith(p));
 }

@@ -121,7 +121,6 @@ const FAQ_TARIFS: [string, string][] = [
   ["Quelle option Confort puis-je choisir ?", "La première est offerte avec votre abonnement, au choix : la boisson Yanga® en accès illimité, le suivi coaching mensuel, les cours collectifs encadrés par un coach, ou 1 ami invité 1 fois par semaine. Vous pouvez en ajouter d'autres, à 5 € par mois l'option."],
   ["Les cours collectifs sont-ils compris dans l'abonnement ?", "Les cours vidéos Les Mills® sont compris pour tous. Les cours encadrés par un coach (C.A.F., Zumba, Pilates, Body Pump, Body Sculpt, Yoga, Stretching, Cross Training) sont offerts si vous les choisissez comme première option Confort, ou à 5 € par mois en option supplémentaire."],
   ["Y a-t-il des frais d'adhésion ?", "Le pack starter est à 44,90 €, à régler une seule fois : frais d'inscription, QR code ou badge, et séance coaching start. Il est offert en entier pour toute inscription du 1er au 30 janvier."],
-  ["Comment résilier mon abonnement ?", "En ligne, sur la page « Résilier mon abonnement » (lien en bas du site), par e-mail à agde@infini-mouv.fr ou par courrier. Le préavis est d'un mois, après la période d'engagement."],
   ["Puis-je geler mon abonnement ?", "Oui, pendant 1 mois, sur les formules 3 mois et 12 mois."],
   ["Puis-je venir avec un ami ?", "Oui, en choisissant l'ami invité comme option Confort : 1 ami, 1 fois par semaine, uniquement pendant les horaires d'accueil."],
 ];
