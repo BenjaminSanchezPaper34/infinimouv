@@ -830,14 +830,16 @@ body {
 .offre-janvier__texte { margin-top: 8px; font-size: 16px; line-height: 1.5; }
 .formule__frais { margin-top: 14px; font-size: 15px; color: var(--im-muted); }
 .formule__frais strong { font-weight: 700; color: var(--im-green-700); }
-.pack { display: grid; gap: 24px; align-items: center; background: #fff; border: 1px solid var(--im-line); border-radius: var(--radius-lg); padding: 28px 26px; }
-@media (min-width: 768px) { .pack { grid-template-columns: 260px 1fr; gap: 40px; padding: 34px 38px; } }
-.pack__prix { display: flex; flex-direction: column; gap: 4px; font-size: 18px; color: var(--im-muted); }
+.pack { background: #fff; border: 1px solid var(--im-line); border-radius: var(--radius-lg); padding: 32px 22px; text-align: center; }
+.pack__prix { display: flex; align-items: baseline; justify-content: center; gap: 16px; font-size: 24px; color: var(--im-muted); }
 .pack__montant { font-family: var(--font-display); font-style: italic; font-weight: 900; font-size: 64px; line-height: 1; color: var(--im-green-700); }
-.pack__dates { font-size: 16px; font-weight: 700; color: var(--im-ink); }
-.pack__texte { font-size: 16px; line-height: 1.5; color: var(--im-ink-2); }
-.pack__liste { margin-top: 16px; }
-.pack__liste h4 { margin-bottom: 0; }
+.pack__dates { margin-top: 8px; font-size: 17px; font-weight: 700; color: var(--im-ink); }
+.pack__liste { display: grid; gap: 26px; margin-top: 28px; padding-top: 28px; border-top: 1px solid var(--im-line); }
+@media (min-width: 760px) { .pack { padding: 40px 30px; } .pack__liste { grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 32px; padding-top: 32px; } }
+.pack__icone { display: grid; place-items: center; width: 56px; height: 56px; margin: 0 auto 14px; border-radius: 50%; background: var(--im-green-50); color: var(--im-green-700); }
+.pack__icone svg { width: 28px; height: 28px; }
+.pack__titre { font-size: 17px; font-weight: 700; color: var(--im-ink); }
+.pack__detail { margin-top: 4px; font-size: 15px; line-height: 1.5; color: var(--im-muted); }
 .conditions__note a { color: var(--im-green-700); text-decoration: underline; text-underline-offset: 3px; }
 /* Aperçu : la carte verte se compose avec les options cochées */
 .sim__recap--compose .sim__ligne dt { font-size: 15px; opacity: 1; }

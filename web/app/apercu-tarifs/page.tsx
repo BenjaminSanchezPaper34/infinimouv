@@ -5,7 +5,7 @@
    Une fois tranché : reporter dans /tarifs, puis supprimer ce dossier.
    ------------------------------------------------------------------ */
 import type { Metadata } from "next";
-import { FRAIS, PACK_STARTER, eur } from "@/lib/grille";
+import { FRAIS, eur } from "@/lib/grille";
 import { reserverAuxApercus } from "./garde";
 import { OFFRE_JANVIER } from "./offre-janvier";
 import Motion from "@/components/Motion";
@@ -91,6 +91,25 @@ const OPTIONS = [
     unite: "par option / mois",
     items: ["Suivi coaching expert", "Suivi nutritionnel personnalisé"],
     fonce: true,
+  },
+];
+
+/* Contenu du pack starter (icônes Lucide : clipboard-pen, qr-code simplifié, dumbbell, licence ISC). */
+const PACK = [
+  {
+    titre: "Frais d'inscription",
+    detail: "Une seule fois, à votre arrivée au club",
+    icone: ["M9 2h6a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1z", "M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2", "m9 14 2 2 4-4"],
+  },
+  {
+    titre: "QR code ou badge",
+    detail: "Pour entrer librement, de 6h à 23h",
+    icone: ["M3 3h5v5H3z", "M16 3h5v5h-5z", "M3 16h5v5H3z", "M21 16h-3a2 2 0 0 0-2 2v3", "M21 21v.01", "M12 7v3a2 2 0 0 1-2 2H7", "M3 12h.01", "M12 3h.01", "M12 16v.01", "M16 12h1", "M21 12v.01", "M12 21v-1"],
+  },
+  {
+    titre: "Séance coaching start",
+    detail: "À réserver à l'accueil",
+    icone: ["M6.5 6.5v11", "M17.5 6.5v11", "M6.5 12h11", "M3.5 9v6", "M20.5 9v6"],
   },
 ];
 
@@ -266,25 +285,32 @@ export default async function ApercuTarifs() {
         {/* ---------- PACK STARTER ---------- (remplace les conditions, renvoyées aux CGV) */}
         <section className="section section--soft" aria-labelledby="pack-title">
           <div className="wrap">
-            <h2 className="h-section" id="pack-title">
+            <h2 className="h-section" id="pack-title" style={{ textAlign: "center" }}>
               <span className="grad">Le pack starter</span>
             </h2>
             <div className="pack" data-reveal>
-              <div className="pack__prix">
-                <s>{eur(FRAIS.packStarter)}</s>
-                <span className="pack__montant">0&nbsp;€</span>
-                <span className="pack__dates">offert {OFFRE_JANVIER.dates}</span>
+              <div className="pack__tete">
+                <p className="pack__prix">
+                  <s>{eur(FRAIS.packStarter)}</s>
+                  <span className="pack__montant">0&nbsp;€</span>
+                </p>
+                <p className="pack__dates">Offert {OFFRE_JANVIER.dates}</p>
               </div>
-              <div>
-                <p className="pack__texte">Tout ce qu&apos;il faut pour bien démarrer&nbsp;:</p>
-                <ul className="adv-list pack__liste">
-                  {PACK_STARTER.map((x) => (
-                    <li key={x}><span className="ck">✓</span><div><h4>{x}</h4></div></li>
-                  ))}
-                </ul>
-              </div>
+              <ul className="pack__liste">
+                {PACK.map((x) => (
+                  <li key={x.titre}>
+                    <span className="pack__icone" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                        {x.icone.map((d) => <path d={d} key={d} />)}
+                      </svg>
+                    </span>
+                    <h3 className="pack__titre">{x.titre}</h3>
+                    <p className="pack__detail">{x.detail}</p>
+                  </li>
+                ))}
+              </ul>
             </div>
-            <p className="conditions__note">
+            <p className="conditions__note" style={{ textAlign: "center", marginInline: "auto" }}>
               Durée, résiliation et paiement&nbsp;: voir les{" "}
               <a href="/documents/contrat-inscription-infini-mouv.pdf" target="_blank" rel="noopener">conditions générales de vente</a>.
             </p>
