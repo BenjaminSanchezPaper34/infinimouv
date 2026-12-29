@@ -796,6 +796,8 @@ body {
    ============================================================ */
 
 /* Formules */
+/* Arrivee depuis le bouton de l accueil : le titre se pose sous le fondu du menu */
+#nos-formules { scroll-margin-top: 48px; }
 .formules { display: grid; grid-template-columns: 1fr; gap: 20px; }
 @media (min-width: 760px) { .formules { grid-template-columns: repeat(3, 1fr); gap: 22px; } }
 .formule { position: relative; display: flex; flex-direction: column; background: #fff;
