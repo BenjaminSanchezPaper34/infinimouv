@@ -23,12 +23,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
-      url: `${BASE}/resilier-mon-abonnement`,
-      lastModified: new Date(),
-      changeFrequency: "yearly",
-      priority: 0.3,
-    },
-    {
       url: `${BASE}/offrir-la-salle`,
       lastModified: new Date(),
       changeFrequency: "monthly",

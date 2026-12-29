@@ -19,13 +19,12 @@ export type DonneesBienvenue = {
   mode: ModeReglement;
   /** Montant réellement réglé à l'inscription, en centimes. Défaut : calcul de la grille. */
   montantRegleCts?: number;
-  /** Adresse publique du site, sans barre finale (liens CGV et résiliation). */
+  /** Adresse publique du site, sans barre finale (lien CGV). */
   site: string;
 };
 
 /** Chemin du PDF des conditions générales (même fichier que la page d'inscription). */
 export const CGV_CHEMIN = "/documents/contrat-inscription-infini-mouv.pdf";
-export const RESILIATION_CHEMIN = "/resilier-mon-abonnement";
 
 export function emailBienvenue(d: DonneesBienvenue): { sujet: string; html: string; texte: string } {
   const c = calculer(d.duree, d.options, d.acces);
@@ -33,7 +32,6 @@ export function emailBienvenue(d: DonneesBienvenue): { sujet: string; html: stri
   const prenom = echapper(d.prenom.trim() || "");
   const badge = d.acces === "badge";
   const cgv = `${d.site}${CGV_CHEMIN}`;
-  const resiliation = `${d.site}${RESILIATION_CHEMIN}`;
 
   const options = c.prestations.length ? c.prestations.map((p) => `${p.nom} (${eur(p.mensuel)}/mois)`).join("<br>") : "Aucune";
   const recap: [string, string][] = [
@@ -72,7 +70,7 @@ export function emailBienvenue(d: DonneesBienvenue): { sujet: string; html: stri
     paragraphe("À très vite à la salle,<br>L'équipe Infini Mouv"),
   ].join("\n");
 
-  const pied = `${lien("Conditions générales de vente", cgv)} &nbsp;·&nbsp; ${lien("Résilier mon abonnement", resiliation)}`;
+  const pied = lien("Conditions générales de vente", cgv);
 
   const html = enveloppe({
     apercu: `Votre inscription est enregistrée. Récapitulatif et prochaines étapes.`,
@@ -105,7 +103,6 @@ export function emailBienvenue(d: DonneesBienvenue): { sujet: string; html: stri
     "Votre contrat signé et votre reçu de paiement vous sont envoyés séparément. Une question ? Répondez à cet e-mail.",
     "",
     `Conditions générales de vente : ${cgv}`,
-    `Résilier mon abonnement : ${resiliation}`,
     PIED_TEXTE,
   ].join("\n");
 
