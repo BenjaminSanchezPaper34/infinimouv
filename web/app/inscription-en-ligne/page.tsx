@@ -13,7 +13,10 @@ import { MODE_INSCRIPTION } from "@/lib/boutique-deciplus";
    ------------------------------------------------------------------ */
 
 export const metadata: Metadata = {
-  title: "Inscription en ligne",
+  title: "Inscription en ligne à la salle de sport d'Agde",
+  description:
+    "Inscrivez-vous en ligne à Infini Mouv, salle de sport à Agde : choisissez votre formule et vos options, le prix s'affiche au fur et à mesure.",
+  alternates: { canonical: "/inscription-en-ligne" },
   // Page publique depuis le 12/12/2026 (ouverture de la vente en ligne).
 };
 

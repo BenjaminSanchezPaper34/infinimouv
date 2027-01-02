@@ -6,7 +6,8 @@ export const metadata: Metadata = {
   title: "Mentions légales",
   description: "Mentions légales du site infini-mouv.fr : Infini Mouv, salle de sport à Agde.",
   alternates: { canonical: "/mentions-legales" },
-  robots: { index: true, follow: true },
+  // Hors de Google : ces pages prenaient la place des pages utiles sous le nom du club (GSC, décembre 2026).
+  robots: { index: false, follow: true },
 };
 
 export default function MentionsLegales() {

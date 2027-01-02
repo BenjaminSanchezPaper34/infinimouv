@@ -7,6 +7,8 @@ export const metadata: Metadata = {
   description:
     "Politique de confidentialité et gestion des cookies du site infini-mouv.fr : Infini Mouv, salle de sport à Agde.",
   alternates: { canonical: "/confidentialite" },
+  // Hors de Google : ces pages prenaient la place des pages utiles sous le nom du club (GSC, décembre 2026).
+  robots: { index: false, follow: true },
 };
 
 export default function Confidentialite() {

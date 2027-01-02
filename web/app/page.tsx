@@ -49,6 +49,7 @@ const ADV = [
 const FAQ = [
   ["Quels sont les horaires d'ouverture d'Infini Mouv ?", "La salle est en accès libre 7j/7, de 6h00 à 23h00."],
   ["Où se trouve la salle de sport Infini Mouv à Agde ?", "Au 4 avenue du 11 Novembre 1918, 34300 Agde (parking du cinéma), à quelques minutes du Cap d'Agde, du Grau d'Agde, de Vias et de Marseillan."],
+  ["Y a-t-il une salle de sport près du Cap d'Agde ?", "Oui. Infini Mouv se trouve à Agde, à environ 10 minutes en voiture du Cap d'Agde, du Grau d'Agde, de Vias et de Marseillan. Vous vous garez sur le parking du cinéma, juste à côté, et la salle est en accès libre 7j/7 de 6h à 23h."],
   ["Y a-t-il des cours de Pilates à Agde ?", "Oui, deux séances de Pilates par semaine le jeudi (12h15 et 19h15), encadrées par un coach, ainsi que du Yoga le mercredi et du Stretching. Voir le planning des cours."],
   ["Combien coûte un abonnement chez Infini Mouv ?", "Trois formules : 27,90€/mois avec engagement 12 mois, 34,90€/mois avec engagement 3 mois, et 39,90€/mois sans engagement. Options Confort (+5€) et Premium (+15€) disponibles."],
   ["Quels cours collectifs sont proposés ?", "Cours Les Mills (BodyPump, BodyCombat, RPM…), CAF, Yoga, Pilates, Stretching, Zumba, Cross Training et bike interactif Les Mills."],

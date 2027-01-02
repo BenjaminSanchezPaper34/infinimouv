@@ -6,7 +6,8 @@ export const metadata: Metadata = {
   title: "Conditions de vente des bons cadeaux",
   description: "Conditions générales de vente des bons cadeaux Infini Mouv, salle de sport à Agde : prix, remise, activation, validité, rétractation.",
   alternates: { canonical: "/conditions-bons-cadeaux" },
-  robots: { index: true, follow: true },
+  // Hors de Google : ces pages prenaient la place des pages utiles sous le nom du club (GSC, décembre 2026).
+  robots: { index: false, follow: true },
 };
 
 /* CGV des bons cadeaux, décisions de Cyril du 02/12/2026 (validité 12 mois, bon nominatif,
