@@ -4,6 +4,7 @@ import { ElfsightPlatform, ElfsightWidget, CarteGoogle } from "@/components/Tier
 import { ITINERAIRE } from "@/lib/club";
 import Motion from "@/components/Motion";
 import HeroVideo from "@/components/HeroVideo";
+import HeroTitre from "@/components/HeroTitre";
 import NavFaithful from "@/components/NavFaithful";
 import Footer from "@/components/Footer";
 
@@ -97,15 +98,7 @@ export default function Home() {
         <section className="hero">
           <HeroVideo />
           <div className="wrap hero__in">
-            <h1 className="hero__title">
-              Trouvez
-              <br />
-              votre vraie
-              <br />
-              nature
-              {/* intention locale pour les moteurs, invisible à l'écran */}
-              <span className="sr-only"> : Infini Mouv, salle de sport à Agde</span>
-            </h1>
+            <HeroTitre />
             <div className="hero__price">
               <span className="lead">Votre abonnement à partir de</span>
               <span className="amount">
